@@ -1,0 +1,54 @@
+---
+layout: default
+title: Projetos
+tema: projetos
+permalink: /projetos/
+---
+{%- assign projetos = site.projetos | sort: "ordem" -%}
+{%- assign situacoes = projetos | map: "situacao" | uniq | sort -%}
+{%- assign temas_txt = projetos | map: "temas" | join: "|" -%}
+{%- assign temas = temas_txt | split: "|" | uniq | sort_natural -%}
+{% include topo.html titulo="Projetos do TrAce" lead="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis a erat nec sem feugiat tincidunt. Donec quis lorem eu risus lacinia tristique vitae quis libero." %}
+<div class="container pagina-corpo">
+  <div class="com-filtros" data-filtravel data-unidade="projeto(s) exibido(s).">
+    <aside class="filtros so-js" aria-label="Filtros de projetos">
+      <details class="filtros-det" open>
+        <summary>Filtrar projetos</summary>
+        <p>Use a busca e os filtros abaixo para explorar o acervo.</p>
+        <label class="campo" for="busca-lista">Buscar</label>
+        <input id="busca-lista" type="search" data-busca placeholder="Título, tema ou palavra-chave" autocomplete="off">
+        <fieldset>
+          <legend>Status do projeto</legend>
+          {%- for s in situacoes %}
+          <label class="opcao"><input type="checkbox" data-grupo="situacao" value="{{ s | slugify }}"><span>{{ s }}</span></label>
+          {%- endfor %}
+        </fieldset>
+        <div data-modo="todos">
+          <fieldset>
+            <legend>Temas e formatos</legend>
+            {%- for t in temas %}
+            <label class="opcao"><input type="checkbox" data-grupo="temas" value="{{ t | slugify }}"><span>{{ t }}</span></label>
+            {%- endfor %}
+          </fieldset>
+        </div>
+        <button class="botao-peq" type="button" data-limpar>Limpar filtros</button>
+      </details>
+    </aside>
+    <div class="principal">
+      <p class="contagem" role="status" aria-live="polite" data-contagem></p>
+      <h2 class="so-leitor">Lista de projetos</h2>
+      <ul class="cartoes">
+        {%- for p in projetos %}
+        {% include projeto-item.html projeto=p filtravel=true %}
+        {%- endfor %}
+      </ul>
+      <p class="vazio" data-vazio hidden>Nenhum projeto corresponde aos filtros atuais.</p>
+    </div>
+  </div>
+</div>
+<div id="info-versao" class="pop-versao" popover role="dialog" aria-labelledby="info-versao-t">
+  <h2 id="info-versao-t">Versões do projeto</h2>
+  <p><strong class="sigla sigla-pp">PP</strong> é a versão em <strong>Português padrão</strong>.</p>
+  <p><strong class="sigla sigla-lla">LLA</strong> é a versão em <strong>Linguagem literária acessível</strong>.</p>
+  <button class="botao-peq" type="button" popovertarget="info-versao" popovertargetaction="hide">Fechar</button>
+</div>

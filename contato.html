@@ -1,0 +1,66 @@
+---
+layout: default
+tema: contato
+title: Contato
+permalink: /contato/
+---
+{%- assign acao = site.formulario_url | default: '' -%}
+{% include topo.html titulo=page.title %}
+<div class="container pagina-corpo">
+  <div class="contato-grade">
+    <div class="contato-info">
+      <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. A página já foi organizada para leitura confortável, navegação clara e uso simples em telas pequenas.</p>
+      {%- assign ig = site.redes.instagram | default: '' -%}
+      {%- assign mail = site.contato.email | default: '' -%}
+      {%- assign local = site.contato.endereco | default: '' -%}
+      {%- if ig != '' or mail != '' or local != '' %}
+      <ul class="contato-canais">
+        {%- if ig != '' %}
+        <li><a class="canal" href="{{ ig }}" target="_blank" rel="noopener noreferrer"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-instagram"></use></svg><span>Instagram</span><span class="so-leitor"> (abre em outra guia)</span></a></li>
+        {%- endif %}
+        {%- if mail != '' %}
+        <li><a class="canal" href="mailto:{{ mail }}"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-email"></use></svg><span>{{ mail }}</span></a></li>
+        {%- endif %}
+        {%- if local != '' %}
+        <li><p class="canal canal-texto"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-local"></use></svg><span>{{ local }}</span></p></li>
+        {%- endif %}
+      </ul>
+      {%- endif %}
+    </div>
+    <form class="formulario contato-form" aria-labelledby="h-form"{% if acao != '' %} action="{{ acao }}" method="post"{% else %} data-demo{% endif %}>
+      <h2 class="form-titulo" id="h-form">Envie uma mensagem</h2>
+      <input type="hidden" name="_subject" value="[Contato pelo site] - Nova mensagem" data-assunto-email>
+      <div class="form-linha">
+        <div>
+          <label for="nome">Nome</label>
+          <input class="campo-texto" id="nome" name="nome" type="text" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="email">E-mail</label>
+          <input class="campo-texto" id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+      </div>
+      {%- assign assuntos = site.contato.assuntos -%}
+      {%- if assuntos and assuntos.size > 0 %}
+      <div>
+        <label for="assunto">Assunto</label>
+        <select class="campo-texto campo-select" id="assunto" name="assunto" required>
+          <option value="" selected disabled>Escolha um assunto</option>
+          {%- for a in assuntos %}
+          <option value="{{ a | escape }}">{{ a }}</option>
+          {%- endfor %}
+        </select>
+      </div>
+      {%- endif %}
+      <div>
+        <label for="mensagem">Mensagem</label>
+        <textarea class="campo-area" id="mensagem" name="mensagem" rows="6" required></textarea>
+        <p class="ajuda">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse potenti. Integer vel mauris nec odio posuere fermentum.</p>
+      </div>
+      <div>
+        <button class="botao" type="submit">Enviar</button>
+      </div>
+      <p class="aviso-form" role="status" aria-live="polite" data-aviso></p>
+    </form>
+  </div>
+</div>

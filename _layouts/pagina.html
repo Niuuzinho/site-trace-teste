@@ -1,0 +1,82 @@
+---
+layout: default
+---
+{% include topo.html titulo=page.title %}
+<div class="container pagina-corpo">
+  {%- if page.imagem %}
+  <div class="historia">
+    <figure class="historia-img">
+      {% include img.html nome=page.imagem alt=page.imagem_alt sizes="(min-width: 56em) 34rem, 100vw" eager=true %}
+    </figure>
+    <div class="texto historia-texto">
+      {{ content }}
+    </div>
+  </div>
+  {%- else %}
+  <div class="texto pagina-simples caixa">
+    {{ content }}
+  </div>
+  {%- endif %}
+
+  {%- if page.pessoas %}
+  {%- comment -%} Orientadora primeiro (fixa), depois os membros com foto; o JavaScript sorteia quais membros aparecem a cada visita. Sem JavaScript, aparecem os primeiros. {%- endcomment -%}
+  {%- assign orient = site.data.membros | where: "categoria", "orientacao" -%}
+  {%- assign equipe_p = site.data.membros | where: "categoria", "membros" -%}
+  {%- assign com_foto = "" | split: "" -%}
+  {%- for m in orient -%}{%- unless m.foto contains "placeholders" -%}{%- assign com_foto = com_foto | push: m -%}{%- endunless -%}{%- endfor -%}
+  {%- assign n_fixos = com_foto.size -%}
+  {%- for m in equipe_p -%}{%- unless m.foto contains "placeholders" -%}{%- assign com_foto = com_foto | push: m -%}{%- endunless -%}{%- endfor -%}
+  <section class="pessoas-faixa" aria-labelledby="h-pessoas">
+    <div class="pessoas-faixa-texto">
+      <h2 id="h-pessoas">Quem faz o TrAce</h2>
+      <a class="mod-btn mod-btn-claro" href="{{ '/membros/' | relative_url }}">Conhecer o grupo</a>
+    </div>
+    <ul class="mod-avatares" data-sorteio data-fixos="{{ n_fixos }}" data-mostrar="9">
+      {%- for m in com_foto %}
+      <li{% if forloop.index > 9 %} hidden{% endif %}>{% include img.html nome=m.foto alt="" sizes="5rem" %}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  {%- if page.blocos and page.blocos.size > 0 %}
+  <div class="blocos-sobre">
+    {%- for b in page.blocos %}
+    <section class="bloco-sobre" aria-labelledby="h-bs-{{ forloop.index }}">
+      <h2 id="h-bs-{{ forloop.index }}">{{ b.titulo }}</h2>
+      <p>{{ b.texto }}</p>
+    </section>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+
+  {%- if page.galeria == 'grupo' %}
+  <section class="galeria-sec" aria-labelledby="h-galeria">
+    <h2 id="h-galeria">Galeria</h2>
+    {% include galeria.html itens=site.data.galeria_grupo rotulo="Galeria de fotos do grupo" %}
+  </section>
+  {%- endif %}
+
+
+  {%- if site.data.apoio and site.data.apoio.size > 0 %}
+  <section class="apoio-faixa" aria-labelledby="h-apoio-pg">
+    <h2 id="h-apoio-pg">Apoio</h2>
+    <ul>
+      {%- for a in site.data.apoio %}
+      <li>{% if a.url and a.url != '' %}<a href="{{ a.url }}" target="_blank" rel="noopener noreferrer">{% include img.html nome=a.imagem alt=a.nome sizes="10rem" %}<span class="so-leitor"> (abre em outra guia)</span></a>{% else %}{% include img.html nome=a.imagem alt=a.nome sizes="10rem" %}{% endif %}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  {%- assign ig = site.redes.instagram | default: '' -%}
+  {%- if page.redes and ig != '' %}
+  <section class="encontre" aria-labelledby="h-encontre">
+    <h2 id="h-encontre">Onde nos encontrar</h2>
+    <p class="encontre-botoes">
+      <a class="mod-btn mod-btn-claro" href="{{ ig }}" target="_blank" rel="noopener noreferrer"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-instagram"></use></svg>Instagram<span class="so-leitor"> (abre em outra guia)</span></a>
+      <a class="mod-btn mod-btn-borda" href="{{ '/contato/' | relative_url }}"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-email"></use></svg>Fale com a gente</a>
+    </p>
+  </section>
+  {%- endif %}
+</div>
