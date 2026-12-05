@@ -38,8 +38,7 @@ temas:
 # (Os projetos de hoje usam 1, 2, 3, 4. Obrigatório.)
 ordem: 5
 
-# Aparecer na página inicial? Deixe "true". Para não aparecer, APAGUE a linha.
-destaque: true
+# Na página inicial aparecem os primeiros projetos da lista (pela "ordem"). Não precisa marcar nada.
 
 # Imagens: só o nome, SEM tamanho e SEM ".webp" (exemplo: projetos/meu-projeto-capa).
 # Elas precisam ter sido preparadas antes: peça ajuda para gerar os tamanhos.
@@ -47,12 +46,17 @@ imagem: projetos/nome-da-imagem-do-cartao
 capa: projetos/nome-da-imagem-do-banner
 capa_alt: Descreva em uma frase o que aparece na imagem do banner.
 
-# Ficha do projeto (cada item tem "rotulo" e "valor")
+# Ficha do projeto: os campos são sempre os mesmos. O que ficar vazio ("") some da página.
 ficha:
-- rotulo: Parceria
-  valor: Nome da parceria
-- rotulo: Formato
-  valor: Impresso e digital
+  coordenacao: ""
+  parceria: Nome da parceria
+  financiamento: ""
+  formato: Impresso e digital
+  publico: ""
+  objetivo: ""
+  recorte: ""
+  aplicacao: ""
+  outras: ""
 
 # Galeria de imagens. Se não tiver, APAGUE todo este bloco "galeria:".
 galeria:

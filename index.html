@@ -5,7 +5,9 @@ tema: inicio
 permalink: /
 ---
 {%- assign t = site.data.textos.inicio -%}
-{%- assign destaques = site.projetos | where_exp: "p", "p.par == nil" | where: "destaque", true | sort: "ordem" %}
+{%- assign destaques = site.projetos | where_exp: "p", "p.par == nil" | sort: "ordem" %}
+{%- assign qtd_proj = t.qtd_projetos | default: 3 | plus: 0 -%}
+{%- assign qtd_prod = t.qtd_producoes | default: 5 | plus: 0 -%}
 {%- assign recentes = site.producoes | sort: "ano" | reverse %}
 <div class="mod">
 
@@ -51,7 +53,7 @@ permalink: /
     <a class="botao-peq" href="{{ '/projetos/' | relative_url }}">Ver todos</a>
   </div>
   <ul class="cartoes">
-    {%- for p in destaques %}
+    {%- for p in destaques limit: qtd_proj %}
     {% include projeto-item.html projeto=p %}
     {%- endfor %}
   </ul>
@@ -65,7 +67,7 @@ permalink: /
     <a class="botao-peq" href="{{ '/producoes/' | relative_url }}">Ver todas</a>
   </div>
   <ul class="cartoes">
-    {%- for r in recentes limit: 5 %}
+    {%- for r in recentes limit: qtd_prod %}
     {% include producao-item.html producao=r %}
     {%- endfor %}
   </ul>

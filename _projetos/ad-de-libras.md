@@ -10,17 +10,19 @@ temas:
 - audiodescrição
 - pesquisa
 ordem: 2
-destaque: true
 imagem: projetos/ad-libras-capa
 capa: projetos/ad-libras-banner
 capa_alt: Imagem ilustrativa do projeto AD de Libras.
 ficha:
-- rotulo: Recorte
-  valor: Sinais icônicos, comuns e complexos
-- rotulo: Objetivo
-  valor: Propor diretrizes de audiodescrição
-- rotulo: Aplicação
-  valor: Pesquisa e formação em acessibilidade
+  coordenacao: ''
+  parceria: ''
+  financiamento: ''
+  formato: ''
+  publico: ''
+  objetivo: Propor diretrizes de audiodescrição
+  recorte: Sinais icônicos, comuns e complexos
+  aplicacao: Pesquisa e formação em acessibilidade
+  outras: ''
 galeria:
 - imagem: projetos/ad-libras-banner
   alt: Imagem placeholder do projeto AD de Libras, usada para representar a futura galeria.

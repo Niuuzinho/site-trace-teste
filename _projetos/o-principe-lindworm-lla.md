@@ -13,12 +13,15 @@ imagem: projetos/lindworm-capa
 capa: projetos/lindworm-banner
 capa_alt: Banner ilustrado do projeto O Príncipe Lindworm, com céu em tons de azul, vitral central e serpente verde enrolada ao redor do título.
 ficha:
-- rotulo: Parceria
-  valor: Grupo PRO.SOM
-- rotulo: Formato
-  valor: Impresso + digital + videolivro
-- rotulo: Público de interesse
-  valor: Pessoas cegas, com baixa visão, dislexia e outros perfis de leitura acessível
+  coordenacao: ''
+  parceria: Grupo PRO.SOM
+  financiamento: ''
+  formato: Impresso + digital + videolivro
+  publico: Pessoas cegas, com baixa visão, dislexia e outros perfis de leitura acessível
+  objetivo: ''
+  recorte: ''
+  aplicacao: ''
+  outras: ''
 galeria:
 - imagem: projetos/lindworm-banner
   alt: Banner principal do projeto O Príncipe Lindworm, com título e serpente verde em destaque.

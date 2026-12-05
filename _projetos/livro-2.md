@@ -9,17 +9,21 @@ temas:
 - livro
 - acervo
 ordem: 3
-destaque: true
 imagem: placeholders/livro2
 capa: placeholders/livro2
 capa_alt: Imagem placeholder de livro para projeto futuro.
 ficha:
-- rotulo: Situação
-  valor: Página reservada para preenchimento futuro
-- rotulo: Tipo
-  valor: Projeto placeholder
-- rotulo: Uso
-  valor: Manter a arquitetura do acervo desde já
+  coordenacao: ''
+  parceria: ''
+  financiamento: ''
+  formato: Projeto placeholder
+  publico: ''
+  objetivo: ''
+  recorte: ''
+  aplicacao: ''
+  outras: 'Situação: Página reservada para preenchimento futuro
+
+    Uso: Manter a arquitetura do acervo desde já'
 galeria:
 - imagem: placeholders/livro2
   alt: Capa placeholder para o projeto Livro 2.
