@@ -1902,3 +1902,31 @@ html .mod-folha .mod-tile:hover .mod-tile-icone { color: var(--papel); }
 html .mod-folha .mod-tile-icone { margin: 0; }
 html .mod-folha .mod-tile-icone .icone { width: 1.6rem; height: 1.6rem; }
 html .mod-folha .mod-tile-nome { font-size: 1.05rem; }
+
+/* ==========================================================================
+   Direção acadêmica, 7ª rodada: o desenho do carrossel (moldura + etiqueta no canto) repetido
+   em todas as seções da inicial. A etiqueta é o título da seção; o link "Ver todas" fica no canto direito.
+   ========================================================================== */
+html .mod-folha .mod-secao { border: 2px solid var(--tinta); border-radius: 0.25rem; background: var(--papel); overflow: hidden; }
+html .mod-folha .mod-secao-topo { display: flex; align-items: stretch; justify-content: space-between; gap: var(--e3); margin: 0; padding: 0; border-bottom: 2px solid var(--tinta); }
+html .mod-folha .mod-secao-topo h2 { margin: 0; padding: 0.7rem 1.5rem; background: var(--tinta); color: var(--papel); font-size: 0.95rem; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; display: flex; align-items: center; }
+html .mod-folha .mod-secao-topo h2::before, html .mod-folha .mod-secao-topo h2::after { display: none; }
+html .mod-folha .mod-secao-topo .botao-peq { align-self: center; margin-right: var(--e4); }
+html .mod-folha .noticias-home, html .mod-folha .mod-secao .cartoes { padding: var(--e5); }
+html .mod-folha .mod-lista .cartoes { padding: 0 var(--e5); }
+html .mod-folha .mod-lista .cartao-ref:first-child { border-top: 0; }
+html .mod-folha .mod-lista .cartao-ref:last-child { border-bottom: 0; }
+html .mod-folha .mod-fim .mod-avatares { padding: var(--e5) var(--e5) var(--e5) calc(var(--e5) + 0.9rem); justify-content: center; }
+
+/* quem faz o TrAce (faixa escura): moldura clara, etiqueta amarela */
+html .mod-folha .mod-faixa:has(.mod-fim) .mod-secao { background: transparent; border-color: #fff; }
+html .mod-folha .mod-faixa:has(.mod-fim) .mod-secao-topo { border-bottom-color: #fff; }
+html .mod-folha .mod-faixa:has(.mod-fim) .mod-secao-topo h2 { background: #ffd45c; color: #1b1400; }
+html .mod-folha .mod-faixa:has(.mod-fim) .mod-secao-topo .botao-peq { color: #fff; border-color: #fff; }
+html .mod-folha .mod-faixa:has(.mod-fim) .mod-secao-topo .botao-peq::after { content: none; }
+html .mod-folha .mod-faixa:has(.mod-fim) .mod-secao-topo .botao-peq:hover:not([disabled]) { background: #fff; color: #1b1400; }
+html[data-contraste] .mod-folha .mod-faixa:has(.mod-fim) .mod-secao { border-color: var(--tinta); }
+html[data-contraste] .mod-folha .mod-faixa:has(.mod-fim) .mod-secao-topo { border-bottom-color: var(--tinta); }
+html[data-contraste] .mod-folha .mod-faixa:has(.mod-fim) .mod-secao-topo h2 { background: var(--tinta); color: var(--papel); }
+html[data-contraste] .mod-folha .mod-faixa:has(.mod-fim) .mod-secao-topo .botao-peq { color: var(--tinta); border-color: var(--tinta); }
+@media (max-width: 47.99em) { html .mod-folha .noticias-home, html .mod-folha .mod-secao .cartoes { padding: var(--e4); } html .mod-folha .mod-lista .cartoes { padding: 0 var(--e4); } html .mod-folha .mod-secao-topo h2 { padding: 0.6rem 1rem; } }
