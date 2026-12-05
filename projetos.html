@@ -14,6 +14,7 @@ permalink: /projetos/
     <aside class="filtros so-js" aria-label="Filtros de projetos">
       <details class="filtros-det" open>
         <summary>Filtrar projetos</summary>
+        <div class="filtros-corpo">
         <p>Use a busca e os filtros abaixo para explorar o acervo.</p>
         <label class="campo" for="busca-lista">Buscar</label>
         <input id="busca-lista" type="search" data-busca placeholder="Título, tema ou palavra-chave" autocomplete="off">
@@ -32,11 +33,14 @@ permalink: /projetos/
           </fieldset>
         </div>
         <button class="botao-peq" type="button" data-limpar>Limpar filtros</button>
+        </div>
       </details>
     </aside>
-    <div class="principal">
-      <p class="contagem" role="status" aria-live="polite" data-contagem></p>
-      <h2 class="so-leitor">Lista de projetos</h2>
+    <div class="principal quadro">
+      <div class="quadro-topo">
+        <h2>Lista de projetos</h2>
+        <p class="contagem" role="status" aria-live="polite" data-contagem></p>
+      </div>
       <ul class="cartoes">
         {%- for p in projetos %}
         {% include projeto-item.html projeto=p filtravel=true %}
