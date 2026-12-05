@@ -28,6 +28,9 @@ galeria:
 - imagem: banners/conheca-projetos
   alt: Banner alternativo usado na homepage do projeto.
   legenda: Legenda placeholder 2
+- imagem: banners/conheca-projetos
+  alt: Banner alternativo usado na homepage do projeto.
+  legenda: Legenda placeholder 3
 pdf: /assets/docs/placeholder-projeto.pdf
 equipe:
 - nome: Elaine Alves Soares
