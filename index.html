@@ -101,18 +101,16 @@ permalink: /
 </div>
 
 <div class="mod-faixa mod-faixa-areia">
-<section class="container mod-fim" aria-labelledby="h-quem">
-  <div class="mod-cta">
-    <div class="mod-cta-texto">
-      <h2 id="h-quem">Quem faz o TrAce</h2>
-      <a class="mod-btn mod-btn-claro" href="{{ '/membros/' | relative_url }}">Conhecer o grupo</a>
-    </div>
-    <ul class="mod-avatares" data-sorteio data-fixos="{{ n_fixos }}" data-mostrar="9">
-      {%- for m in com_foto %}
-      <li{% if forloop.index > 9 %} hidden{% endif %}>{% include img.html nome=m.foto alt="" sizes="5rem" %}</li>
-      {%- endfor %}
-    </ul>
+<section class="container mod-secao mod-fim" aria-labelledby="h-quem">
+  <div class="mod-secao-topo">
+    <h2 id="h-quem">Quem faz o TrAce</h2>
+    <a class="botao-peq" href="{{ '/membros/' | relative_url }}">Conhecer o grupo</a>
   </div>
+  <ul class="mod-avatares" data-sorteio data-fixos="{{ n_fixos }}" data-mostrar="9">
+    {%- for m in com_foto %}
+    <li{% if forloop.index > 9 %} hidden{% endif %}>{% include img.html nome=m.foto alt="" sizes="5rem" %}</li>
+    {%- endfor %}
+  </ul>
 </section>
 </div>
 
