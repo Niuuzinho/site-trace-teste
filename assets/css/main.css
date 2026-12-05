@@ -2935,3 +2935,8 @@ html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.
 .perfil-mais[hidden] { display: none; }
 .perfil-mais { cursor: pointer; }
 .perfil-mais::before { content: ""; width: 1.1rem; height: 1.1rem; background: linear-gradient(currentColor, currentColor) center / 100% 2.5px no-repeat, linear-gradient(currentColor, currentColor) center / 2.5px 100% no-repeat; }
+
+/* botão X da janela de perfil */
+.dialogo-perfil .perfil-fechar { position: absolute; top: var(--e3); right: var(--e3); z-index: 3; width: 2.75rem; height: 2.75rem; padding: 0; border: 2px solid var(--t-tinta); border-radius: 50%; background: #fff; color: var(--t-tinta); cursor: pointer; display: grid; place-items: center; font-size: 0; transition: background-color 0.15s ease, color 0.15s ease; }
+.dialogo-perfil .perfil-fechar::before { content: ""; width: 1.1rem; height: 1.1rem; background: linear-gradient(45deg, transparent calc(50% - 1.25px), currentColor calc(50% - 1.25px) calc(50% + 1.25px), transparent calc(50% + 1.25px)), linear-gradient(-45deg, transparent calc(50% - 1.25px), currentColor calc(50% - 1.25px) calc(50% + 1.25px), transparent calc(50% + 1.25px)); }
+.dialogo-perfil .perfil-fechar:hover { background: var(--t-forte); border-color: var(--t-forte); color: #fff; }
