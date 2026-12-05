@@ -1981,3 +1981,38 @@ html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao .noticia-cat
 html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-tile, html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-tile:hover { background: var(--tile); color: #fff; border-color: var(--tile); border-bottom-color: rgb(0 0 0 / 0.35); }
 html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-tile .mod-tile-icone, html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-tile .mod-tile-nome { color: #fff; }
 html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-tile:hover { background: var(--tinta); border-color: var(--tinta); }
+
+/* ==========================================================================
+   Notícias (inicial) redesenhadas + espaço menor entre as seções
+   ========================================================================== */
+html .mod-folha .mod-faixa, html .mod-folha .mod-faixa + .mod-faixa { padding-top: var(--e3); padding-bottom: var(--e3); }
+html .mod-folha .mod-faixa-abre { padding-top: var(--e6); padding-bottom: var(--e3); }
+html .mod-folha .mod-faixa:has(.mod-fim) { margin-top: var(--e5); }
+html .mod-folha .mod-atalhos { margin-top: var(--e4); }
+
+/* lista de notícias (página /noticias/ e mini-lista): bloco de data à esquerda */
+.noticia-linha { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr); gap: var(--e4); align-items: center; }
+.noticia-data { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0.55rem 0.3rem; background: var(--sec, var(--f-inicio)); color: #fff; border-radius: 0.25rem; line-height: 1.1; text-align: center; font-variant-numeric: tabular-nums; }
+.noticia-dia { font-size: 1.7rem; font-weight: 700; }
+.noticia-mes { margin-top: 0.15rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.noticia-info .noticia-cat { margin: 0 0 0.15rem; }
+.noticia-linha .noticia-info h3 { font-size: 1.05rem; }
+.noticias-ano .noticia-linha { padding: var(--e3) 0; }
+.noticias-ano .noticia-linha:first-child { padding-top: var(--e3); }
+
+/* na inicial: destaque como cartão + lista de cartões com a mesma altura */
+.noticias-home { align-items: stretch; }
+html .mod-folha .noticias-home { gap: var(--e5); }
+.noticia-dest { display: flex; flex-direction: column; background: #fff; border: 1px solid color-mix(in srgb, var(--sec, var(--f-inicio)) 40%, #fff); border-radius: 0.375rem; overflow: hidden; }
+.noticia-dest-img { margin: 0; }
+.noticia-dest-img img { border-radius: 0; aspect-ratio: 16 / 8; }
+.noticia-dest-corpo { display: flex; flex-direction: column; flex: 1; padding: var(--e4) var(--e5) var(--e4); }
+.noticia-dest-corpo p:nth-of-type(2) { flex: 1; }
+.noticia-mais { display: flex; align-items: center; gap: 0.4rem; margin: var(--e3) 0 0; font-weight: 700; font-size: 0.95rem; color: var(--sec-i, var(--i-inicio)); }
+.noticia-mais .icone { width: 1.1rem; height: 1.1rem; }
+.noticias-home .noticias-lista { display: grid; grid-auto-rows: 1fr; gap: var(--e3); }
+.noticias-home .noticia-linha, .noticias-home .noticia-linha:first-child { padding: var(--e3) var(--e4) var(--e3) var(--e3); background: #fff; border: 1px solid color-mix(in srgb, var(--sec, var(--f-inicio)) 40%, #fff); border-radius: 0.375rem; }
+.noticias-home .noticia-linha:hover { border-color: var(--sec, var(--f-inicio)); }
+.noticias-home .noticia-data { align-self: stretch; }
+html[data-contraste] .noticia-data { background: var(--tinta); color: var(--papel); }
+html[data-escuro] .noticia-dest, html[data-escuro] .noticias-home .noticia-linha { background: var(--cartao); }

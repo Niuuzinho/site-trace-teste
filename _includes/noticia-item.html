@@ -1,8 +1,13 @@
 {%- comment -%}
-  Linha de notícia (lista): data, categoria e título. Parâmetro: noticia (obrigatório).
+  Linha de notícia (lista): bloco de data, categoria e título. Parâmetro: noticia (obrigatório).
 {%- endcomment -%}
 {%- assign n = include.noticia -%}
+{%- assign meses = "jan,fev,mar,abr,mai,jun,jul,ago,set,out,nov,dez" | split: "," -%}
+{%- assign mes_i = n.date | date: "%-m" | minus: 1 -%}
 <li class="noticia-linha">
-  <p class="noticia-meta"><time datetime="{{ n.date | date: '%Y-%m-%d' }}">{{ n.date | date: "%d/%m/%Y" }}</time>{% if n.categoria %} <span class="noticia-cat">{{ n.categoria }}</span>{% endif %}</p>
-  <h3><a href="{{ n.url | relative_url }}">{{ n.title }}</a></h3>
+  <time class="noticia-data" datetime="{{ n.date | date: '%Y-%m-%d' }}"><span class="so-leitor">{{ n.date | date: "%d/%m/%Y" }}</span><span class="noticia-dia" aria-hidden="true">{{ n.date | date: "%d" }}</span><span class="noticia-mes" aria-hidden="true">{{ meses[mes_i] }} {{ n.date | date: "%Y" }}</span></time>
+  <div class="noticia-info">
+    {%- if n.categoria %}<p class="noticia-cat">{{ n.categoria }}</p>{% endif %}
+    <h3><a href="{{ n.url | relative_url }}">{{ n.title }}</a></h3>
+  </div>
 </li>
