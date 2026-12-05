@@ -3,7 +3,6 @@
 # Depois de mudar este arquivo, reinicie o Jekyll (ele só lê este arquivo ao iniciar).
 # ============================================================================
 title: TrAce
-descricao: Grupo de pesquisa em tradução e acessibilidade do Instituto de Letras da UFBA.
 lang: pt-BR
 
 # Endereço do site.
@@ -14,34 +13,7 @@ lang: pt-BR
 url: ""
 baseurl: "/site-trace-teste"
 
-# Formulário de contato.
-# Enquanto estiver vazio, o formulário é apenas demonstrativo (não envia nada).
-# Para receber mensagens de verdade, crie um formulário gratuito em um serviço como
-# Formspree ou Getform e cole aqui o endereço que ele fornecer. Exemplo:
-# formulario_url: "https://formspree.io/f/xxxxxxxx"
-formulario_url: "https://formspree.io/f/mvkzkkpo"
-
-# Redes sociais do rodapé. Só aparecem as que tiverem endereço preenchido.
-redes:
-  youtube: ""
-  instagram: "https://www.instagram.com/tracegrupo/"
-
-# Canais da página Contato. Só aparecem os que tiverem texto preenchido.
-contato:
-  email: "andrealexandrinoribeiro@gmail.com"
-  endereco: ""
-  # Opções da lista "Assunto" do formulário (edite à vontade; para tirar a lista, deixe vazio: assuntos: [])
-  assuntos:
-    - Dúvida
-    - Sugestão
-    - Parceria
-    - Outro assunto
-
-# Texto de apresentação do rodapé
-rodape:
-  sobre: Grupo de pesquisa em tradução e acessibilidade do Instituto de Letras da UFBA.
-  complemento: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer pharetra, erat non viverra posuere, nibh nibh interdum sapien, vitae facilisis risus justo a nunc."
-  assinatura: TrAce · Tradução e Acessibilidade · Salvador, BA
+# Descrição, formulário, redes sociais, contato e rodapé: ficam em _data/geral.yml (editável pelo painel).
 
 # Projetos e produções são "coleções": cada item é um arquivo de texto em
 # _projetos/ ou _producoes/ e ganha sua própria página automaticamente.

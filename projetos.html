@@ -4,11 +4,12 @@ title: Projetos
 tema: projetos
 permalink: /projetos/
 ---
+{%- assign t = site.data.textos.projetos -%}
 {%- assign projetos = site.projetos | sort: "ordem" -%}
 {%- assign situacoes = projetos | map: "situacao" | uniq | sort -%}
 {%- assign temas_txt = projetos | map: "temas" | join: "|" -%}
 {%- assign temas = temas_txt | split: "|" | uniq | sort_natural -%}
-{% include topo.html titulo="Projetos do TrAce" lead="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis a erat nec sem feugiat tincidunt. Donec quis lorem eu risus lacinia tristique vitae quis libero." %}
+{% include topo.html titulo=t.titulo lead=t.apresentacao %}
 <div class="container pagina-corpo">
   <div class="com-filtros" data-filtravel data-unidade="projeto(s) exibido(s).">
     <aside class="filtros so-js" aria-label="Filtros de projetos">

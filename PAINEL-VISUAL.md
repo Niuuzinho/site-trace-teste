@@ -13,6 +13,17 @@ O arquivo `.pages.yml` (na raiz do repositório) já está pronto. Ele ensina ao
 - Cada salvamento vira um commit no GitHub. Em 1 ou 2 minutos o site publicado se atualiza (veja a aba Actions).
 - Para dar acesso a outras pessoas do grupo: no Pages CMS, abra o repositório e use **Collaborators** (convite por e-mail). Elas também precisam ter permissão de escrita no repositório do GitHub.
 
+## O que dá para editar por aqui
+- **Projetos, Produções, Notícias:** um item por arquivo (criar, editar, apagar).
+- **Pessoas do grupo, Egressos:** as listas de Membros.
+- **Textos das páginas:** títulos, apresentações e títulos de seção de todas as páginas (inicial, Membros, Projetos, Produções, Notícias, Contato, rodapé, erro 404).
+- **Página Quem somos:** texto de apresentação e foto principal.
+- **Slides da página inicial, Fotos de Quem somos, Instituições que apoiam:** listas com imagens.
+- **Informações gerais e rodapé:** e-mail, Instagram, YouTube, textos do rodapé e opções do assunto do formulário.
+- **Menu do site:** os nomes dos itens do menu.
+
+Não editável por aqui (precisa de ajuda): o logo e o símbolo do TrAce, as cores e o desenho das páginas, e os textos pequenos de botões e avisos (como "Limpar filtros" ou "Baixar PDF").
+
 ## Como enviar imagens
 1. No campo de imagem (por exemplo, "Imagem do cartão"), clique para escolher e **envie a foto original** (JPG ou PNG). Ela vai para a pasta `imagens-novas/`.
 2. Clique em **Save**.

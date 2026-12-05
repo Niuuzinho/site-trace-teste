@@ -159,3 +159,149 @@ content:
       - { name: nome, label: "Nome da instituição", type: string }
       - { name: imagem, label: "Logo da instituição", type: image, options: { media: imagens, path: imagens-novas/apoio, extensions: [jpg, jpeg, png, webp] } }
       - { name: url, label: "Site da instituição (endereço)", type: string }
+
+  # ------------------------------------------------ TEXTOS E CONFIGURAÇÕES GERAIS
+  - name: textos
+    label: Textos das páginas (títulos, apresentações, seções)
+    type: file
+    path: _data/textos.yml
+    fields:
+      - name: inicio
+        label: "Página inicial"
+        type: object
+        fields:
+          - { name: portal, label: "Palavra pequena acima do nome (ex.: Portal)", type: string }
+          - { name: nome, label: "Nome grande do topo", type: string }
+          - { name: subtitulo, label: "Frase em amarelo abaixo do nome", type: string }
+          - { name: apresentacao, label: "Texto de apresentação do topo", type: text }
+          - { name: avisos_titulo, label: "Título da seção do carrossel e das notícias", type: string }
+          - { name: destaques_titulo, label: "Título da seção de projetos em destaque", type: string }
+          - { name: recentes_titulo, label: "Título da seção de produções recentes", type: string }
+      - name: quem_faz
+        label: "Faixa 'Quem faz o TrAce' (inicial e Quem somos)"
+        type: object
+        fields:
+          - { name: titulo, label: "Título da faixa", type: string }
+          - { name: botao, label: "Texto do botão", type: string }
+      - name: membros
+        label: "Página Membros"
+        type: object
+        fields:
+          - { name: titulo, label: "Título da página", type: string }
+          - { name: intro_1, label: "Texto de abertura, 1º parágrafo", type: text }
+          - { name: intro_2, label: "Texto de abertura, 2º parágrafo (recado)", type: text }
+          - { name: orientadora_titulo, label: "Título da seção da orientadora", type: string }
+          - { name: membros_titulo, label: "Título da seção dos membros", type: string }
+          - { name: consultores_titulo, label: "Título da seção dos consultores", type: string }
+          - { name: egressos_titulo, label: "Título da seção dos egressos", type: string }
+      - name: projetos
+        label: "Página Projetos (lista)"
+        type: object
+        fields:
+          - { name: titulo, label: "Título da página", type: string }
+          - { name: apresentacao, label: "Texto de apresentação (abaixo do título)", type: text }
+      - name: producoes
+        label: "Página Produções (lista)"
+        type: object
+        fields:
+          - { name: titulo, label: "Título da página", type: string }
+          - { name: apresentacao, label: "Texto de apresentação (abaixo do título)", type: text }
+      - name: noticias
+        label: "Página Notícias (lista)"
+        type: object
+        fields:
+          - { name: titulo, label: "Título da página", type: string }
+          - { name: apresentacao, label: "Texto de apresentação (abaixo do título)", type: text }
+      - name: contato
+        label: "Página Contato"
+        type: object
+        fields:
+          - { name: titulo, label: "Título da página", type: string }
+          - { name: canais_titulo, label: "Título do bloco da esquerda (canais)", type: string }
+          - { name: apresentacao, label: "Texto do bloco da esquerda", type: text }
+          - { name: form_titulo, label: "Título do formulário", type: string }
+          - { name: form_ajuda, label: "Texto de ajuda embaixo do campo Mensagem", type: text }
+      - name: quem_somos
+        label: "Títulos de seção da página Quem somos"
+        type: object
+        fields:
+          - { name: galeria_titulo, label: "Título da galeria de fotos", type: string }
+          - { name: encontre_titulo, label: "Título do bloco com Instagram e contato", type: string }
+          - { name: apoio_titulo, label: "Título da faixa de apoio", type: string }
+      - name: rodape
+        label: "Títulos do rodapé"
+        type: object
+        fields:
+          - { name: projetos_titulo, label: "Título da coluna de projetos", type: string }
+          - { name: acesso_titulo, label: "Título da coluna de acesso rápido", type: string }
+          - { name: apoio_titulo, label: "Título da faixa de apoio", type: string }
+      - name: erro
+        label: "Página 'não encontrada' (erro 404)"
+        type: object
+        fields:
+          - { name: texto, label: "Mensagem", type: text }
+          - { name: botao, label: "Texto do botão", type: string }
+
+  - name: quem-somos
+    label: Página Quem somos (texto e foto principal)
+    type: file
+    path: quem-somos.md
+    fields:
+      - { name: layout, label: "Layout (avançado, não mexa)", type: string }
+      - { name: tema, label: "Cor da página (avançado, não mexa)", type: string }
+      - { name: title, label: "Título da página", type: string }
+      - { name: permalink, label: "Endereço da página (avançado, não mexa)", type: string }
+      - { name: imagem, label: "Foto principal", type: image, options: { media: imagens, path: imagens-novas/banners, extensions: [jpg, jpeg, png, webp] } }
+      - { name: imagem_alt, label: "Descrição da foto principal (para quem não enxerga)", type: text }
+      - { name: galeria, label: "Galeria (avançado, não mexa)", type: string }
+      - { name: pessoas, label: "Mostrar a faixa 'Quem faz o TrAce'?", type: boolean }
+      - { name: redes, label: "Mostrar o bloco com Instagram e contato?", type: boolean }
+      - { name: body, label: "Texto de apresentação do grupo", type: rich-text }
+
+  - name: geral
+    label: Informações gerais e rodapé (contatos, redes, formulário)
+    type: file
+    path: _data/geral.yml
+    fields:
+      - { name: descricao, label: "Descrição do site (aparece em buscadores)", type: text }
+      - { name: formulario_url, label: "Endereço do formulário (Formspree)", type: string, description: "Não mude, a não ser que troque o serviço de formulário." }
+      - name: redes
+        label: "Redes sociais (só aparecem as preenchidas)"
+        type: object
+        fields:
+          - { name: instagram, label: "Endereço do Instagram", type: string }
+          - { name: youtube, label: "Endereço do YouTube", type: string }
+      - name: contato
+        label: "Contato (página Contato)"
+        type: object
+        fields:
+          - { name: email, label: "E-mail do grupo", type: string }
+          - { name: endereco, label: "Endereço físico (opcional)", type: string }
+          - { name: assuntos, label: "Opções da lista 'Assunto' do formulário (uma por linha)", type: string, list: true }
+      - name: rodape
+        label: "Textos do rodapé"
+        type: object
+        fields:
+          - { name: sobre, label: "Frase de apresentação", type: text }
+          - { name: complemento, label: "Segundo texto", type: text }
+          - { name: assinatura, label: "Linha final (assinatura)", type: string }
+
+  - name: menu
+    label: Menu do site (nomes e endereços)
+    type: file
+    path: _data/navegacao.yml
+    list: true
+    fields:
+      - { name: titulo, label: "Nome que aparece no menu", type: string }
+      - { name: url, label: "Endereço da página (avançado)", type: string }
+      - { name: tema, label: "Cor da página (avançado)", type: string }
+      - { name: secao, label: "Endereços que marcam este item (avançado)", type: string, list: true }
+      - { name: auto, label: "Lista automática (avançado, não mexa)", type: string }
+      - name: filhos
+        label: "Itens do submenu"
+        type: object
+        list: true
+        fields:
+          - { name: titulo, label: "Nome do item", type: string }
+          - { name: url, label: "Endereço da página (avançado)", type: string }
+          - { name: tema, label: "Cor da página (avançado)", type: string }

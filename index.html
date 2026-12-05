@@ -4,6 +4,7 @@ title: Início
 tema: inicio
 permalink: /
 ---
+{%- assign t = site.data.textos.inicio -%}
 {%- assign destaques = site.projetos | where_exp: "p", "p.par == nil" | where: "destaque", true | sort: "ordem" %}
 {%- assign recentes = site.producoes | sort: "ano" | reverse %}
 <div class="mod">
@@ -12,9 +13,9 @@ permalink: /
 <section class="container mod-topo" aria-labelledby="h-mod-titulo">
   <div class="mod-hero">
     <div class="mod-hero-texto">
-      <h1 id="h-mod-titulo"><span class="mod-h1-portal">Portal</span> <span class="mod-h1-trace">TrAce</span></h1>
-      <p class="mod-sub">Tradução, acessibilidade e pesquisa</p>
-      <p class="mod-lead">Reunimos projetos, pesquisas e produções voltados à ampliação do acesso à informação, à cultura e à leitura em formatos mais inclusivos.</p>
+      <h1 id="h-mod-titulo"><span class="mod-h1-portal">{{ t.portal | escape }}</span> <span class="mod-h1-trace">{{ t.nome | escape }}</span></h1>
+      <p class="mod-sub">{{ t.subtitulo | escape }}</p>
+      <p class="mod-lead">{{ t.apresentacao | escape }}</p>
     </div>
   </div>
 </section>
@@ -26,11 +27,11 @@ permalink: /
 <div class="mod-faixa mod-faixa-areia mod-faixa-abre">
 <section class="container mod-secao mod-noticias" aria-labelledby="h-novidades">
   <div class="mod-secao-topo">
-    <h2 id="h-novidades">Avisos e novidades</h2>
+    <h2 id="h-novidades">{{ t.avisos_titulo | escape }}</h2>
     <a class="botao-peq" href="{{ '/noticias/' | relative_url }}">Ver todas<span class="so-leitor"> as notícias</span></a>
   </div>
   <div class="mod-hero-card mod-car-dentro">
-    {% include carrossel.html itens=site.data.carrossel rotulo="Avisos e novidades" %}
+    {% include carrossel.html itens=site.data.carrossel rotulo=t.avisos_titulo %}
   </div>
   <h3 class="so-leitor">Últimas notícias</h3>
   <ul class="noticias-lista noticias-tres">
@@ -46,7 +47,7 @@ permalink: /
 <div class="mod-faixa mod-faixa-areia">
 <section class="container mod-secao" aria-labelledby="h-destaques">
   <div class="mod-secao-topo">
-    <h2 id="h-destaques">Projetos em destaque</h2>
+    <h2 id="h-destaques">{{ t.destaques_titulo | escape }}</h2>
     <a class="botao-peq" href="{{ '/projetos/' | relative_url }}">Ver todos</a>
   </div>
   <ul class="cartoes">
@@ -60,7 +61,7 @@ permalink: /
 <div class="mod-faixa mod-faixa-clara">
 <section class="container mod-secao mod-lista" aria-labelledby="h-recentes">
   <div class="mod-secao-topo">
-    <h2 id="h-recentes" class="mod-h-roxo">Produções recentes</h2>
+    <h2 id="h-recentes" class="mod-h-roxo">{{ t.recentes_titulo | escape }}</h2>
     <a class="botao-peq" href="{{ '/producoes/' | relative_url }}">Ver todas</a>
   </div>
   <ul class="cartoes">
