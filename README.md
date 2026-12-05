@@ -59,6 +59,10 @@ O passo a passo completo, para o repositório `site-trace-teste`, está em **TUT
 
 **Vídeo do projeto:** o campo `video` recebe só o código do YouTube (o que vem depois de `v=`). Apague a linha para esconder a seção.
 
+## Editar por um painel visual (sem mexer em código)
+
+O arquivo `.pages.yml` já deixa o site pronto para o **Pages CMS**, um painel gratuito em que você edita projetos, produções, notícias, membros e outras listas preenchendo formulários. O passo a passo está em `PAINEL-VISUAL.md`. Para criar uma **notícia** nova pelo GitHub, copie `_modelos/noticia-modelo.md` para `_noticias/`.
+
 ## Cores de cada página
 
 Cada seção tem a sua cor, que aparece na faixa do topo, nos títulos, nos links e na barrinha colorida do menu:
