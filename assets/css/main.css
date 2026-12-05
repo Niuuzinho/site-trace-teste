@@ -2167,9 +2167,6 @@ html .mod-folha .mod-secao-topo .botao-peq:hover::after { transform: translateX(
 html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo { padding: var(--e3) var(--e5); background: color-mix(in srgb, var(--sec) 10%, var(--sec-s)); border-bottom: 1px solid color-mix(in srgb, var(--sec) 25%, #fff); }
 html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo h2 { gap: 0.8rem; font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.55rem); }
 html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo h2::before { display: none; }
-html .sec-icone { display: inline-grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 0.7rem; background: var(--sec, var(--tinta)); color: #fff; }
-html .sec-icone .icone { width: 1.4rem; height: 1.4rem; }
-html[data-escuro] .sec-icone, html[data-contraste] .sec-icone { display: none; }
 
 /* 4. produções: faixa lateral colorida, bloco do tipo em tom suave, etiquetas assimétricas e "Projeto" em destaque */
 html .mod-folha .mod-lista .cartao-ref, html .mod-folha .mod-lista .cartao-ref:hover { border-left: 5px solid var(--f-producoes); border-radius: 0.9rem; }
@@ -2196,7 +2193,6 @@ html .mod-folha .mod-secao-topo .botao-peq::after { display: inline; transform: 
 @media (max-width: 47.99em) {
   html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo { flex-wrap: nowrap; padding: var(--e3) var(--e4); gap: var(--e2); }
   html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo h2 { font-size: 1.1rem; gap: 0.6rem; min-width: 0; }
-  html .sec-icone { width: 2.2rem; height: 2.2rem; }
   html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo .botao-peq { margin: 0; font-size: 0.9rem; }
 }
 
@@ -2238,10 +2234,17 @@ html .mod-car-dentro .car-ponto[aria-current="true"]::before { width: 1.6rem; bo
 }
 html[data-contraste] .mod-car-dentro .car-ponto[aria-current="true"]::before { background: var(--tinta); border-color: var(--tinta); }
 
-/* Quem faz o TrAce: painel verde (cor de Membros) com as fotos soltas e bem visíveis */
-html:not([data-escuro]):not([data-contraste]) .mod-secao.mod-quem { --sec: var(--f-membros); --sec-s: var(--s-membros); --sec-i: var(--i-membros); }
-html .mod-folha .mod-quem .mod-avatares { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e3); margin: 0; padding: var(--e5); }
-html .mod-folha .mod-quem .mod-avatares li { margin: 0; }
-html .mod-folha .mod-quem .mod-avatares img { width: 5.25rem; height: 5.25rem; border: 3px solid #fff; box-shadow: 0 0 0 2px color-mix(in srgb, var(--sec, var(--f-membros)) 45%, #fff); }
-@media (max-width: 47.99em) { html .mod-folha .mod-quem .mod-avatares { padding: var(--e4); gap: var(--e2); } html .mod-folha .mod-quem .mod-avatares img { width: 4rem; height: 4rem; } }
 html .mod-folha { margin-bottom: 0; padding-bottom: var(--e7); }
+
+/* Notícias da inicial: sem "quadradão branco": peças arredondadas translúcidas, data em bloco colorido e seta redonda */
+html .mod-folha .mod-noticias .noticias-tres { gap: var(--e3); }
+html .mod-folha .noticias-tres .noticia-linha, html .mod-folha .noticias-tres .noticia-linha:first-child { position: relative; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--e3); align-items: center; padding: var(--e3) var(--e3) var(--e3) var(--e3); border-radius: 1rem; box-shadow: none; transition: background-color 0.15s ease, box-shadow 0.15s ease; }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .noticias-tres .noticia-linha, html:not([data-escuro]):not([data-contraste]) .mod-folha .noticias-tres .noticia-linha:first-child { background: rgb(255 255 255 / 0.55); border: 0; }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .noticias-tres .noticia-linha:hover { background: #fff; box-shadow: 0 0.3rem 0.9rem -0.5rem rgb(30 30 20 / 0.3); }
+html .mod-folha .noticias-tres .noticia-data { width: 3.75rem; padding: 0.5rem 0.2rem; border-radius: 0.75rem; }
+html .mod-folha .noticias-tres .noticia-linha::after { content: "\2192" / ""; display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: color-mix(in srgb, var(--sec, var(--f-inicio)) 14%, #fff); color: var(--sec-i, var(--i-inicio)); font-size: 1.05rem; line-height: 1; transition: background-color 0.15s ease, color 0.15s ease; }
+html .mod-folha .noticias-tres .noticia-linha:hover::after { background: var(--sec, var(--f-inicio)); color: #fff; }
+html[data-contraste] .mod-folha .noticias-tres .noticia-linha { border: 2px solid var(--tinta); }
+html .mod-folha .mod-faixa:has(.mod-fim) { margin-top: var(--e7); margin-bottom: var(--e7); }
+html .mod-folha .noticias-tres .noticia-data { width: 4.4rem; padding: 0.5rem 0.1rem; }
+html .mod-folha .noticias-tres .noticia-mes { font-size: 0.68rem; letter-spacing: 0.02em; white-space: nowrap; }
