@@ -31,7 +31,7 @@ permalink: /
 <div class="mod-faixa mod-faixa-areia mod-faixa-abre">
 <section class="container mod-secao mod-noticias" aria-labelledby="h-novidades">
   <div class="mod-secao-topo">
-    <h2 id="h-novidades"><span class="sec-icone" aria-hidden="true"><svg class="icone" focusable="false"><use href="#i-aviso"></use></svg></span>Avisos e novidades</h2>
+    <h2 id="h-novidades">Avisos e novidades</h2>
     <a class="botao-peq" href="{{ '/noticias/' | relative_url }}">Ver todas<span class="so-leitor"> as notícias</span></a>
   </div>
   <div class="mod-hero-card mod-car-dentro">
@@ -47,9 +47,25 @@ permalink: /
 </div>
 
 <div class="mod-faixa mod-faixa-areia">
+<section class="container mod-fim" aria-labelledby="h-quem">
+  <div class="mod-cta">
+    <div class="mod-cta-texto">
+      <h2 id="h-quem">Quem faz o TrAce</h2>
+      <a class="mod-btn mod-btn-claro" href="{{ '/membros/' | relative_url }}">Conhecer o grupo</a>
+    </div>
+    <ul class="mod-avatares" data-sorteio data-fixos="{{ n_fixos }}" data-mostrar="9">
+      {%- for m in com_foto %}
+      <li{% if forloop.index > 9 %} hidden{% endif %}>{% include img.html nome=m.foto alt="" sizes="5rem" %}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+</div>
+
+<div class="mod-faixa mod-faixa-areia">
 <section class="container mod-secao" aria-labelledby="h-destaques">
   <div class="mod-secao-topo">
-    <h2 id="h-destaques"><span class="sec-icone" aria-hidden="true"><svg class="icone" focusable="false"><use href="#i-projeto"></use></svg></span>Projetos em destaque</h2>
+    <h2 id="h-destaques">Projetos em destaque</h2>
     <a class="botao-peq" href="{{ '/projetos/' | relative_url }}">Ver todos</a>
   </div>
   <ul class="cartoes">
@@ -63,26 +79,12 @@ permalink: /
 <div class="mod-faixa mod-faixa-clara">
 <section class="container mod-secao mod-lista" aria-labelledby="h-recentes">
   <div class="mod-secao-topo">
-    <h2 id="h-recentes" class="mod-h-roxo"><span class="sec-icone" aria-hidden="true"><svg class="icone" focusable="false"><use href="#i-tipo-artigo"></use></svg></span>Produções recentes</h2>
+    <h2 id="h-recentes" class="mod-h-roxo">Produções recentes</h2>
     <a class="botao-peq" href="{{ '/producoes/' | relative_url }}">Ver todas</a>
   </div>
   <ul class="cartoes">
     {%- for r in recentes limit: 3 %}
     {% include producao-item.html producao=r %}
-    {%- endfor %}
-  </ul>
-</section>
-</div>
-
-<div class="mod-faixa mod-faixa-areia">
-<section class="container mod-secao mod-quem" aria-labelledby="h-quem">
-  <div class="mod-secao-topo">
-    <h2 id="h-quem"><span class="sec-icone" aria-hidden="true"><svg class="icone" focusable="false"><use href="#i-pessoas"></use></svg></span>Quem faz o TrAce</h2>
-    <a class="botao-peq" href="{{ '/membros/' | relative_url }}">Conhecer o grupo</a>
-  </div>
-  <ul class="mod-avatares" data-sorteio data-fixos="{{ n_fixos }}" data-mostrar="9">
-    {%- for m in com_foto %}
-    <li{% if forloop.index > 9 %} hidden{% endif %}>{% include img.html nome=m.foto alt="" sizes="6rem" %}</li>
     {%- endfor %}
   </ul>
 </section>
