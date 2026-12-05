@@ -35,7 +35,6 @@ galeria:
   alt: Banner institucional do TrAce convidando visitantes a conhecer os projetos.
   legenda: Legenda placeholder 4
 video: 
-pdf: /assets/docs/placeholder-projeto.pdf
 equipe:
 - nome: Integrante placeholder 1
   texto: Texto placeholder sobre a participação desta pessoa no projeto.
