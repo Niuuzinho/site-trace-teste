@@ -391,7 +391,7 @@
       botao.hidden = false;
       botao.addEventListener('click', function () {
         var li = botao.closest('li');
-        origem = botao;
+        origem = li.querySelector('.perfil-mais') || botao;
         dlg.setAttribute('data-cat', li.getAttribute('data-cat'));
         pegar('nome').textContent = li.getAttribute('data-nome');
         var etiqueta = li.querySelector('.etiqueta-funcao');
