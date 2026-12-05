@@ -1930,3 +1930,21 @@ html[data-contraste] .mod-folha .mod-faixa:has(.mod-fim) .mod-secao-topo { borde
 html[data-contraste] .mod-folha .mod-faixa:has(.mod-fim) .mod-secao-topo h2 { background: var(--tinta); color: var(--papel); }
 html[data-contraste] .mod-folha .mod-faixa:has(.mod-fim) .mod-secao-topo .botao-peq { color: var(--tinta); border-color: var(--tinta); }
 @media (max-width: 47.99em) { html .mod-folha .noticias-home, html .mod-folha .mod-secao .cartoes { padding: var(--e4); } html .mod-folha .mod-lista .cartoes { padding: 0 var(--e4); } html .mod-folha .mod-secao-topo h2 { padding: 0.6rem 1rem; } }
+
+/* ==========================================================================
+   Direção acadêmica, 8ª rodada: sem fundo próprio no centro (a "folha" fica transparente, só as molduras
+   brancas aparecem), fundo da página em off-white, e "Quem faz o TrAce" de volta à faixa verde de antes.
+   ========================================================================== */
+html:not([data-escuro]):not([data-contraste]) { --fundo: #f6f4ee; --fundo-2: #f6f4ee; --linha: #cfcabd; }
+html .mod-folha { background: none; }
+html .mod-folha .mod-faixa, html .mod-folha .mod-faixa-abre, html .mod-folha .mod-faixa-clara, html .mod-folha .mod-faixa-areia:not(.mod-faixa-abre) { background: none; }
+html .mod-folha .mod-faixa, html .mod-folha .mod-faixa + .mod-faixa { padding-top: var(--e6); padding-bottom: var(--e6); }
+html .mod-folha .mod-faixa-abre { padding-top: var(--e6); padding-bottom: var(--e5); }
+html[data-contraste] .mod-folha .mod-faixa { border-top: 0; }
+
+/* Quem faz o TrAce: a faixa verde de antes, agora de um lado ao outro da tela */
+html .mod-folha .mod-faixa:has(.mod-fim) { background: #0b6360; color: #fff; padding: var(--e8) var(--e7); margin-top: var(--e6); box-shadow: 0 0 0 100vmax #0b6360; clip-path: inset(0 -100vmax); }
+html[data-contraste] .mod-folha .mod-faixa:has(.mod-fim) { box-shadow: none; clip-path: none; background: var(--papel); border-top: 2px solid var(--tinta); }
+html .mod-folha .mod-fim .mod-avatares { padding: 0 0 0 0.9rem; justify-content: flex-start; }
+@media (min-width: 56em) { html .mod-folha .mod-fim .mod-avatares { justify-content: flex-end; } }
+@media (max-width: 47.99em) { html .mod-folha .mod-faixa:has(.mod-fim) { padding: var(--e7) var(--e4); } }
