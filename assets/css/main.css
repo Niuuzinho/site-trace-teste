@@ -1948,3 +1948,13 @@ html[data-contraste] .mod-folha .mod-faixa:has(.mod-fim) { box-shadow: none; cli
 html .mod-folha .mod-fim .mod-avatares { padding: 0 0 0 0.9rem; justify-content: flex-start; }
 @media (min-width: 56em) { html .mod-folha .mod-fim .mod-avatares { justify-content: flex-end; } }
 @media (max-width: 47.99em) { html .mod-folha .mod-faixa:has(.mod-fim) { padding: var(--e7) var(--e4); } }
+
+/* Cartões de projeto da inicial: mais "cara de cartão" (borda, topo colorido, imagem de ponta a ponta, rodapé em faixa) */
+html .mod-folha .cartao-proj, html .mod-folha .cartao-proj:hover { background: var(--papel); border: 1px solid color-mix(in srgb, var(--tinta) 30%, var(--papel)); border-top: 4px solid var(--f-projetos); border-radius: 0.375rem; overflow: hidden; }
+html .mod-folha .cartao-proj:hover { border-color: var(--tinta); border-top-color: var(--f-projetos); }
+html .mod-folha .cartao-proj .cartao-img img { border-radius: 0; }
+html .mod-folha .cartao-proj .cartao-corpo { padding: var(--e4) var(--e4) 0; }
+html .mod-folha .cartao-proj .temas { gap: 0.4rem; padding-bottom: 0; }
+html .mod-folha .cartao-proj .temas li { border: 1px solid var(--linha); border-radius: 0.2rem; padding: 0.15rem 0.55rem; background: none; }
+html .mod-folha .cartao-proj .temas li + li::before { content: none; }
+html .mod-folha .cartao-proj .cartao-mais { margin: var(--e4) calc(var(--e4) * -1) 0; padding: 0.8rem var(--e4); background: var(--faixa-tom); border-top: 1px solid var(--linha); }
