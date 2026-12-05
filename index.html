@@ -6,12 +6,6 @@ permalink: /
 ---
 {%- assign destaques = site.projetos | where_exp: "p", "p.par == nil" | where: "destaque", true | sort: "ordem" %}
 {%- assign recentes = site.producoes | sort: "ano" | reverse %}
-{%- assign orient = site.data.membros | where: "categoria", "orientacao" -%}
-{%- assign equipe_p = site.data.membros | where: "categoria", "membros" -%}
-{%- assign com_foto = "" | split: "" -%}
-{%- for m in orient -%}{%- unless m.foto contains "placeholders" -%}{%- assign com_foto = com_foto | push: m -%}{%- endunless -%}{%- endfor -%}
-{%- assign n_fixos = com_foto.size -%}
-{%- for m in equipe_p -%}{%- unless m.foto contains "placeholders" -%}{%- assign com_foto = com_foto | push: m -%}{%- endunless -%}{%- endfor -%}
 <div class="mod">
 
 <div class="mod-faixa mod-faixa-hero">
@@ -47,21 +41,7 @@ permalink: /
 </section>
 </div>
 
-<div class="mod-faixa mod-faixa-areia">
-<section class="container mod-fim" aria-labelledby="h-quem">
-  <div class="mod-cta">
-    <div class="mod-cta-texto">
-      <h2 id="h-quem">Quem faz o TrAce</h2>
-      <a class="mod-btn mod-btn-claro" href="{{ '/membros/' | relative_url }}">Conhecer o grupo</a>
-    </div>
-    <ul class="mod-avatares" data-sorteio data-fixos="{{ n_fixos }}" data-mostrar="9">
-      {%- for m in com_foto %}
-      <li{% if forloop.index > 9 %} hidden{% endif %}>{% include img.html nome=m.foto alt="" sizes="5rem" %}</li>
-      {%- endfor %}
-    </ul>
-  </div>
-</section>
-</div>
+{% include quem-faz.html %}
 
 <div class="mod-faixa mod-faixa-areia">
 <section class="container mod-secao" aria-labelledby="h-destaques">
