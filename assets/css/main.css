@@ -2693,3 +2693,5 @@ html:not([data-escuro]):not([data-contraste]) body .mod-folha .mod-secao[aria-la
   html:not([data-escuro]):not([data-contraste]) body .mod-folha .mod-secao[aria-labelledby="h-destaques"] .cartao-proj:hover .cartao-mais { background-position: calc(100% - 1.5rem) center, 0 0; }
 }
 html:not([data-escuro]):not([data-contraste]) .mod-folha .noticias-tres .noticia-linha { padding-right: 0 !important; }
+/* Carrossel: as bolinhas trocam na hora (sem animação de largura/cor), só o slide é que se move */
+html .mod-car-dentro .car-ponto::before { transition: none; }
