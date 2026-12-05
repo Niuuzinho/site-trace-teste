@@ -30,7 +30,7 @@ galeria:
   legenda: Legenda placeholder 2
 pdf: /assets/docs/placeholder-projeto.pdf
 equipe:
-- nome: Integrante placeholder 1
+- nome: Elaine Alves Soares
   texto: Texto placeholder sobre a participação desta pessoa no projeto.
   foto: placeholders/a
   alt: Foto placeholder de integrante da equipe do projeto.

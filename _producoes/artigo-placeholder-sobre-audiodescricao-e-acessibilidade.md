@@ -4,7 +4,7 @@ title: Artigo placeholder
 tipo: Artigo
 ano: 2025
 projeto: AD de Libras
-autoria: Equipe TrAce
+autoria: Elaine Alves Soares; Equipe TrAce
 resumo: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 citacao: Equipe TrAce. Artigo placeholder sobre audiodescrição e acessibilidade. 2025.
 pdf: /assets/docs/placeholder-projeto.pdf

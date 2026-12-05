@@ -4,7 +4,7 @@ title: Videolivro placeholder
 tipo: Videolivro
 ano: 2026
 projeto: Livro 2
-autoria: Equipe TrAce
+autoria: Elaine Alves Soares; Equipe TrAce
 resumo: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 citacao: Equipe TrAce. Videolivro placeholder do acervo TrAce. 2026.
 pdf: /assets/docs/placeholder-projeto.pdf
