@@ -1958,3 +1958,26 @@ html .mod-folha .cartao-proj .temas { gap: 0.4rem; padding-bottom: 0; }
 html .mod-folha .cartao-proj .temas li { border: 1px solid var(--linha); border-radius: 0.2rem; padding: 0.15rem 0.55rem; background: none; }
 html .mod-folha .cartao-proj .temas li + li::before { content: none; }
 html .mod-folha .cartao-proj .cartao-mais { margin: var(--e4) calc(var(--e4) * -1) 0; padding: 0.8rem var(--e4); background: var(--faixa-tom); border-top: 1px solid var(--linha); }
+
+/* ==========================================================================
+   Direção acadêmica, 10ª rodada (pedido: "falta cor na página"): cada moldura usa a cor da sua seção
+   (borda, aba e fundo suave), os atalhos viram caixas coloridas cheias. Só no tema claro;
+   tema escuro e alto contraste continuam com as molduras escuras.
+   ========================================================================== */
+html:not([data-escuro]):not([data-contraste]) .mod-hero-card, html:not([data-escuro]):not([data-contraste]) .mod-noticias { --sec: var(--f-inicio); --sec-s: var(--s-inicio); --sec-i: var(--i-inicio); }
+html:not([data-escuro]):not([data-contraste]) .mod-secao[aria-labelledby="h-destaques"] { --sec: var(--f-projetos); --sec-s: var(--s-projetos); --sec-i: var(--i-projetos); }
+html:not([data-escuro]):not([data-contraste]) .mod-secao[aria-labelledby="h-recentes"] { --sec: var(--f-producoes); --sec-s: var(--s-producoes); --sec-i: var(--i-producoes); }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-hero-card, html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) { border-color: var(--sec); background: var(--sec-s); }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-hero-card .secao-topo.car-titulo h2, html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo h2 { background: var(--sec); color: #fff; }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-hero-card .secao-topo.car-titulo { background: var(--sec-s); }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-hero-card .car-trilho { border-top-color: var(--sec); }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo { border-bottom-color: var(--sec); }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo .botao-peq { color: var(--sec-i); }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-noticias .noticia-linha, html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-lista .cartao-ref, html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-lista .cartao-ref:hover { border-color: color-mix(in srgb, var(--sec) 35%, #fff); }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-noticias .noticia-linha:first-child { border-top: 0; }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao .noticia-cat { color: var(--sec-i); }
+
+/* atalhos: caixas coloridas cheias, texto branco */
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-tile, html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-tile:hover { background: var(--tile); color: #fff; border-color: var(--tile); border-bottom-color: rgb(0 0 0 / 0.35); }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-tile .mod-tile-icone, html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-tile .mod-tile-nome { color: #fff; }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-tile:hover { background: var(--tinta); border-color: var(--tinta); }
