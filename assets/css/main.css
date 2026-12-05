@@ -2310,3 +2310,40 @@ html .mod-folha .mod-noticias .noticias-tres .noticia-linha, html:not([data-escu
 @media (max-width: 47.99em) { html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-noticias .noticias-tres .noticia-linha:first-child, html .mod-folha .mod-noticias .noticias-tres .noticia-linha:first-child { padding: var(--e3) var(--e1); grid-template-columns: 4rem minmax(0, 1fr) 2.5rem; } }
 html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-noticias .noticias-tres .noticia-linha:first-child, html .mod-folha .mod-noticias .noticias-tres .noticia-linha:first-child, html .mod-folha .mod-noticias .noticias-tres .noticia-linha { column-gap: var(--e4); }
 @media (max-width: 47.99em) { html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-noticias .noticias-tres .noticia-linha:first-child, html .mod-folha .mod-noticias .noticias-tres .noticia-linha:first-child, html .mod-folha .mod-noticias .noticias-tres .noticia-linha { column-gap: var(--e3); } }
+
+/* ==========================================================================
+   Inicial, rodada 16: notícias em linhas brancas; projetos em destaque em cartões horizontais em ZIGUE-ZAGUE
+   (imagem alternando de lado, altura fixa, sem a imagem esticar o cartão); produções: 5 na inicial.
+   ========================================================================== */
+/* notícias: linhas brancas */
+html .mod-folha .mod-noticias .noticias-tres { display: grid; gap: 0.5rem; }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-noticias .noticias-tres .noticia-linha, html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-noticias .noticias-tres .noticia-linha:first-child { background: #fff; border: 1px solid color-mix(in srgb, var(--sec) 30%, #fff); border-radius: 0.75rem; padding: var(--e3) var(--e4); }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-noticias .noticias-tres .noticia-linha:hover { background: #fff; border-color: var(--sec); box-shadow: 0 0.2rem 0.6rem -0.3rem rgb(30 30 20 / 0.25); }
+html[data-escuro] .mod-folha .mod-noticias .noticias-tres .noticia-linha { background: var(--cartao); border-radius: 0.75rem; }
+
+/* projetos em destaque: horizontais em zigue-zague */
+html .mod-folha .mod-secao[aria-labelledby="h-destaques"] .cartoes { display: grid; grid-template-columns: 1fr; gap: var(--e4); }
+html .mod-folha .mod-secao .cartao-proj, html .mod-folha .mod-secao .cartao-proj:hover { display: grid; grid-template-columns: 1fr; background: #fff; border: 1px solid color-mix(in srgb, var(--t-forte) 30%, #fff); border-radius: 1rem; overflow: hidden; box-shadow: 0 0.1rem 0.4rem rgb(30 30 20 / 0.1); }
+html .mod-folha .mod-secao .cartao-proj:hover { border-color: var(--t-forte); box-shadow: 0 0.4rem 1rem -0.4rem rgb(30 30 20 / 0.28); }
+html .mod-folha .mod-secao .cartao-proj .cartao-img { position: relative; aspect-ratio: 16 / 9; }
+html .mod-folha .mod-secao .cartao-proj .cartao-img img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+html .mod-folha .mod-secao .cartao-proj .cartao-corpo { display: flex; flex-direction: column; align-items: flex-start; gap: var(--e2); padding: var(--e5); }
+html .mod-folha .mod-secao .cartao-proj .meta { order: -1; margin: 0; }
+html .mod-folha .mod-secao .cartao-proj h3 { font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.6rem); line-height: 1.2; margin: 0; }
+html .mod-folha .mod-secao .cartao-proj .cartao-corpo > p:not([class]) { margin: 0; }
+html .mod-folha .mod-secao .cartao-proj .temas { margin: 0; padding: 0; }
+html .mod-folha .mod-secao .cartao-proj .cartao-mais { display: inline-flex; align-items: center; gap: 0.5rem; margin: var(--e2) 0 0; padding: 0.6rem 1.2rem; border: 0; border-radius: 999px; background: var(--t-forte); color: #fff; font-weight: 700; transition: background-color 0.15s ease; }
+html .mod-folha .mod-secao .cartao-proj:hover .cartao-mais { background: var(--t-tinta); color: #fff; }
+html[data-escuro] .mod-folha .mod-secao .cartao-proj { background: var(--cartao); }
+html[data-contraste] .mod-folha .mod-secao .cartao-proj { border: 2px solid var(--tinta); }
+html[data-contraste] .mod-folha .mod-secao .cartao-proj .cartao-mais { background: var(--tinta); color: var(--papel); }
+@media (min-width: 48em) {
+  html .mod-folha .mod-secao .cartao-proj, html .mod-folha .mod-secao .cartao-proj:hover { grid-template-columns: 22rem minmax(0, 1fr); }
+  html .mod-folha .mod-secao .cartao-proj:nth-child(even), html .mod-folha .mod-secao .cartao-proj:nth-child(even):hover { grid-template-columns: minmax(0, 1fr) 22rem; }
+  html .mod-folha .mod-secao .cartao-proj .cartao-img { aspect-ratio: auto; min-height: 15rem; }
+  html .mod-folha .mod-secao .cartao-proj:nth-child(even) .cartao-img { grid-column: 2; grid-row: 1; }
+  html .mod-folha .mod-secao .cartao-proj:nth-child(even) .cartao-corpo { grid-column: 1; grid-row: 1; }
+  html .mod-folha .mod-secao .cartao-proj .cartao-corpo { justify-content: center; padding: var(--e5) var(--e6); }
+}
+@media (max-width: 47.99em) { html .mod-folha .mod-secao .cartao-proj .cartao-corpo { padding: var(--e4); } }
+html .mod-folha .mod-noticias .noticias-tres { grid-template-columns: 1fr; }
