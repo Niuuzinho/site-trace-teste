@@ -31,7 +31,7 @@
     - /producoes/
 - titulo: Notícias
   url: /noticias/
-  tema: inicio
+  tema: noticias
   secao:
     - /noticias/
 - titulo: Contato

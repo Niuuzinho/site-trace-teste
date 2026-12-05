@@ -1,0 +1,16 @@
+{%- comment -%}
+  Cartão de notícia da página Notícias (com filtros). Parâmetro: noticia (obrigatório).
+{%- endcomment -%}
+{%- assign n = include.noticia -%}
+{%- capture busca -%}{{ n.title }} {{ n.resumo }} {{ n.categoria }}{%- endcapture -%}
+<li class="cartao cartao-ref cartao-noticia" data-item data-texto="{{ busca | strip | escape }}" data-categoria="{{ n.categoria | slugify }}" data-ano="{{ n.date | date: '%Y' }}" data-mes="{{ n.date | date: '%m' }}">
+  <div class="cartao-topo">
+    <p class="ref-tipo">{{ n.categoria }}</p>
+    <p class="ref-ano"><time datetime="{{ n.date | date: '%Y-%m-%d' }}"><span class="so-leitor">{{ n.date | date: "%d/%m/%Y" }}</span><span aria-hidden="true">{{ n.date | date: "%d/%m/%Y" }}</span></time></p>
+  </div>
+  <div class="cartao-corpo">
+    <h3><a href="{{ n.url | relative_url }}">{{ n.title }}</a></h3>
+    {%- if n.resumo %}<p>{{ n.resumo }}</p>{% endif %}
+    <p class="ref-mais" aria-hidden="true">Ler notícia</p>
+  </div>
+</li>
