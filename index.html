@@ -83,7 +83,7 @@ permalink: /
     <a class="botao-peq" href="{{ '/producoes/' | relative_url }}">Ver todas</a>
   </div>
   <ul class="cartoes">
-    {%- for r in recentes limit: 3 %}
+    {%- for r in recentes limit: 5 %}
     {% include producao-item.html producao=r %}
     {%- endfor %}
   </ul>

@@ -10,7 +10,7 @@ temas:
 - acessibilidade
 - web
 ordem: 4
-destaque: false
+destaque: true
 imagem: banners/trace-site
 capa: banners/trace-site
 capa_alt: Banner do site do TrAce.
