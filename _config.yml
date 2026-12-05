@@ -52,6 +52,9 @@ collections:
   producoes:
     output: true
     permalink: /producoes/:name/
+  noticias:
+    output: true
+    permalink: /noticias/:name/
 
 markdown: kramdown
 

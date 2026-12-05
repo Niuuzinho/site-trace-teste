@@ -1,0 +1,8 @@
+{%- comment -%}
+  Linha de notícia (lista): data, categoria e título. Parâmetro: noticia (obrigatório).
+{%- endcomment -%}
+{%- assign n = include.noticia -%}
+<li class="noticia-linha">
+  <p class="noticia-meta"><time datetime="{{ n.date | date: '%Y-%m-%d' }}">{{ n.date | date: "%d/%m/%Y" }}</time>{% if n.categoria %} <span class="noticia-cat">{{ n.categoria }}</span>{% endif %}</p>
+  <h3><a href="{{ n.url | relative_url }}">{{ n.title }}</a></h3>
+</li>

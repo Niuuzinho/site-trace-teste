@@ -29,6 +29,11 @@
   tema: producoes
   secao:
     - /producoes/
+- titulo: Notícias
+  url: /noticias/
+  tema: inicio
+  secao:
+    - /noticias/
 - titulo: Contato
   url: /contato/
   tema: contato
