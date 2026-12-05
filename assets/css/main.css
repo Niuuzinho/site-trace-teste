@@ -2931,3 +2931,9 @@ html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.
   .perfil-info { padding: var(--e6); padding-top: var(--e7); }
 }
 .perfil-info h2 { font-weight: 700; }
+/* botão + no canto da foto: mostra que o cartão abre a janela de perfil */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa .perfil-abrir { color: var(--t-tinta); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa .perfil-abrir::before { content: ""; position: absolute; top: 0.75rem; right: 0.75rem; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: linear-gradient(currentColor, currentColor) center / 1.1rem 2.5px no-repeat, linear-gradient(currentColor, currentColor) center / 2.5px 1.1rem no-repeat, #fff; box-shadow: 0 0.2rem 0.6rem rgb(0 0 0 / 0.35); transition: transform 0.25s ease, background-color 0.2s ease, color 0.2s ease; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa:hover .perfil-abrir::before, html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa .perfil-abrir:focus-visible::before { transform: rotate(90deg); background-color: var(--t-forte); color: #fff; }
+@media (prefers-reduced-motion: reduce) { html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa .perfil-abrir::before { transition: none; } html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa:hover .perfil-abrir::before { transform: none; } }
+html[data-movimento="reduzido"] body[data-tema="membros"] .cartao.pessoa:hover .perfil-abrir::before { transform: none; }
