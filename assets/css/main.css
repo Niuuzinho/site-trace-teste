@@ -40,7 +40,7 @@
   --f-inicio: #0b7b78; --i-inicio: #05403f; --s-inicio: #e7f2f2; --b-inicio: #7fbab9;
   --f-sobre: #b0356f; --i-sobre: #6b1b43; --s-sobre: #fbeef4; --b-sobre: #df9dbc;
   --f-membros: #2d7d4c; --i-membros: #1a4b2e; --s-membros: #ecf7f0; --b-membros: #95c6a8;
-  --f-projetos: #4a56c4; --i-projetos: #262c78; --s-projetos: #eff0fd; --b-projetos: #c3c8f4;
+  --f-projetos: #1f63c7; --i-projetos: #0f2f6b; --s-projetos: #eaf2fd; --b-projetos: #bcd5f7;
   --f-producoes: #7f5bb6; --i-producoes: #462f69; --s-producoes: #f2eff8; --b-producoes: #bba9d9;
   --f-contato: #b4500a; --i-contato: #6b2b03; --s-contato: #fdf1e6; --b-contato: #e4ab80;
 
@@ -73,7 +73,7 @@ html[data-escuro] {
   --f-inicio: #1f7a78; --i-inicio: #a1f7f5; --s-inicio: #23393a; --b-inicio: #324f4f;
   --f-sobre: #8a2a58; --i-sobre: #f5c2db; --s-sobre: #3a2630; --b-sobre: #5a3446;
   --f-membros: #297044; --i-membros: #b4e4c7; --s-membros: #263633; --b-membros: #374a44;
-  --f-projetos: #4a56c4; --i-projetos: #cdd2ff; --s-projetos: #262a4a; --b-projetos: #2f3566;
+  --f-projetos: #1f63c7; --i-projetos: #bcd5ff; --s-projetos: #1f2d45; --b-projetos: #26416b;
   --f-producoes: #462f6a; --i-producoes: #c8b8e0; --s-producoes: #293037; --b-producoes: #3b404a;
   --f-contato: #8a3d08; --i-contato: #f8cfae; --s-contato: #3a2d24; --b-contato: #5a4332;
 }
@@ -82,16 +82,16 @@ html[data-escuro] {
 html[data-contraste="alto"] {
   --papel: #ffffff; --papel-2: #ffffff; --cartao: #ffffff; --cabecalho: #ffffff; --fundo: #ffffff; --fundo-2: #ffffff;
   --tinta: #000000; --tinta-2: #000000; --linha: #000000; --borda: #000000;
-  --f-inicio: #003f3d; --f-sobre: #6e1a40; --f-membros: #0f4a26; --f-projetos: #2a2f8c; --f-producoes: #42227f; --f-contato: #6b2c05;
-  --i-inicio: #002b2a; --i-sobre: #55102f; --i-membros: #0a3a1c; --i-projetos: #1c1f66; --i-producoes: #35106f; --i-contato: #5a2403;
+  --f-inicio: #003f3d; --f-sobre: #6e1a40; --f-membros: #0f4a26; --f-projetos: #134a9e; --f-producoes: #42227f; --f-contato: #6b2c05;
+  --i-inicio: #002b2a; --i-sobre: #55102f; --i-membros: #0a3a1c; --i-projetos: #0a2a63; --i-producoes: #35106f; --i-contato: #5a2403;
   --s-inicio: #ffffff; --s-sobre: #ffffff; --s-membros: #ffffff; --s-projetos: #ffffff; --s-producoes: #ffffff; --s-contato: #ffffff;
   --b-inicio: #ffffff; --b-sobre: #ffffff; --b-membros: #ffffff; --b-projetos: #ffffff; --b-producoes: #ffffff; --b-contato: #ffffff;
 }
 html[data-escuro][data-contraste="alto"] {
   --papel: #000000; --papel-2: #000000; --cartao: #000000; --cabecalho: #000000; --fundo: #000000; --fundo-2: #000000;
   --tinta: #ffffff; --tinta-2: #ffffff; --linha: #ffffff; --borda: #ffffff;
-  --f-inicio: #00403d; --f-sobre: #6e1a40; --f-membros: #0f4a26; --f-projetos: #2a2f8c; --f-producoes: #42227f; --f-contato: #6b2c05;
-  --i-inicio: #9ffcf8; --i-sobre: #ffd0e4; --i-membros: #b8f5cf; --i-projetos: #d0d4ff; --i-producoes: #dccbff; --i-contato: #ffd9bd;
+  --f-inicio: #00403d; --f-sobre: #6e1a40; --f-membros: #0f4a26; --f-projetos: #134a9e; --f-producoes: #42227f; --f-contato: #6b2c05;
+  --i-inicio: #9ffcf8; --i-sobre: #ffd0e4; --i-membros: #b8f5cf; --i-projetos: #cfe0ff; --i-producoes: #dccbff; --i-contato: #ffd9bd;
   --s-inicio: #000000; --s-sobre: #000000; --s-membros: #000000; --s-projetos: #000000; --s-producoes: #000000; --s-contato: #000000;
   --b-inicio: #000000; --b-sobre: #000000; --b-membros: #000000; --b-projetos: #000000; --b-producoes: #000000; --b-contato: #000000;
 }
@@ -104,7 +104,7 @@ html[data-escuro] .cabecalho {
   --f-inicio: #0b7b78; --i-inicio: #05403f; --s-inicio: #e7f2f2; --b-inicio: #7fbab9;
   --f-sobre: #b0356f; --i-sobre: #6b1b43; --s-sobre: #fbeef4; --b-sobre: #df9dbc;
   --f-membros: #2d7d4c; --i-membros: #1a4b2e; --s-membros: #ecf7f0; --b-membros: #95c6a8;
-  --f-projetos: #4a56c4; --i-projetos: #262c78; --s-projetos: #eff0fd; --b-projetos: #c3c8f4;
+  --f-projetos: #1f63c7; --i-projetos: #0f2f6b; --s-projetos: #eaf2fd; --b-projetos: #bcd5f7;
   --f-producoes: #7f5bb6; --i-producoes: #462f69; --s-producoes: #f2eff8; --b-producoes: #bba9d9;
   --f-contato: #b4500a; --i-contato: #6b2b03; --s-contato: #fdf1e6; --b-contato: #e4ab80;
   --t-forte: var(--f-inicio); --t-tinta: var(--i-inicio); --t-suave: var(--s-inicio); --t-banda: var(--b-inicio);
@@ -118,8 +118,8 @@ html[data-escuro] body[data-tema="contato"] .cabecalho { --t-forte: var(--f-cont
 html[data-escuro][data-contraste="alto"] .cabecalho {
   --papel-2: #ffffff;
   --tinta-2: #000000; --tinta: #000000; --linha: #000000; --borda: #000000;
-  --f-inicio: #003f3d; --f-sobre: #6e1a40; --f-membros: #0f4a26; --f-projetos: #2a2f8c; --f-producoes: #42227f; --f-contato: #6b2c05;
-  --i-inicio: #002b2a; --i-sobre: #55102f; --i-membros: #0a3a1c; --i-projetos: #1c1f66; --i-producoes: #35106f; --i-contato: #5a2403;
+  --f-inicio: #003f3d; --f-sobre: #6e1a40; --f-membros: #0f4a26; --f-projetos: #134a9e; --f-producoes: #42227f; --f-contato: #6b2c05;
+  --i-inicio: #002b2a; --i-sobre: #55102f; --i-membros: #0a3a1c; --i-projetos: #0a2a63; --i-producoes: #35106f; --i-contato: #5a2403;
   --s-inicio: #ffffff; --s-sobre: #ffffff; --s-membros: #ffffff; --s-projetos: #ffffff; --s-producoes: #ffffff; --s-contato: #ffffff;
   --b-inicio: #ffffff; --b-sobre: #ffffff; --b-membros: #ffffff; --b-projetos: #ffffff; --b-producoes: #ffffff; --b-contato: #ffffff;
 }
@@ -1537,8 +1537,8 @@ html[data-contraste="alto"] .sigla-pp { background: #000; color: #fff; }
 html[data-contraste="alto"] .sigla-lla { background: #fff; color: #000; border: 2px solid #000; }
 
 /* Cartão de projeto: azul-índigo (azul antigo, acinzentado, não agradou) */
-.cartao-proj { --t-forte: #4a56c4; --t-banda: #dcdffb; --t-tinta: #262c78; --t-suave: #eff0fd; }
-html[data-escuro] .cartao-proj { --t-tinta: #cdd2ff; --t-banda: #2f3566; --t-suave: #262a4a; }
+.cartao-proj { --t-forte: #1f63c7; --t-banda: #d3e3fa; --t-tinta: #0f2f6b; --t-suave: #eaf2fd; }
+html[data-escuro] .cartao-proj { --t-tinta: #bcd5ff; --t-banda: #26416b; --t-suave: #1f2d45; }
 
 /* Seletor PP | LLA dentro da faixa do topo */
 .faixa-card .versao-troca { margin: var(--e4) 0 0; padding: 0.2rem; background: rgb(255 255 255 / 0.12); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35); }
@@ -2199,3 +2199,8 @@ html .mod-folha .mod-secao-topo .botao-peq::after { display: inline; transform: 
   html .sec-icone { width: 2.2rem; height: 2.2rem; }
   html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo .botao-peq { margin: 0; font-size: 0.9rem; }
 }
+
+/* Produções (inicial): os cartões NÃO repetem a cor do fundo da seção: bloco do tipo branco, "Projeto" e etiquetas em tom próprio */
+html .mod-folha .mod-lista .cartao-ref .cartao-topo { background: #fff; }
+html .mod-folha .mod-lista .cartao-ref .ref-projeto { background: color-mix(in srgb, var(--b-producoes) 40%, #fff); }
+html[data-escuro] .mod-folha .mod-lista .cartao-ref .cartao-topo { background: var(--cartao); }
