@@ -2920,8 +2920,6 @@ html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.
 .perfil-corpo li a { font-weight: 700; color: var(--t-tinta); }
 .perfil-corpo li span { color: var(--tinta-2); font-size: 0.95rem; }
 .perfil-vazio { margin: 0; color: var(--tinta-2); }
-.perfil-fechar { position: absolute; top: var(--e3); right: var(--e3); }
-.dialogo-perfil .perfil-fechar { background: #fff; }
 @media (min-width: 48em) {
   .perfil-topo { grid-template-columns: 14rem minmax(0, 1fr); }
   .perfil-foto { border-bottom: 0; border-right: 0.5rem solid var(--t-forte); }
@@ -2935,9 +2933,6 @@ html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.
 .perfil-mais::before { content: ""; width: 1.1rem; height: 1.1rem; background: linear-gradient(currentColor, currentColor) center / 100% 2.5px no-repeat, linear-gradient(currentColor, currentColor) center / 2.5px 100% no-repeat; }
 
 /* botão X da janela de perfil */
-.dialogo-perfil .perfil-fechar { position: absolute; top: var(--e3); right: var(--e3); z-index: 3; width: 2.75rem; height: 2.75rem; padding: 0; border: 2px solid var(--t-tinta); border-radius: 50%; background: #fff; color: var(--t-tinta); cursor: pointer; display: grid; place-items: center; font-size: 0; transition: background-color 0.15s ease, color 0.15s ease; }
-.dialogo-perfil .perfil-fechar::before { content: ""; width: 1.1rem; height: 1.1rem; background: linear-gradient(45deg, transparent calc(50% - 1.25px), currentColor calc(50% - 1.25px) calc(50% + 1.25px), transparent calc(50% + 1.25px)), linear-gradient(-45deg, transparent calc(50% - 1.25px), currentColor calc(50% - 1.25px) calc(50% + 1.25px), transparent calc(50% + 1.25px)); }
-.dialogo-perfil .perfil-fechar:hover { background: var(--t-forte); border-color: var(--t-forte); color: #fff; }
 
 /* ==========================================================================
    Projetos, rodada 1: cabeçalho em bandeira, sem título "Lista de projetos", cartões novos
@@ -3006,3 +3001,12 @@ html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .proj-p
 html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .proj-pagina .bloco-b > section + section { margin-top: var(--e7); }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .proj-pagina .sec-video .video, html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .proj-pagina .sec-video .video-caixa, html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .proj-pagina .sec-video > div { max-width: none; width: 100%; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .proj-pagina .sec-galeria .galeria li, html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .proj-pagina .sec-galeria .galeria a, html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .proj-pagina .sec-video .video { box-shadow: none; }
+
+/* Botão de fechar padrão (X redondo no canto superior direito) para janelas, painel e ampliação de fotos */
+.btn-x { position: absolute; top: var(--e3); right: var(--e3); z-index: 5; width: 2.75rem; height: 2.75rem; min-width: 0; min-height: 0; padding: 0; border: 2px solid var(--t-tinta, var(--tinta)); border-radius: 50%; background: var(--cartao, #fff); color: var(--t-tinta, var(--tinta)); cursor: pointer; display: grid; place-items: center; font-size: 0; transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+.btn-x::before { content: ""; width: 1.1rem; height: 1.1rem; background: linear-gradient(45deg, transparent calc(50% - 1.25px), currentColor calc(50% - 1.25px) calc(50% + 1.25px), transparent calc(50% + 1.25px)), linear-gradient(-45deg, transparent calc(50% - 1.25px), currentColor calc(50% - 1.25px) calc(50% + 1.25px), transparent calc(50% + 1.25px)); }
+.btn-x:hover { background: var(--t-forte, var(--tinta)); border-color: var(--t-forte, var(--tinta)); color: #fff; }
+.lightbox .btn-x { background: #fff; color: #0d1b1c; border-color: #0d1b1c; top: 1rem; right: 1rem; }
+.lightbox .btn-x:hover { background: var(--caju, #ffd45c); border-color: #0d1b1c; color: #0d1b1c; }
+.dialogo h2, .pop-versao h2, .painel > h2 { padding-right: 3.5rem; }
+.lightbox button.btn-x { width: 2.75rem; height: 2.75rem; min-width: 0; min-height: 0; border-radius: 50%; padding: 0; }
