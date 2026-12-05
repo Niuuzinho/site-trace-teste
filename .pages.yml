@@ -16,176 +16,69 @@ media:
     output: /assets/docs
 
 content:
-  # ------------------------------------------------------------------ PROJETOS
-  - name: projetos
-    label: Projetos
-    type: collection
-    path: _projetos
-    exclude: [README.md]
-    view:
-      fields: [title, ano, situacao, ordem]
-      primary: title
-      sort: [ordem]
-    fields:
-      - { name: title, label: "Nome do projeto", type: string, required: true, description: "Se mudar o nome, mude também o campo 'Projeto' das produções ligadas a ele (e o da versão LLA)." }
-      - { name: subtitulo, label: "Frase de apoio (abaixo do nome)", type: string, description: "Uma frase curta que aparece logo abaixo do nome, na página do projeto." }
-      - { name: resumo, label: "Resumo curto (aparece nos cartões das listas)", type: text }
-      - { name: ano, label: "Ano do projeto", type: string, description: "Pode ser um número (2026) ou um texto (Em breve)." }
-      - { name: situacao, label: "Situação do projeto", type: string, description: "Por exemplo: Em andamento, Concluído, Em breve." }
-      - { name: temas, label: "Temas do projeto (um por linha)", type: string, list: true, description: "Aparecem como etiquetas e viram filtros na lista de projetos." }
-      - { name: ordem, label: "Posição na lista (número)", type: number, required: true, description: "O menor número aparece primeiro. Versão LLA: use o número do projeto com ,5 (ex.: 1,5 aparece logo depois do 1)." }
-      - { name: destaque, label: "Mostrar na página inicial?", type: boolean }
-      - { name: par, label: "É a versão LLA de qual projeto? (só para versões LLA)", type: string, description: "Escreva o nome do projeto original, exatamente igual. Deixe vazio nos outros projetos." }
-      - { name: imagem, label: "Imagem do cartão (aparece nas listas)", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] }, description: "Envie a foto original. O site prepara os tamanhos sozinho." }
-      - { name: capa, label: "Imagem grande do topo da página do projeto", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] } }
-      - { name: capa_alt, label: "Descrição da imagem do topo (para quem não enxerga)", type: text, description: "Em uma frase, diga o que aparece na imagem." }
-      - name: ficha
-        label: "Ficha do projeto (informações ao lado do texto)"
-        type: object
-        list: true
-        fields:
-          - { name: rotulo, label: "Título da informação", type: string, description: "Ex.: Parceria, Formato, Financiamento." }
-          - { name: valor, label: "Informação", type: string, description: "Ex.: UFBA, Impresso e digital." }
-      - name: galeria
-        label: "Galeria de fotos"
-        type: object
-        list: true
-        fields:
-          - { name: imagem, label: "Foto", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] } }
-          - { name: alt, label: "Descrição da foto (para quem não enxerga)", type: text }
-          - { name: legenda, label: "Legenda (aparece junto da foto)", type: string }
-      - { name: video, label: "Vídeo do YouTube (só o código)", type: string, description: "É o final do endereço, depois de v=. Ex.: em youtube.com/watch?v=tgbNymZ7vqY o código é tgbNymZ7vqY. Vazio = a seção Vídeo some." }
-      - { name: pdf, label: "Arquivo PDF para baixar", type: file, options: { media: documentos }, description: "Vazio = o botão Baixar PDF não aparece." }
-      - name: equipe
-        label: "Equipe do projeto"
-        type: object
-        list: true
-        fields:
-          - { name: nome, label: "Nome da pessoa", type: string, description: "Escreva igual ao nome na lista de Pessoas do grupo, para aparecer no perfil dela." }
-          - { name: texto, label: "O que a pessoa fez no projeto", type: text }
-          - { name: foto, label: "Foto da pessoa", type: image, options: { media: imagens, path: imagens-novas/membros, extensions: [jpg, jpeg, png, webp] } }
-          - { name: alt, label: "Descrição da foto (para quem não enxerga)", type: text }
-      - { name: body, label: "Texto da seção 'Sobre o projeto'", type: rich-text }
-
-  # ---------------------------------------------------------------- PRODUÇÕES
-  - name: producoes
-    label: Produções (artigos, TCCs, livros...)
-    type: collection
-    path: _producoes
-    exclude: [README.md]
-    view:
-      fields: [title, tipo, ano]
-      primary: title
-    fields:
-      - { name: title, label: "Título da produção", type: string, required: true }
-      - { name: tipo, label: "Tipo de produção", type: select, options: { values: [Artigo, Capítulo, TCC, Dissertação, Videolivro] } }
-      - { name: ano, label: "Ano de publicação", type: number }
-      - { name: projeto, label: "Projeto ao qual pertence (opcional)", type: string, description: "Escreva o nome do projeto exatamente como está na lista de Projetos. Pode ficar vazio." }
-      - { name: autoria, label: "Quem escreveu (autoria)", type: string, description: "Separe os nomes com ponto e vírgula. Ex.: Maria Silva; João Souza." }
-      - { name: resumo, label: "Resumo curto (aparece nos cartões das listas)", type: text }
-      - { name: citacao, label: "Como citar (texto pronto para copiar)", type: text }
-      - { name: palavras_chave, label: "Palavras-chave (uma por linha)", type: string, list: true }
-      - { name: pdf, label: "Arquivo PDF para baixar", type: file, options: { media: documentos }, description: "Vazio = o botão Baixar PDF não aparece." }
-      - { name: body, label: "Resumo completo (texto da página)", type: rich-text }
-
-  # ----------------------------------------------------------------- NOTÍCIAS
-  - name: noticias
-    label: Notícias
-    type: collection
-    path: _noticias
-    exclude: [README.md]
-    view:
-      fields: [title, date, categoria]
-      primary: title
-      sort: [date]
-    fields:
-      - { name: title, label: "Título da notícia", type: string, required: true }
-      - { name: date, label: "Data da notícia", type: date, description: "Define a ordem e os filtros de ano e mês." }
-      - { name: categoria, label: "Categoria", type: string, description: "Ex.: Evento, Aviso, Publicação. Vira filtro na página de Notícias." }
-      - { name: resumo, label: "Resumo curto (aparece nos cartões)", type: text }
-      - { name: imagem, label: "Imagem da notícia (opcional)", type: image, options: { media: imagens, path: imagens-novas/noticias, extensions: [jpg, jpeg, png, webp] } }
-      - { name: imagem_alt, label: "Descrição da imagem (para quem não enxerga)", type: text }
-      - { name: body, label: "Texto da notícia", type: rich-text }
-
-  # ------------------------------------------------------------------- PESSOAS
-  - name: membros
-    label: Pessoas do grupo
-    type: file
-    path: _data/membros.yml
-    list: true
-    fields:
-      - { name: nome, label: "Nome completo", type: string }
-      - { name: categoria, label: "Grupo da pessoa", type: select, options: { values: [orientacao, membros, consultoria] }, description: "orientacao = orientadora; membros = integrantes; consultoria = consultores." }
-      - { name: funcao, label: "Função (etiqueta no cartão)", type: string, description: "Ex.: Coordenadora do Grupo, Membro, Consultor." }
-      - { name: areas, label: "Áreas de atuação", type: string }
-      - { name: bio, label: "Apresentação curta (opcional)", type: text }
-      - { name: foto, label: "Foto", type: image, options: { media: imagens, path: imagens-novas/membros, extensions: [jpg, jpeg, png, webp] }, description: "Foto vertical (4 por 5) funciona melhor." }
-      - { name: email, label: "E-mail", type: string }
-      - { name: lattes, label: "Endereço do Currículo Lattes", type: string }
-      - { name: linkedin, label: "Endereço do LinkedIn", type: string }
-
-  - name: egressos
-    label: Egressos (quem já passou pelo grupo)
-    type: file
-    path: _data/egressos.yml
-    # Sem campos: abre como texto. Um nome por linha, começando com "- ".
-
-  # ---------------------------------------------------- OUTRAS PARTES DO SITE
-  - name: carrossel
-    label: Slides da página inicial (Avisos e novidades)
-    type: file
-    path: _data/carrossel.yml
-    list: true
-    fields:
-      - { name: imagem, label: "Imagem do slide", type: image, options: { media: imagens, path: imagens-novas/banners, extensions: [jpg, jpeg, png, webp] }, description: "Use imagens com a mesma proporção em todos os slides." }
-      - { name: alt, label: "Descrição da imagem (para quem não enxerga)", type: text, description: "Não deixe vazio: descreva o que aparece, incluindo os textos da imagem." }
-
-  - name: galeria
-    label: Fotos da página Quem somos
-    type: file
-    path: _data/galeria_grupo.yml
-    list: true
-    fields:
-      - { name: imagem, label: "Foto", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] } }
-      - { name: alt, label: "Descrição da foto (para quem não enxerga)", type: text }
-      - { name: legenda, label: "Legenda", type: string }
-
-  - name: apoio
-    label: Instituições que apoiam o grupo (rodapé)
-    type: file
-    path: _data/apoio.yml
-    list: true
-    fields:
-      - { name: nome, label: "Nome da instituição", type: string }
-      - { name: imagem, label: "Logo da instituição", type: image, options: { media: imagens, path: imagens-novas/apoio, extensions: [jpg, jpeg, png, webp] } }
-      - { name: url, label: "Site da instituição (endereço)", type: string }
-
-  # ------------------------------------------------ TEXTOS E CONFIGURAÇÕES GERAIS
-  - name: textos
-    label: Textos das páginas (títulos, apresentações, seções)
-    type: file
-    path: _data/textos.yml
-    fields:
+  # =================================================================== PÁGINA INICIAL
+  - name: g-inicio
+    label: "Página inicial"
+    type: group
+    items:
       - name: inicio
-        label: "Página inicial"
-        type: object
+        label: "Textos do topo e das seções"
+        type: file
+        path: _data/textos/inicio.yml
         fields:
           - { name: portal, label: "Palavra pequena acima do nome (ex.: Portal)", type: string }
           - { name: nome, label: "Nome grande do topo", type: string }
           - { name: subtitulo, label: "Frase em amarelo abaixo do nome", type: string }
           - { name: apresentacao, label: "Texto de apresentação do topo", type: text }
-          - { name: avisos_titulo, label: "Título da seção do carrossel e das notícias", type: string }
-          - { name: destaques_titulo, label: "Título da seção de projetos em destaque", type: string }
+          - { name: avisos_titulo, label: "Título da seção de avisos e novidades", type: string }
+          - { name: destaques_titulo, label: "Título da seção de projetos", type: string }
+          - { name: qtd_projetos, label: "Quantos projetos aparecem na inicial", type: number, description: "Aparecem os primeiros da lista de Projetos, pela 'Posição na lista'. Para mudar quais aparecem, mude a posição dos projetos." }
           - { name: recentes_titulo, label: "Título da seção de produções recentes", type: string }
+          - { name: qtd_producoes, label: "Quantas produções aparecem na inicial", type: number, description: "Aparecem as mais recentes (pelo ano)." }
+      - name: carrossel
+        label: "Slides (carrossel de avisos e novidades)"
+        type: file
+        path: _data/carrossel.yml
+        list: true
+        fields:
+          - { name: imagem, label: "Imagem do slide", type: image, options: { media: imagens, path: imagens-novas/banners, extensions: [jpg, jpeg, png, webp] }, description: "Use imagens com a mesma proporção em todos os slides." }
+          - { name: alt, label: "Descrição da imagem (para quem não enxerga)", type: text, description: "Não deixe vazio: descreva o que aparece, incluindo os textos da imagem." }
       - name: quem_faz
-        label: "Faixa 'Quem faz o TrAce' (inicial e Quem somos)"
-        type: object
+        label: "Faixa 'Quem faz o TrAce' (também aparece em Quem somos)"
+        type: file
+        path: _data/textos/quem_faz.yml
         fields:
           - { name: titulo, label: "Título da faixa", type: string }
           - { name: botao, label: "Texto do botão", type: string }
-      - name: membros
-        label: "Página Membros"
-        type: object
+
+  # =================================================================== SOBRE O GRUPO
+  - name: g-sobre
+    label: "Sobre o grupo (Quem somos e Membros)"
+    type: group
+    items:
+      - name: quem_somos
+        label: "Quem somos: foto, texto e títulos"
+        type: file
+        path: _data/textos/quem_somos.yml
+        fields:
+          - { name: imagem, label: "Foto principal", type: image, options: { media: imagens, path: imagens-novas/banners, extensions: [jpg, jpeg, png, webp] } }
+          - { name: imagem_alt, label: "Descrição da foto (para quem não enxerga)", type: text }
+          - { name: texto, label: "Texto de apresentação do grupo", type: text, description: "Deixe uma linha em branco entre um parágrafo e outro." }
+          - { name: galeria_titulo, label: "Título da galeria de fotos", type: string }
+          - { name: encontre_titulo, label: "Título do bloco com Instagram e contato", type: string }
+      - name: galeria
+        label: "Quem somos: fotos da galeria"
+        type: file
+        path: _data/galeria_grupo.yml
+        list: true
+        fields:
+          - { name: imagem, label: "Foto", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] } }
+          - { name: alt, label: "Descrição da foto (para quem não enxerga)", type: text }
+          - { name: legenda, label: "Legenda", type: string }
+      - name: membros_textos
+        label: "Membros: textos e títulos da página"
+        type: file
+        path: _data/textos/membros.yml
         fields:
           - { name: titulo, label: "Título da página", type: string }
           - { name: intro_1, label: "Texto de abertura, 1º parágrafo", type: text }
@@ -194,114 +87,236 @@ content:
           - { name: membros_titulo, label: "Título da seção dos membros", type: string }
           - { name: consultores_titulo, label: "Título da seção dos consultores", type: string }
           - { name: egressos_titulo, label: "Título da seção dos egressos", type: string }
+      - name: membros
+        label: "Membros: pessoas do grupo"
+        type: file
+        path: _data/membros.yml
+        list: true
+        fields:
+          - { name: nome, label: "Nome completo", type: string }
+          - { name: categoria, label: "Grupo da pessoa", type: select, options: { values: [ { value: orientacao, label: Orientação }, { value: membros, label: Membro }, { value: consultoria, label: Consultoria } ] } }
+          - { name: funcao, label: "Função (etiqueta no cartão)", type: select, options: { values: [Coordenadora do Grupo, Membro, Ouvinte, Consultor, Consultora, Consultor AD, Consultora em AD] } }
+          - { name: areas, label: "Áreas de atuação", type: string }
+          - { name: bio, label: "Apresentação curta (opcional)", type: text }
+          - { name: foto, label: "Foto", type: image, options: { media: imagens, path: imagens-novas/membros, extensions: [jpg, jpeg, png, webp] }, description: "Foto vertical (4 por 5) funciona melhor." }
+          - { name: email, label: "E-mail", type: string }
+          - { name: lattes, label: "Endereço do Currículo Lattes", type: string }
+          - { name: linkedin, label: "Endereço do LinkedIn", type: string }
+      - name: egressos
+        label: "Membros: egressos (quem já passou pelo grupo)"
+        type: file
+        path: _data/egressos.yml
+        # Sem campos: abre como texto. Um nome por linha, começando com "- ".
+
+  # =================================================================== PROJETOS
+  - name: g-projetos
+    label: "Projetos"
+    type: group
+    items:
+      - name: projetos_textos
+        label: "Textos da página de lista"
+        type: file
+        path: _data/textos/projetos.yml
+        fields:
+          - { name: titulo, label: "Título da página", type: string }
+          - { name: apresentacao, label: "Texto de apresentação (abaixo do título)", type: text }
       - name: projetos
-        label: "Página Projetos (lista)"
-        type: object
+        label: "Lista de projetos"
+        type: collection
+        path: _projetos
+        exclude: [README.md]
+        view:
+          fields: [title, ano, situacao, ordem]
+          primary: title
+          sort: [ordem]
+        fields:
+          - { name: title, label: "Nome do projeto", type: string, required: true, description: "Se mudar o nome, mude também o campo 'Projeto' das produções e o da versão LLA." }
+          - { name: subtitulo, label: "Frase de apoio (abaixo do nome)", type: string }
+          - { name: resumo, label: "Resumo curto (aparece nos cartões das listas)", type: text }
+          - { name: ano, label: "Ano do projeto", type: string, description: "Pode ser um número (2026) ou um texto (Em breve)." }
+          - { name: situacao, label: "Situação do projeto", type: select, options: { values: [Em andamento, Concluído, Em breve, Em pausa] } }
+          - { name: temas, label: "Temas do projeto (escolha da lista)", type: select, options: { multiple: true, values: [livro multiformato, audiodescrição, leitura fácil, Libras, pesquisa, livro, acervo, site, acessibilidade, web, tradução, legendagem, formação, Teste] }, description: "Viram etiquetas e filtros. Falta algum tema? Peça para acrescentar à lista." }
+          - { name: ordem, label: "Posição na lista (número)", type: number, required: true, description: "O menor aparece primeiro. Os primeiros também aparecem na página inicial. Versão LLA: use o número do projeto com .5 (ex.: 1.5 fica logo depois do 1)." }
+          - { name: par, label: "É a versão LLA de qual projeto? (só versões LLA)", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title }, description: "Escolha o projeto original. Deixe vazio nos outros." }
+          - { name: permalink, label: "Endereço da página (só versões LLA, não mexa)", type: string }
+          - { name: imagem, label: "Imagem do cartão (aparece nas listas)", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] }, description: "Envie a foto original. O site prepara os tamanhos sozinho." }
+          - { name: capa, label: "Imagem grande do topo da página", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] } }
+          - { name: capa_alt, label: "Descrição da imagem do topo (para quem não enxerga)", type: text }
+          - name: ficha
+            label: "Ficha do projeto (o que ficar vazio some da página)"
+            type: object
+            fields:
+              - { name: coordenacao, label: "Coordenação", type: string }
+              - { name: parceria, label: "Parceria", type: string }
+              - { name: financiamento, label: "Financiamento", type: string }
+              - { name: formato, label: "Formato", type: string }
+              - { name: publico, label: "Público de interesse", type: string }
+              - { name: objetivo, label: "Objetivo", type: string }
+              - { name: recorte, label: "Recorte", type: string }
+              - { name: aplicacao, label: "Aplicação", type: string }
+              - { name: outras, label: "Outras informações", type: text }
+          - name: galeria
+            label: "Galeria de fotos"
+            type: object
+            list: true
+            fields:
+              - { name: imagem, label: "Foto", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] } }
+              - { name: alt, label: "Descrição da foto (para quem não enxerga)", type: text }
+              - { name: legenda, label: "Legenda", type: string }
+          - { name: video, label: "Vídeo do YouTube (só o código)", type: string, description: "É o final do endereço, depois de v=. Vazio = a seção Vídeo some." }
+          - { name: pdf, label: "Arquivo PDF para baixar", type: file, options: { media: documentos }, description: "Vazio = o botão Baixar PDF não aparece." }
+          - name: equipe
+            label: "Equipe do projeto"
+            type: object
+            list: true
+            fields:
+              - { name: nome, label: "Nome da pessoa", type: string, description: "Escreva igual ao nome em Membros, para aparecer no perfil dela." }
+              - { name: texto, label: "O que a pessoa fez no projeto", type: text }
+              - { name: foto, label: "Foto da pessoa", type: image, options: { media: imagens, path: imagens-novas/membros, extensions: [jpg, jpeg, png, webp] } }
+              - { name: alt, label: "Descrição da foto (para quem não enxerga)", type: text }
+          - { name: body, label: "Texto da seção 'Sobre o projeto'", type: rich-text }
+
+  # =================================================================== PRODUÇÕES
+  - name: g-producoes
+    label: "Produções"
+    type: group
+    items:
+      - name: producoes_textos
+        label: "Textos da página de lista"
+        type: file
+        path: _data/textos/producoes.yml
         fields:
           - { name: titulo, label: "Título da página", type: string }
           - { name: apresentacao, label: "Texto de apresentação (abaixo do título)", type: text }
       - name: producoes
-        label: "Página Produções (lista)"
-        type: object
+        label: "Lista de produções (artigos, TCCs, livros...)"
+        type: collection
+        path: _producoes
+        exclude: [README.md]
+        view:
+          fields: [title, tipo, ano]
+          primary: title
+        fields:
+          - { name: title, label: "Título da produção", type: string, required: true }
+          - { name: tipo, label: "Tipo de produção", type: select, options: { values: [Artigo, Capítulo, TCC, Dissertação, Videolivro] } }
+          - { name: ano, label: "Ano de publicação", type: number }
+          - { name: projeto, label: "Projeto ao qual pertence (opcional)", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title }, description: "Escolha na lista. Pode ficar vazio." }
+          - { name: autoria, label: "Quem escreveu (autoria)", type: string, description: "Separe os nomes com ponto e vírgula. Ex.: Maria Silva; João Souza." }
+          - { name: resumo, label: "Resumo curto (aparece nos cartões das listas)", type: text }
+          - { name: citacao, label: "Como citar (texto pronto para copiar)", type: text }
+          - { name: palavras_chave, label: "Palavras-chave (uma por linha)", type: string, list: true }
+          - { name: pdf, label: "Arquivo PDF para baixar", type: file, options: { media: documentos }, description: "Vazio = o botão Baixar PDF não aparece." }
+          - { name: body, label: "Resumo completo (texto da página)", type: rich-text }
+
+  # =================================================================== NOTÍCIAS
+  - name: g-noticias
+    label: "Notícias"
+    type: group
+    items:
+      - name: noticias_textos
+        label: "Textos da página de lista"
+        type: file
+        path: _data/textos/noticias.yml
         fields:
           - { name: titulo, label: "Título da página", type: string }
           - { name: apresentacao, label: "Texto de apresentação (abaixo do título)", type: text }
       - name: noticias
-        label: "Página Notícias (lista)"
-        type: object
+        label: "Lista de notícias"
+        type: collection
+        path: _noticias
+        exclude: [README.md]
+        view:
+          fields: [title, date, categoria]
+          primary: title
+          sort: [date]
         fields:
-          - { name: titulo, label: "Título da página", type: string }
-          - { name: apresentacao, label: "Texto de apresentação (abaixo do título)", type: text }
-      - name: contato
-        label: "Página Contato"
-        type: object
+          - { name: title, label: "Título da notícia", type: string, required: true }
+          - { name: date, label: "Data da notícia", type: date, description: "Define a ordem e os filtros de ano e mês." }
+          - { name: categoria, label: "Categoria", type: select, options: { values: [Aviso, Evento, Publicação] }, description: "Vira filtro na página de Notícias." }
+          - { name: resumo, label: "Resumo curto (aparece na lista)", type: text }
+          - { name: imagem, label: "Imagem da notícia (opcional)", type: image, options: { media: imagens, path: imagens-novas/noticias, extensions: [jpg, jpeg, png, webp] } }
+          - { name: imagem_alt, label: "Descrição da imagem (para quem não enxerga)", type: text }
+          - { name: body, label: "Texto da notícia", type: rich-text }
+
+  # =================================================================== CONTATO
+  - name: contato
+    label: "Contato (textos da página)"
+    type: file
+    path: _data/textos/contato.yml
+    fields:
+      - { name: titulo, label: "Título da página", type: string }
+      - { name: canais_titulo, label: "Título do bloco da esquerda (canais)", type: string }
+      - { name: apresentacao, label: "Texto do bloco da esquerda", type: text }
+      - { name: form_titulo, label: "Título do formulário", type: string }
+      - { name: form_ajuda, label: "Texto de ajuda embaixo do campo Mensagem", type: text }
+
+  # =================================================================== EM TODAS AS PÁGINAS
+  - name: g-geral
+    label: "Em todas as páginas"
+    type: group
+    items:
+      - name: geral
+        label: "Contatos, redes sociais e rodapé"
+        type: file
+        path: _data/geral.yml
         fields:
-          - { name: titulo, label: "Título da página", type: string }
-          - { name: canais_titulo, label: "Título do bloco da esquerda (canais)", type: string }
-          - { name: apresentacao, label: "Texto do bloco da esquerda", type: text }
-          - { name: form_titulo, label: "Título do formulário", type: string }
-          - { name: form_ajuda, label: "Texto de ajuda embaixo do campo Mensagem", type: text }
-      - name: quem_somos
-        label: "Títulos de seção da página Quem somos"
-        type: object
+          - { name: descricao, label: "Descrição do site (aparece em buscadores)", type: text }
+          - { name: formulario_url, label: "Endereço do formulário (Formspree)", type: string, description: "Não mude, a não ser que troque o serviço de formulário." }
+          - name: redes
+            label: "Redes sociais (só aparecem as preenchidas)"
+            type: object
+            fields:
+              - { name: instagram, label: "Endereço do Instagram", type: string }
+              - { name: youtube, label: "Endereço do YouTube", type: string }
+          - name: contato
+            label: "Canais de contato"
+            type: object
+            fields:
+              - { name: email, label: "E-mail do grupo", type: string }
+              - { name: endereco, label: "Endereço físico (opcional)", type: string }
+              - { name: assuntos, label: "Opções da lista 'Assunto' do formulário (uma por linha)", type: string, list: true }
+          - name: rodape
+            label: "Rodapé"
+            type: object
+            fields:
+              - { name: sobre, label: "Frase de apresentação", type: text }
+              - { name: complemento, label: "Segundo texto", type: text }
+              - { name: assinatura, label: "Linha final (assinatura)", type: string }
+              - { name: projetos_titulo, label: "Título da coluna de projetos", type: string }
+              - { name: acesso_titulo, label: "Título da coluna de acesso rápido", type: string }
+              - { name: apoio_titulo, label: "Título da faixa de apoio (também em Quem somos)", type: string }
+      - name: apoio
+        label: "Instituições que apoiam o grupo"
+        type: file
+        path: _data/apoio.yml
+        list: true
         fields:
-          - { name: galeria_titulo, label: "Título da galeria de fotos", type: string }
-          - { name: encontre_titulo, label: "Título do bloco com Instagram e contato", type: string }
-          - { name: apoio_titulo, label: "Título da faixa de apoio", type: string }
-      - name: rodape
-        label: "Títulos do rodapé"
-        type: object
+          - { name: nome, label: "Nome da instituição", type: string }
+          - { name: imagem, label: "Logo da instituição", type: image, options: { media: imagens, path: imagens-novas/apoio, extensions: [jpg, jpeg, png, webp] } }
+          - { name: url, label: "Site da instituição (endereço)", type: string }
+      - name: menu
+        label: "Menu do site (nomes dos itens)"
+        type: file
+        path: _data/navegacao.yml
+        list: true
         fields:
-          - { name: projetos_titulo, label: "Título da coluna de projetos", type: string }
-          - { name: acesso_titulo, label: "Título da coluna de acesso rápido", type: string }
-          - { name: apoio_titulo, label: "Título da faixa de apoio", type: string }
+          - { name: titulo, label: "Nome que aparece no menu", type: string }
+          - { name: url, label: "Endereço da página (não mexa)", type: string }
+          - { name: tema, label: "Cor da página (não mexa)", type: string }
+          - { name: secao, label: "Endereços que marcam o item (não mexa)", type: string, list: true }
+          - { name: auto, label: "Lista automática (não mexa)", type: string }
+          - name: filhos
+            label: "Itens do submenu"
+            type: object
+            list: true
+            fields:
+              - { name: titulo, label: "Nome do item", type: string }
+              - { name: url, label: "Endereço da página (não mexa)", type: string }
+              - { name: tema, label: "Cor da página (não mexa)", type: string }
       - name: erro
         label: "Página 'não encontrada' (erro 404)"
-        type: object
+        type: file
+        path: _data/textos/erro.yml
         fields:
           - { name: texto, label: "Mensagem", type: text }
           - { name: botao, label: "Texto do botão", type: string }
-
-  - name: quem-somos
-    label: Página Quem somos (texto e foto principal)
-    type: file
-    path: quem-somos.md
-    fields:
-      - { name: layout, label: "Layout (avançado, não mexa)", type: string }
-      - { name: tema, label: "Cor da página (avançado, não mexa)", type: string }
-      - { name: title, label: "Título da página", type: string }
-      - { name: permalink, label: "Endereço da página (avançado, não mexa)", type: string }
-      - { name: imagem, label: "Foto principal", type: image, options: { media: imagens, path: imagens-novas/banners, extensions: [jpg, jpeg, png, webp] } }
-      - { name: imagem_alt, label: "Descrição da foto principal (para quem não enxerga)", type: text }
-      - { name: galeria, label: "Galeria (avançado, não mexa)", type: string }
-      - { name: pessoas, label: "Mostrar a faixa 'Quem faz o TrAce'?", type: boolean }
-      - { name: redes, label: "Mostrar o bloco com Instagram e contato?", type: boolean }
-      - { name: body, label: "Texto de apresentação do grupo", type: rich-text }
-
-  - name: geral
-    label: Informações gerais e rodapé (contatos, redes, formulário)
-    type: file
-    path: _data/geral.yml
-    fields:
-      - { name: descricao, label: "Descrição do site (aparece em buscadores)", type: text }
-      - { name: formulario_url, label: "Endereço do formulário (Formspree)", type: string, description: "Não mude, a não ser que troque o serviço de formulário." }
-      - name: redes
-        label: "Redes sociais (só aparecem as preenchidas)"
-        type: object
-        fields:
-          - { name: instagram, label: "Endereço do Instagram", type: string }
-          - { name: youtube, label: "Endereço do YouTube", type: string }
-      - name: contato
-        label: "Contato (página Contato)"
-        type: object
-        fields:
-          - { name: email, label: "E-mail do grupo", type: string }
-          - { name: endereco, label: "Endereço físico (opcional)", type: string }
-          - { name: assuntos, label: "Opções da lista 'Assunto' do formulário (uma por linha)", type: string, list: true }
-      - name: rodape
-        label: "Textos do rodapé"
-        type: object
-        fields:
-          - { name: sobre, label: "Frase de apresentação", type: text }
-          - { name: complemento, label: "Segundo texto", type: text }
-          - { name: assinatura, label: "Linha final (assinatura)", type: string }
-
-  - name: menu
-    label: Menu do site (nomes e endereços)
-    type: file
-    path: _data/navegacao.yml
-    list: true
-    fields:
-      - { name: titulo, label: "Nome que aparece no menu", type: string }
-      - { name: url, label: "Endereço da página (avançado)", type: string }
-      - { name: tema, label: "Cor da página (avançado)", type: string }
-      - { name: secao, label: "Endereços que marcam este item (avançado)", type: string, list: true }
-      - { name: auto, label: "Lista automática (avançado, não mexa)", type: string }
-      - name: filhos
-        label: "Itens do submenu"
-        type: object
-        list: true
-        fields:
-          - { name: titulo, label: "Nome do item", type: string }
-          - { name: url, label: "Endereço da página (avançado)", type: string }
-          - { name: tema, label: "Cor da página (avançado)", type: string }

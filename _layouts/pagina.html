@@ -1,20 +1,27 @@
 ---
 layout: default
 ---
+{%- if page.url == '/quem-somos/' -%}
+{%- assign qs = site.data.textos.quem_somos -%}
+{%- assign imagem = qs.imagem -%}{%- assign imagem_alt = qs.imagem_alt -%}
+{%- capture corpo -%}{{ qs.texto | markdownify }}{%- endcapture -%}
+{%- else -%}
+{%- assign imagem = page.imagem -%}{%- assign imagem_alt = page.imagem_alt -%}{%- assign corpo = content -%}
+{%- endif -%}
 {% include topo.html titulo=page.title %}
 <div class="container pagina-corpo">
-  {%- if page.imagem %}
+  {%- if imagem %}
   <div class="historia">
     <figure class="historia-img">
-      {% include img.html nome=page.imagem alt=page.imagem_alt sizes="(min-width: 56em) 34rem, 100vw" eager=true %}
+      {% include img.html nome=imagem alt=imagem_alt sizes="(min-width: 56em) 34rem, 100vw" eager=true %}
     </figure>
     <div class="texto historia-texto">
-      {{ content }}
+      {{ corpo }}
     </div>
   </div>
   {%- else %}
   <div class="texto pagina-simples caixa">
-    {{ content }}
+    {{ corpo }}
   </div>
   {%- endif %}
 
@@ -43,7 +50,7 @@ layout: default
 
   {%- if site.data.apoio and site.data.apoio.size > 0 %}
   <section class="apoio-faixa" aria-labelledby="h-apoio-pg">
-    <h2 id="h-apoio-pg">{{ site.data.textos.quem_somos.apoio_titulo | escape }}</h2>
+    <h2 id="h-apoio-pg">{{ site.data.geral.rodape.apoio_titulo | escape }}</h2>
     <ul>
       {%- for a in site.data.apoio %}
       <li>{% if a.url and a.url != '' %}<a href="{{ a.url }}" target="_blank" rel="noopener noreferrer">{% include img.html nome=a.imagem alt=a.nome sizes="10rem" %}<span class="so-leitor"> (abre em outra guia)</span></a>{% else %}{% include img.html nome=a.imagem alt=a.nome sizes="10rem" %}{% endif %}</li>

@@ -24,9 +24,16 @@ layout: default
         </div>
         <dl class="ficha">
           <div><dt>Temas</dt><dd><ul class="temas">{% for t in page.temas %}<li>{{ t }}</li>{% endfor %}</ul></dd></div>
-          {%- for f in page.ficha %}
-          <div><dt>{{ f.rotulo }}</dt><dd>{{ f.valor }}</dd></div>
-          {%- endfor %}
+          {%- assign fx = page.ficha -%}
+          {%- if fx.coordenacao and fx.coordenacao != '' %}<div><dt>Coordenação</dt><dd>{{ fx.coordenacao }}</dd></div>{% endif %}
+          {%- if fx.parceria and fx.parceria != '' %}<div><dt>Parceria</dt><dd>{{ fx.parceria }}</dd></div>{% endif %}
+          {%- if fx.financiamento and fx.financiamento != '' %}<div><dt>Financiamento</dt><dd>{{ fx.financiamento }}</dd></div>{% endif %}
+          {%- if fx.formato and fx.formato != '' %}<div><dt>Formato</dt><dd>{{ fx.formato }}</dd></div>{% endif %}
+          {%- if fx.publico and fx.publico != '' %}<div><dt>Público de interesse</dt><dd>{{ fx.publico }}</dd></div>{% endif %}
+          {%- if fx.objetivo and fx.objetivo != '' %}<div><dt>Objetivo</dt><dd>{{ fx.objetivo }}</dd></div>{% endif %}
+          {%- if fx.recorte and fx.recorte != '' %}<div><dt>Recorte</dt><dd>{{ fx.recorte }}</dd></div>{% endif %}
+          {%- if fx.aplicacao and fx.aplicacao != '' %}<div><dt>Aplicação</dt><dd>{{ fx.aplicacao }}</dd></div>{% endif %}
+          {%- if fx.outras and fx.outras != '' %}<div><dt>Outras informações</dt><dd>{{ fx.outras | newline_to_br }}</dd></div>{% endif %}
         </dl>
         {%- if page.pdf and page.pdf != '' %}
         {%- if page.par %}{% assign nome_pdf = "Linguagem literária acessível" %}{% elsif versao_lla %}{% assign nome_pdf = "Português padrão" %}{% else %}{% assign nome_pdf = "" %}{% endif %}

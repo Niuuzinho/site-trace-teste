@@ -10,17 +10,19 @@ temas:
 - acessibilidade
 - web
 ordem: 4
-destaque: false
 imagem: banners/trace-site
 capa: banners/trace-site
 capa_alt: Banner do site do TrAce.
 ficha:
-- rotulo: Escopo
-  valor: Site institucional e repositório digital
-- rotulo: Objetivo
-  valor: Documentar e organizar a evolução do portal
-- rotulo: Longo prazo
-  valor: Base preparada para expansão
+  coordenacao: ''
+  parceria: ''
+  financiamento: ''
+  formato: ''
+  publico: ''
+  objetivo: Documentar e organizar a evolução do portal
+  recorte: Site institucional e repositório digital
+  aplicacao: ''
+  outras: 'Longo prazo: Base preparada para expansão'
 galeria:
 - imagem: banners/trace-site
   alt: Banner principal relacionado ao site do TrAce.
