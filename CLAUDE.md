@@ -251,6 +251,27 @@ Trabalho feito página por página, mostrando capturas inteiras (nunca cortadas)
 
 ---
 
+## 5c. Sistema visual novo (dez/2026): vale mais que as descrições antigas acima
+
+Aprovado página por página com a pessoa (capturas inteiras). **Publicação na `main` é permanente** (ela disse "pode sempre publicar na main"; se quiser o contrário, avisa). Páginas refeitas: **Início, Quem somos, Membros, Projetos (lista e página), Produções (lista e página), Notícias (lista e página), Contato, Busca e 404.**
+
+- **Onde fica o CSS:** blocos NO FIM de `main.css`, escopados com `html:not([data-escuro]):not([data-contraste]) body[data-tema="..."]` (só tema claro). Ao anexar CSS por shell/heredoc use **chaves simples** (chaves duplas `{{ }}` quebraram regras duas vezes). Blocos "Tema escuro e alto contraste" no final tratam os dois outros modos.
+- **Cabeçalho de página (faixa):** bloco sólido na cor escura do tema, texto à esquerda, símbolo branco do TrAce à direita (`::after`, `assets/img/logo/trace-simbolo.svg`), título grande, migalhas. Em telas < 56em o símbolo fica pequeno dentro da faixa.
+- **Temas:** inicio (verde-azulado), sobre (framboesa), membros (verde `#1a4b2e`; cartões de membros roxo `#7a5bd0`, consultores azul `#1a78aa`, egressos vinho), projetos (índigo), producoes (roxo), **noticias (vinho `#9b2d4f`, novo)**, contato (laranja queimado). Tema novo = tokens `--f/--i/--s/--b-<tema>` nos 6 blocos de variáveis do começo do CSS + regra `body[data-tema]` + `.tema-<tema>` do menu + bloco escuro do cabeçalho. `_layouts/default.html` escolhe o tema pela coleção (projetos, producoes, noticias).
+- **Linguagem:** cantos retos, títulos de seção em **faixa sólida** (altura mínima 4,5rem, texto branco), cartões com borda de 1px, **elevação no hover** (translateY(-4px) + sombra; desligada em "Menos movimento"), `:has(:focus-visible)` em vez de `:focus-within`, **etiquetas assimétricas** (`0.2rem 0.7rem 0.2rem 0.7rem`), **célula de seta padrão** (SVG `M3 12h25M19 3l9 9-9 9`), ícones de seção "+" e "−" (galeria/vídeo do projeto).
+- **Botão de fechar padrão:** `.btn-x` (círculo 2,75rem com X em CSS, canto superior direito) em todas as janelas (acessibilidade, e-mail, perfil, galeria ampliada, aviso PP/LLA).
+- **Membros:** cartões verticais com foto e linha colorida embaixo; botão **"+"** (sempre o último dos contatos) abre a **janela de perfil** (`<dialog data-dialogo-perfil>`, `iniciarJanelaPerfil` em `main.js`) com contatos, projetos (equipe do projeto com `nome` igual) e produções (`autoria` contém o nome). Só abre pelo "+", nunca pelo cartão.
+- **Projeto (página):** capa em banner, "Sobre o projeto" com faixa de cor, ficha ao lado; **Galeria e Vídeo são `<details>` expansíveis** (aberto por padrão); vídeo some sem `video:`; **botão "Baixar PDF" só aparece se `pdf:` existir**; equipe em cartões; "Produções relacionadas" foi removida.
+- **Produções:** lista no mesmo estilo de Projetos (filtros na esquerda com contagem, cartões com faixa de tipo/ano, rodapé "Ler produção" com seta). Página da produção: faixas Resumo e Palavras-chave, ficha com bloco "Como citar" e botão "Copiar citação" de **uma cor só**.
+- **Notícias:** lista em cartões com **filtros laterais (categoria, ano, mês)** usando o mesmo JS dos outros filtros (`data-grupo` + atributo `data-<grupo>` no item). Cartão = `_includes/noticia-cartao.html`; a inicial usa `noticia-item.html` (outro visual). Modelo em `_modelos/noticia-modelo.md`.
+- **Contato:** dois blocos lado a lado com faixa de título ("Onde nos encontrar" com os canais; "Envie uma mensagem" com o formulário).
+- **Painel visual (Pages CMS):** `.pages.yml` + `PAINEL-VISUAL.md`. O painel edita projetos, produções, notícias, membros, egressos, carrossel, galeria e apoio; **não prepara imagens** (campos de imagem recebem só o nome) e pode apagar comentários `#` de `_data/*.yml`.
+- **Acessibilidade conferida (axe-core, wcag2a/aa/21aa/best-practice): 0 violações** em 12 páginas × 3 temas (claro, escuro, alto contraste) × 2 larguras (390, 1280) e sem rolagem lateral em 390/1024/1280. Para repetir: `npm install axe-core` numa pasta fora do projeto e rodar com Playwright, gravando `trace-a11y` no `localStorage` (`{"escuro":true}` ou `{"contraste":"alto"}`).
+- **Dados de teste ainda no repositório (trocar quando o grupo tiver o conteúdo real):** "Elaine Alves Soares" como integrante/autora de teste em projetos e produções; uma foto extra repetida em cada galeria ("Legenda placeholder N"); PDF e vídeo de teste.
+- **Pendências só da pessoa:** domínio próprio (trocar `baseurl` em `_config.yml`) e preencher o conteúdo real (textos, imagens, logos de apoio).
+
+---
+
 ## 6. Acessibilidade — o que já existe e deve ser preservado
 
 - HTML semântico, um `h1` por página, migalhas de pão, `aria-current`, rótulos em todos os campos, `alt` em todas as imagens,

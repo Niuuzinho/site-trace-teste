@@ -3218,3 +3218,58 @@ html:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .contato
 html:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .contato-info { display: block; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .contato-grade .contato-info, html:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .contato-grade .contato-form { padding: 0 0 var(--e0, 0); }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .contato-grade .contato-form { padding-bottom: var(--e5); }
+
+/* ==========================================================================
+   Tema escuro e alto contraste: ajustes para os estilos novos
+   ========================================================================== */
+/* Escuro: superfícies que eram brancas na inicial viram escuras */
+html[data-escuro]:not([data-contraste]) .mod-folha .mod-secao .cartao-proj,
+html[data-escuro]:not([data-contraste]) .mod-folha .mod-secao .cartao-proj:hover,
+html[data-escuro]:not([data-contraste]) .mod-folha .mod-lista .cartao-ref,
+html[data-escuro]:not([data-contraste]) .mod-folha .mod-lista .cartao-ref:hover,
+html[data-escuro]:not([data-contraste]) .mod-folha .mod-lista .cartao-ref .cartao-topo,
+html[data-escuro]:not([data-contraste]) .mod-folha .mod-secao[aria-labelledby="h-destaques"],
+html[data-escuro]:not([data-contraste]) .mod-folha .noticias-tres .noticia-linha { background: #172426; color: var(--tinta); border-color: #34494b; }
+html[data-escuro]:not([data-contraste]) .mod-folha .mod-secao .cartao-proj .cartao-mais { background: #172426; color: #bcd5ff; border-color: #34494b; }
+html[data-escuro]:not([data-contraste]) .mod-folha .mod-secao .cartao-proj .cartao-corpo,
+html[data-escuro]:not([data-contraste]) .mod-folha .mod-secao .cartao-proj .cartao-corpo p,
+html[data-escuro]:not([data-contraste]) .mod-folha .mod-lista .cartao-ref .cartao-corpo,
+html[data-escuro]:not([data-contraste]) .mod-folha .mod-lista .cartao-ref .cartao-corpo p { background: transparent; color: var(--tinta); }
+html[data-escuro]:not([data-contraste]) .mod-folha .mod-secao .cartao-proj h3 a,
+html[data-escuro]:not([data-contraste]) .mod-folha .mod-lista .cartao-ref h3 a { color: #fff; }
+/* Escuro: lista "Onde nos encontrar" de Quem somos */
+html[data-escuro] .encontre-lista, html[data-contraste] .encontre-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e3); }
+/* Alto contraste: topo da inicial legível (texto preto sobre branco, sem caixa preta) */
+html[data-contraste] .mod-faixa-hero { border-bottom: 3px solid var(--tinta); }
+html[data-contraste] .mod-faixa-hero .mod-hero { background: transparent; border: 0; }
+html[data-contraste] .mod-faixa-hero .mod-hero h1, html[data-contraste] .mod-faixa-hero .mod-sub, html[data-contraste] .mod-faixa-hero .mod-lead { color: var(--tinta); }
+html[data-contraste] .mod-folha .mod-faixa:has(.mod-fim) .mod-cta h2 { color: #fff; }
+/* Escuro: cartões de projeto da lista de Projetos */
+html[data-escuro]:not([data-contraste]) .quadro .cartao-proj, html[data-escuro]:not([data-contraste]) .quadro .cartao-proj:hover { background: #172426; color: var(--tinta); border-color: #34494b; border-top-color: var(--t-forte); }
+html[data-escuro]:not([data-contraste]) .quadro .cartao-proj .cartao-corpo, html[data-escuro]:not([data-contraste]) .quadro .cartao-proj .cartao-corpo p { background: transparent; color: var(--tinta); }
+html[data-escuro]:not([data-contraste]) .quadro .cartao-proj h3 a { color: #fff; }
+/* Alto contraste: botões de Quem somos */
+html[data-contraste] .encontre .encontre-texto strong, html[data-contraste] .encontre .encontre-texto span { color: #fff; }
+
+/* Busca e 404 padronizadas */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo { position: relative; overflow: hidden; text-align: left; background: color-mix(in srgb, var(--i-inicio) 88%, #000); padding: var(--e7) 0 var(--e8); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo::after { content: ""; position: absolute; right: max(1.5rem, calc((100vw - 68rem) / 2)); top: 50%; width: clamp(9rem, calc(100vw - 52rem), 17rem); aspect-ratio: 183 / 163; transform: translateY(-50%); background: url("../img/logo/trace-simbolo.svg") center / contain no-repeat; opacity: 0.9; pointer-events: none; display: block; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo .container { max-width: 68rem; width: calc(100% - 3rem); margin-inline: auto; padding-inline: 0; position: relative; z-index: 1; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo .faixa-card { text-align: left; align-items: flex-start; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo .migalhas ol { justify-content: flex-start; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo h1 { font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.2rem); line-height: 1.02; letter-spacing: -0.02em; margin: var(--e3) 0 0; max-width: 16ch; }
+@media (max-width: 55.99em) { html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo::after { opacity: 0.14; width: 12rem; right: -2rem; } }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo h1 { max-width: none; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo .faixa-card { background: none; box-shadow: none; border: 0; border-radius: 0; overflow: visible; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo .faixa-card::before, html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo .faixa-card::after { display: none; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo::after { clip-path: none; }
+@media (max-width: 55.99em) { html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo::after { width: 8.5rem; right: 1rem; top: auto; bottom: 1rem; transform: none; opacity: 0.22; } }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .pagina-corpo { max-width: 68rem; width: calc(100% - 3rem); margin-inline: auto; padding-inline: 0; padding-top: var(--e6); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo .lead { text-align: left; margin: var(--e4) 0 0; max-width: 36rem; padding: 0; font-size: 1.1rem; line-height: 1.55; color: #fff; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo .subtitulo { text-align: left; margin: var(--e3) 0 0; padding: 0; max-width: 36rem; font-size: 1.2rem; font-weight: 600; line-height: 1.4; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo .faixa-chips { justify-content: flex-start; margin: var(--e4) 0 0; padding: 0; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo .faixa-card h1 { max-width: min(100%, 44rem); font-size: clamp(2.2rem, 1.4rem + 3.2vw, 3.8rem); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo .faixa-card h1 { max-width: min(100%, 44rem); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .pagina-corpo .caixa { border-radius: 0; box-shadow: none; border: 1px solid var(--linha); border-left: 1px solid var(--linha); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .pagina-corpo .caixa::before { display: none; }
+

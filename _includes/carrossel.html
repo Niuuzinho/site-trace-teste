@@ -6,7 +6,7 @@
 {%- endcomment -%}
 {%- if include.itens and include.itens.size > 0 -%}
 {%- assign total = include.itens.size -%}
-<section class="carrossel" aria-roledescription="carrossel" aria-label="{{ include.rotulo | default: 'Destaques' | escape }}" data-carrossel>
+<section class="carrossel" aria-roledescription="carrossel" aria-label="Carrossel: {{ include.rotulo | default: 'Destaques' | escape }}" data-carrossel>
   <div class="car-trilho" data-car-trilho tabindex="0" role="group" aria-label="Slides (use as setas do teclado para trocar)">
     {%- for g in include.itens %}
     <figure class="car-slide" data-car-slide role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} de {{ total }}">
