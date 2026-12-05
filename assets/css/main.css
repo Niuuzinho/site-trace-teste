@@ -2248,3 +2248,29 @@ html[data-contraste] .mod-folha .noticias-tres .noticia-linha { border: 2px soli
 html .mod-folha .mod-faixa:has(.mod-fim) { margin-top: var(--e7); margin-bottom: var(--e7); }
 html .mod-folha .noticias-tres .noticia-data { width: 4.4rem; padding: 0.5rem 0.1rem; }
 html .mod-folha .noticias-tres .noticia-mes { font-size: 0.68rem; letter-spacing: 0.02em; white-space: nowrap; }
+
+/* ==========================================================================
+   Inicial, rodada 14: notícias em formato de "pílula" (data em bloco colorido na ponta, texto, seta redonda)
+   e "Quem faz o TrAce" como painel verde dentro da coluna (não mais de ponta a ponta).
+   ========================================================================== */
+html .mod-folha .noticias-tres .noticia-linha, html .mod-folha .noticias-tres .noticia-linha:first-child { grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--e3); align-items: center; padding: 0 var(--e3) 0 0; min-height: 4.75rem; overflow: hidden; border-radius: 999px; }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .noticias-tres .noticia-linha, html:not([data-escuro]):not([data-contraste]) .mod-folha .noticias-tres .noticia-linha:first-child { background: #fff; border: 2px solid var(--sec); }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .noticias-tres .noticia-linha:hover { background: #fff; box-shadow: 0 0.3rem 0.9rem -0.5rem rgb(30 30 20 / 0.35); }
+html .mod-folha .noticias-tres .noticia-data { align-self: stretch; width: 5rem; padding: 0.4rem 0.2rem 0.4rem 0.6rem; border-radius: 0; }
+html .mod-folha .noticias-tres .noticia-dia { font-size: 1.8rem; line-height: 1; }
+html .mod-folha .noticias-tres .noticia-mes { margin-top: 0.2rem; font-size: 0.8rem; letter-spacing: 0.08em; }
+html .mod-folha .noticias-tres .noticia-ano { display: none; }
+html .mod-folha .noticias-tres .noticia-info { padding: var(--e2) 0; }
+html .mod-folha .noticias-tres .noticia-linha::after { width: 2.5rem; height: 2.5rem; border: 2px solid var(--sec, var(--f-inicio)); background: transparent; }
+html .mod-folha .noticias-tres .noticia-linha:hover::after { background: var(--sec, var(--f-inicio)); color: #fff; }
+
+/* Quem faz o TrAce: painel verde (mesma cor e desenho da faixa anterior) dentro da coluna central */
+html .mod-folha .mod-faixa:has(.mod-fim) { background: none; box-shadow: none; clip-path: none; padding: 0; margin: var(--e6) 0; }
+html .mod-folha .mod-fim { background: #0b6360; color: #fff; border-radius: 1.1rem; padding: var(--e6); overflow: hidden; }
+html .mod-folha .mod-fim .mod-avatares { padding: 0 0 0 0.9rem; justify-content: flex-start; }
+@media (min-width: 56em) { html .mod-folha .mod-fim .mod-avatares { justify-content: flex-end; } }
+@media (max-width: 47.99em) { html .mod-folha .mod-fim { padding: var(--e5) var(--e4); } }
+html[data-contraste] .mod-folha .mod-fim { background: var(--papel); color: var(--tinta); border: 2px solid var(--tinta); }
+html .mod-folha .mod-fim { box-sizing: border-box; }
+html .mod-folha .mod-faixa:has(.mod-fim) { padding: 0 var(--e7); }
+@media (max-width: 47.99em) { html .mod-folha .mod-faixa:has(.mod-fim) { padding: 0 var(--e4); } }
