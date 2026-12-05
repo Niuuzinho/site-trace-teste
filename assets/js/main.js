@@ -390,7 +390,7 @@
     todos('[data-perfil-abrir]').forEach(function (botao) {
       botao.hidden = false;
       botao.addEventListener('click', function () {
-        var li = botao.closest('li');
+        var li = botao.closest('.cartao');
         origem = li.querySelector('.perfil-mais') || botao;
         dlg.setAttribute('data-cat', li.getAttribute('data-cat'));
         pegar('nome').textContent = li.getAttribute('data-nome');
