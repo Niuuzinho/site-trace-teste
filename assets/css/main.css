@@ -2274,3 +2274,39 @@ html[data-contraste] .mod-folha .mod-fim { background: var(--papel); color: var(
 html .mod-folha .mod-fim { box-sizing: border-box; }
 html .mod-folha .mod-faixa:has(.mod-fim) { padding: 0 var(--e7); }
 @media (max-width: 47.99em) { html .mod-folha .mod-faixa:has(.mod-fim) { padding: 0 var(--e4); } }
+
+/* ==========================================================================
+   Inicial, rodada 15: seções CONECTADAS (um bloco só, sem espaço entre elas; cantos redondos só no começo e no fim)
+   e notícias em formato de LISTA.
+   ========================================================================== */
+/* as faixas se encostam */
+html .mod-folha .mod-faixa, html .mod-folha .mod-faixa + .mod-faixa, html .mod-folha .mod-faixa:has(.mod-fim) { margin-top: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; border-top: 0; }
+/* painéis: reto no meio, redondo só no topo do primeiro e no pé do último; sem sombra e sem borda dupla */
+html .mod-folha .mod-faixa .mod-secao, html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-faixa .mod-secao:not(.mod-fim) { border-radius: 0; box-shadow: none; }
+html .mod-folha .mod-faixa + .mod-faixa .mod-secao, html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-faixa + .mod-faixa .mod-secao:not(.mod-fim) { border-top-width: 0; }
+html .mod-folha .mod-faixa:first-child .mod-secao, html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-faixa:first-child .mod-secao:not(.mod-fim) { border-radius: 1.1rem 1.1rem 0 0; }
+html .mod-folha .mod-faixa:last-child .mod-secao, html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-faixa:last-child .mod-secao:not(.mod-fim) { border-radius: 0 0 1.1rem 1.1rem; }
+html .mod-folha .mod-fim { border-radius: 0; }
+
+/* notícias: lista (linhas finas, data em texto colorido, seta redonda à direita) */
+html .mod-folha .mod-noticias .noticias-tres { display: block; padding: var(--e2) var(--e5) var(--e4); }
+html .mod-folha .mod-noticias .noticias-tres .noticia-linha, html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-noticias .noticias-tres .noticia-linha, html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-noticias .noticias-tres .noticia-linha:first-child { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: var(--e4); align-items: center; min-height: 0; padding: var(--e3) var(--e3); overflow: visible; background: none; border: 0; border-top: 1px solid color-mix(in srgb, var(--sec, var(--tinta)) 28%, #fff); border-radius: 0; box-shadow: none; }
+html .mod-folha .mod-noticias .noticias-tres .noticia-linha:first-child { border-top: 0; }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-noticias .noticias-tres .noticia-linha:hover { background: rgb(255 255 255 / 0.6); box-shadow: none; }
+html .mod-folha .mod-noticias .noticias-tres .noticia-data { align-self: center; width: auto; padding: 0 var(--e3) 0 0; background: none; color: var(--sec-i, var(--tinta)); border-radius: 0; border-right: 2px solid color-mix(in srgb, var(--sec, var(--tinta)) 40%, transparent); }
+html .mod-folha .mod-noticias .noticias-tres .noticia-dia { font-size: 2rem; }
+html .mod-folha .mod-noticias .noticias-tres .noticia-mes { font-size: 0.8rem; }
+html .mod-folha .mod-noticias .noticias-tres .noticia-info { padding: 0; }
+html .mod-folha .mod-noticias .noticias-tres .noticia-linha h3 { font-size: 1.15rem; }
+@media (max-width: 47.99em) {
+  html .mod-folha .mod-noticias .noticias-tres { padding: var(--e1) var(--e3) var(--e3); }
+  html .mod-folha .mod-noticias .noticias-tres .noticia-linha, html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-noticias .noticias-tres .noticia-linha { grid-template-columns: 3.5rem minmax(0, 1fr) auto; gap: var(--e3); padding: var(--e3) var(--e1); }
+  html .mod-folha .mod-noticias .noticias-tres .noticia-dia { font-size: 1.7rem; }
+}
+html .mod-folha { padding-top: var(--e6); }
+html .mod-folha .mod-noticias .noticias-tres .noticia-data { box-sizing: border-box; width: 100%; }
+html .mod-folha .mod-noticias .noticias-tres .noticia-linha, html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-noticias .noticias-tres .noticia-linha { grid-template-columns: 4.5rem minmax(0, 1fr) 2.5rem; }
+@media (max-width: 47.99em) { html .mod-folha .mod-noticias .noticias-tres .noticia-linha, html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-noticias .noticias-tres .noticia-linha { grid-template-columns: 4rem minmax(0, 1fr) 2.5rem; } }
+@media (max-width: 47.99em) { html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-noticias .noticias-tres .noticia-linha:first-child, html .mod-folha .mod-noticias .noticias-tres .noticia-linha:first-child { padding: var(--e3) var(--e1); grid-template-columns: 4rem minmax(0, 1fr) 2.5rem; } }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-noticias .noticias-tres .noticia-linha:first-child, html .mod-folha .mod-noticias .noticias-tres .noticia-linha:first-child, html .mod-folha .mod-noticias .noticias-tres .noticia-linha { column-gap: var(--e4); }
+@media (max-width: 47.99em) { html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-noticias .noticias-tres .noticia-linha:first-child, html .mod-folha .mod-noticias .noticias-tres .noticia-linha:first-child, html .mod-folha .mod-noticias .noticias-tres .noticia-linha { column-gap: var(--e3); } }
