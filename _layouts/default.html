@@ -4,7 +4,7 @@
 {% include head.html %}
 </head>
 {%- assign tema = page.tema | default: 'inicio' -%}
-{%- if page.collection == 'projetos' -%}{%- assign tema = 'projetos' -%}{%- elsif page.collection == 'producoes' -%}{%- assign tema = 'producoes' -%}{%- endif -%}
+{%- if page.collection == 'projetos' -%}{%- assign tema = 'projetos' -%}{%- elsif page.collection == 'producoes' -%}{%- assign tema = 'producoes' -%}{%- elsif page.collection == 'noticias' -%}{%- assign tema = 'noticias' -%}{%- endif -%}
 <body data-tema="{{ tema }}">
 {% include icones.html %}
 <a class="pular" href="#conteudo">Pular para o conteúdo principal</a>
