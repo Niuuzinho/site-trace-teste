@@ -158,6 +158,10 @@ projetos/ad-libras-capa:
   h: 900
   w: 1600
   ws: [480, 960, 1600]
+projetos/elmo-teste-deletar:
+  h: 560
+  w: 1010
+  ws: [480, 960, 1010]
 projetos/lindworm-banner:
   h: 433
   w: 613
