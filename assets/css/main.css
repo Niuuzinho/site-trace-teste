@@ -2897,3 +2897,37 @@ html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.
 @media (prefers-reduced-motion: reduce) { html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa, html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa:hover, html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa:focus-within { transform: none !important; transition: none; } html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa:hover .cartao-img img { transform: none !important; } }
 html[data-movimento="reduzido"] body[data-tema="membros"] .cartao.pessoa:hover, html[data-movimento="reduzido"] body[data-tema="membros"] .cartao.pessoa:focus-within { transform: none !important; }
 html[data-movimento="reduzido"] body[data-tema="membros"] .cartao.pessoa:hover .cartao-img img { transform: none !important; }
+
+/* Membros: janela de perfil (clicar no cartão) */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa { position: relative; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa .perfil-abrir { position: absolute; inset: 0; z-index: 1; width: 100%; background: transparent; border: 0; padding: 0; cursor: pointer; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa .perfil-abrir:focus-visible { outline-offset: -4px; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa .pessoa-links { position: relative; z-index: 2; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa .pessoa-links:not(:has(*)) { display: none; }
+.perfil-abrir[hidden], .perfil-dados[hidden] { display: none; }
+.dialogo-perfil { --t-forte: #7a5bd0; --t-tinta: #43299a; --t-suave: #f3effc; --t-banda: #ddd5f4; width: calc(100% - 2rem); max-width: 46rem; max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: 0; overflow: auto; background: #fff; color: var(--tinta); }
+.dialogo-perfil[data-cat="consultoria"] { --t-forte: #1a78aa; --t-tinta: #0b4766; --t-suave: #e6f3fa; --t-banda: #cfe6f3; }
+.perfil-topo { display: grid; grid-template-columns: 1fr; }
+.perfil-foto { border-bottom: 0.5rem solid var(--t-forte); line-height: 0; }
+.perfil-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 20%; display: block; }
+.perfil-info { padding: var(--e5); display: flex; flex-direction: column; gap: var(--e2); align-items: flex-start; justify-content: center; }
+.perfil-info h2 { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); line-height: 1.15; }
+.perfil-info p { margin: 0; }
+.perfil-info .areas { color: var(--tinta-2); }
+.perfil-info .pessoa-links { list-style: none; margin: var(--e2) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--e2); }
+.perfil-corpo { padding: var(--e5); background: var(--t-suave); display: grid; gap: var(--e5); }
+.perfil-corpo h3 { margin: 0 0 var(--e2); font-size: 1.1rem; color: var(--t-tinta); }
+.perfil-corpo ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e2); }
+.perfil-corpo li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e1) var(--e4); background: #fff; padding: 0.75rem var(--e4); border-left: 5px solid var(--t-forte); }
+.perfil-corpo li a { font-weight: 700; color: var(--t-tinta); }
+.perfil-corpo li span { color: var(--tinta-2); font-size: 0.95rem; }
+.perfil-vazio { margin: 0; color: var(--tinta-2); }
+.perfil-fechar { position: absolute; top: var(--e3); right: var(--e3); }
+.dialogo-perfil .perfil-fechar { background: #fff; }
+@media (min-width: 48em) {
+  .perfil-topo { grid-template-columns: 14rem minmax(0, 1fr); }
+  .perfil-foto { border-bottom: 0; border-right: 0.5rem solid var(--t-forte); }
+  .perfil-foto img { aspect-ratio: auto; height: 100%; min-height: 17.5rem; }
+  .perfil-info { padding: var(--e6); padding-top: var(--e7); }
+}
+.perfil-info h2 { font-weight: 700; }

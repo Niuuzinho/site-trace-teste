@@ -381,6 +381,41 @@
     dlg.addEventListener('close', function () { if (origem) origem.focus(); });
   }
 
+  /* 6c. Janela de perfil: clicar no cartão de uma pessoa mostra os projetos e produções dela */
+  function iniciarJanelaPerfil() {
+    var dlg = doc.querySelector('[data-dialogo-perfil]');
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    var origem = null;
+    function pegar(nome) { return dlg.querySelector('[data-perfil-' + nome + ']'); }
+    todos('[data-perfil-abrir]').forEach(function (botao) {
+      botao.hidden = false;
+      botao.addEventListener('click', function () {
+        var li = botao.closest('li');
+        origem = botao;
+        dlg.setAttribute('data-cat', li.getAttribute('data-cat'));
+        pegar('nome').textContent = li.getAttribute('data-nome');
+        var etiqueta = li.querySelector('.etiqueta-funcao');
+        pegar('funcao').innerHTML = etiqueta ? '<span class="etiqueta-funcao">' + etiqueta.textContent + '</span>' : '';
+        pegar('areas').textContent = li.querySelector('.areas').textContent;
+        var foto = pegar('foto'); foto.innerHTML = '';
+        var img = li.querySelector('.cartao-img img');
+        if (img) { var c = img.cloneNode(true); c.removeAttribute('loading'); c.setAttribute('sizes', '(min-width: 48em) 14rem, 90vw'); c.setAttribute('alt', ''); foto.appendChild(c); }
+        var contatos = pegar('contatos'); contatos.innerHTML = '';
+        var links = li.querySelector('.perfil-contatos .pessoa-links');
+        if (links) {
+          var copia = links.cloneNode(true);
+          todos('a', copia).forEach(function (a) { a.removeAttribute('role'); a.removeAttribute('aria-haspopup'); });
+          contatos.appendChild(copia);
+        }
+        pegar('listas').innerHTML = li.querySelector('.perfil-listas').innerHTML;
+        dlg.showModal();
+      });
+    });
+    dlg.querySelector('[data-perfil-fechar]').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () { if (origem) origem.focus(); });
+  }
+
   /* 7. Formulário de contato demonstrativo ---------------------------------- */
   function iniciarFormularioDemo(form) {
     var aviso = form.querySelector('[data-aviso]');
@@ -555,6 +590,7 @@
     todos('form.contato-form:not([data-demo])').forEach(iniciarFormularioReal);
     iniciarBuscaGeral();
     iniciarJanelaEmail();
+    iniciarJanelaPerfil();
     iniciarVoltarAoTopo();
     iniciarPdf();
     iniciarCopiarCitacao();
