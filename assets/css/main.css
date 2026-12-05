@@ -2204,3 +2204,13 @@ html .mod-folha .mod-secao-topo .botao-peq::after { display: inline; transform: 
 html .mod-folha .mod-lista .cartao-ref .cartao-topo { background: #fff; }
 html .mod-folha .mod-lista .cartao-ref .ref-projeto { background: color-mix(in srgb, var(--b-producoes) 40%, #fff); }
 html[data-escuro] .mod-folha .mod-lista .cartao-ref .cartao-topo { background: var(--cartao); }
+
+/* Produções (inicial): em vez do "Projeto", uma seta redonda para clicar (nem toda produção tem projeto) */
+html .mod-folha .mod-lista .cartao-ref .ref-projeto { display: none; }
+html .mod-folha .mod-lista .cartao-ref .cartao-corpo::after { content: "\2192" / ""; display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; margin-top: var(--e2); align-self: flex-end; border-radius: 50%; border: 1.5px solid var(--f-producoes); color: var(--f-producoes); background: #fff; font-size: 1.3rem; line-height: 1; transition: background-color 0.15s ease, color 0.15s ease; }
+html .mod-folha .mod-lista .cartao-ref:hover .cartao-corpo::after { background: var(--f-producoes); color: #fff; }
+@media (min-width: 48em) {
+  html .mod-folha .mod-lista .cartao-ref .cartao-corpo { grid-template-columns: minmax(0, 1fr) auto; }
+  html .mod-folha .mod-lista .cartao-ref .cartao-corpo::after { grid-column: 2; grid-row: 1 / span 4; align-self: center; margin: 0; }
+}
+html[data-contraste] .mod-folha .mod-lista .cartao-ref .cartao-corpo::after { border-color: var(--tinta); color: var(--tinta); }
