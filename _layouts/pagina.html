@@ -19,24 +19,7 @@ layout: default
   {%- endif %}
 
   {%- if page.pessoas %}
-  {%- comment -%} Orientadora primeiro (fixa), depois os membros com foto; o JavaScript sorteia quais membros aparecem a cada visita. Sem JavaScript, aparecem os primeiros. {%- endcomment -%}
-  {%- assign orient = site.data.membros | where: "categoria", "orientacao" -%}
-  {%- assign equipe_p = site.data.membros | where: "categoria", "membros" -%}
-  {%- assign com_foto = "" | split: "" -%}
-  {%- for m in orient -%}{%- unless m.foto contains "placeholders" -%}{%- assign com_foto = com_foto | push: m -%}{%- endunless -%}{%- endfor -%}
-  {%- assign n_fixos = com_foto.size -%}
-  {%- for m in equipe_p -%}{%- unless m.foto contains "placeholders" -%}{%- assign com_foto = com_foto | push: m -%}{%- endunless -%}{%- endfor -%}
-  <section class="pessoas-faixa" aria-labelledby="h-pessoas">
-    <div class="pessoas-faixa-texto">
-      <h2 id="h-pessoas">Quem faz o TrAce</h2>
-      <a class="mod-btn mod-btn-claro" href="{{ '/membros/' | relative_url }}">Conhecer o grupo</a>
-    </div>
-    <ul class="mod-avatares" data-sorteio data-fixos="{{ n_fixos }}" data-mostrar="9">
-      {%- for m in com_foto %}
-      <li{% if forloop.index > 9 %} hidden{% endif %}>{% include img.html nome=m.foto alt="" sizes="5rem" %}</li>
-      {%- endfor %}
-    </ul>
-  </section>
+  {% include quem-faz.html envolver=true %}
   {%- endif %}
 
   {%- if page.blocos and page.blocos.size > 0 %}
@@ -71,12 +54,19 @@ layout: default
 
   {%- assign ig = site.redes.instagram | default: '' -%}
   {%- if page.redes and ig != '' %}
+  {%- assign ig_nome = ig | split: '/' | where_exp: "x", "x != ''" | last -%}
   <section class="encontre" aria-labelledby="h-encontre">
     <h2 id="h-encontre">Onde nos encontrar</h2>
-    <p class="encontre-botoes">
-      <a class="mod-btn mod-btn-claro" href="{{ ig }}" target="_blank" rel="noopener noreferrer"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-instagram"></use></svg>Instagram<span class="so-leitor"> (abre em outra guia)</span></a>
-      <a class="mod-btn mod-btn-borda" href="{{ '/contato/' | relative_url }}"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-email"></use></svg>Fale com a gente</a>
-    </p>
+    <ul class="encontre-lista">
+      <li><a href="{{ ig }}" target="_blank" rel="noopener noreferrer">
+        <span class="encontre-icone" aria-hidden="true"><svg class="icone" focusable="false"><use href="#i-instagram"></use></svg></span>
+        <span class="encontre-texto"><strong>Instagram</strong><span>@{{ ig_nome }}</span><span class="so-leitor"> (abre em outra guia)</span></span>
+      </a></li>
+      <li><a href="{{ '/contato/' | relative_url }}">
+        <span class="encontre-icone" aria-hidden="true"><svg class="icone" focusable="false"><use href="#i-email"></use></svg></span>
+        <span class="encontre-texto"><strong>Fale com a gente</strong><span>Página de contato</span></span>
+      </a></li>
+    </ul>
   </section>
   {%- endif %}
 </div>

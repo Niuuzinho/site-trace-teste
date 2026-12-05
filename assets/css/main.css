@@ -2695,3 +2695,116 @@ html:not([data-escuro]):not([data-contraste]) body .mod-folha .mod-secao[aria-la
 html:not([data-escuro]):not([data-contraste]) .mod-folha .noticias-tres .noticia-linha { padding-right: 0 !important; }
 /* Carrossel: as bolinhas trocam na hora (sem animação de largura/cor), só o slide é que se move */
 html .mod-car-dentro .car-ponto::before { transition: none; }
+
+/* ==========================================================================
+   Quem somos, rodada 2: imagem sem corte, galeria com mais fotos, janela de ampliação nova, "Quem faz" igual ao da inicial,
+   "Onde nos encontrar" em linhas com célula de seta (mesmo botão padrão das listas).
+   ========================================================================== */
+/* imagem sem corte: mantém a proporção original e fica centralizada ao lado do texto */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .historia { align-items: center; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .historia-img { align-self: center; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .historia-img img { height: auto; width: 100%; object-fit: contain; }
+@media (min-width: 56em) { html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .historia { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } }
+/* "Quem faz" avulso: mesmo visual da inicial (os invólucros trazem as regras) */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .mod-avulso { --mod-raio: 0; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .mod-avulso .mod-folha { max-width: none; padding: 0; width: 100%; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .mod-avulso .mod-faixa { margin: 0; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .mod-avulso .mod-fim { width: 100%; max-width: none; padding-inline: 0; }
+/* galeria: separação em branco, sem sobrar cor nas células vazias */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .galeria-sec .galeria { background: #fff; gap: 3px; }
+/* Onde nos encontrar */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre { background: #fff; border: 1px solid color-mix(in srgb, var(--sec) 30%, #fff); box-shadow: 0 0.15rem 0.6rem -0.3rem rgb(30 30 20 / 0.2); padding: 0; text-align: left; color: var(--tinta); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre > h2 { margin: 0; padding: 0 var(--e5); min-height: 4.5rem; display: flex; align-items: center; background: var(--sec-i); color: #fff; font-size: clamp(1.7rem, 1.35rem + 1.2vw, 2.3rem); line-height: 1.1; letter-spacing: -0.01em; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista li { margin: 0; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista li + li { border-top: 1px solid color-mix(in srgb, var(--sec) 25%, #fff); }
+@media (min-width: 48em) { html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista { grid-template-columns: 1fr 1fr; } html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista li + li { border-top: 0; border-left: 1px solid color-mix(in srgb, var(--sec) 25%, #fff); } }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista a { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 6rem; align-items: stretch; min-height: 6.5rem; color: inherit; text-decoration: none; background: #fff; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-icone { display: grid; place-items: center; background: var(--sec-s); color: var(--sec-i); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-icone .icone { width: 2.1rem; height: 2.1rem; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-texto { align-self: center; padding: var(--e4); display: grid; gap: 0.15rem; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-texto strong { font-size: 1.2rem; line-height: 1.2; color: var(--tinta); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-texto span { color: color-mix(in srgb, var(--tinta) 75%, #fff); font-size: 0.98rem; overflow-wrap: anywhere; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-seta { border-left: 1px solid #e3cdd8; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cpath d='M3 12h25M19 3l9 9-9 9' fill='none' stroke='%2366183a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 1.9rem auto no-repeat, #fff; transition: background-color 0.15s ease; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista a:hover .encontre-seta { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cpath d='M3 12h25M19 3l9 9-9 9' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 1.9rem auto no-repeat, #66183a; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 29.99em) { html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista a { grid-template-columns: 4rem minmax(0, 1fr) 3.5rem; } }
+
+/* Janela de ampliação das fotos (todas as galerias) */
+.lightbox::backdrop { background: rgb(6 12 13 / 0.93); }
+.lightbox .lightbox-int { position: relative; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--e3); padding: 4.5rem 6rem 1.5rem; justify-items: center; align-content: stretch; }
+.lightbox .lightbox-fig img { max-width: 100%; max-height: calc(100dvh - 11rem); border: 0; border-radius: 0; background: #fff; box-shadow: 0 1.5rem 4rem -1rem rgb(0 0 0 / 0.7); }
+.lightbox .lb-barra { width: 100%; max-width: 60rem; display: flex; justify-content: space-between; align-items: baseline; gap: var(--e4); padding-top: var(--e3); border-top: 1px solid rgb(255 255 255 / 0.25); }
+.lightbox .lightbox-info { margin: 0; max-width: none; font-size: 1.05rem; }
+.lightbox .lb-pos { margin: 0; white-space: nowrap; color: rgb(255 255 255 / 0.8); }
+.lightbox .lb-pos strong { display: inline; font-size: 1rem; }
+.lightbox button.lb-fechar, .lightbox button.lb-nav { position: absolute; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 0; background: #fff; color: #0d1b1c; cursor: pointer; display: grid; place-items: center; transition: background-color 0.15s ease, color 0.15s ease; }
+.lightbox button.lb-fechar { top: 1rem; right: 1rem; width: 3.25rem; height: 3.25rem; font: 400 2.1rem/1 var(--texto); }
+.lightbox button.lb-nav { top: 50%; width: 3.5rem; height: 5rem; margin-top: -2.5rem; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cpath d='M3 12h25M19 3l9 9-9 9' fill='none' stroke='%230d1b1c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 1.7rem auto no-repeat; }
+.lightbox button.lb-ant { left: 1rem; transform: scaleX(-1); }
+.lightbox button.lb-prox { right: 1rem; }
+.lightbox button.lb-fechar:hover { background: var(--caju, #ffd45c); color: #0d1b1c; }
+.lightbox button.lb-nav:hover { background-color: var(--caju, #ffd45c); }
+@media (max-width: 47.99em) {
+  .lightbox .lightbox-int { padding: 4.5rem 1rem 5.5rem; }
+  .lightbox button.lb-nav { top: auto; bottom: 1rem; margin-top: 0; height: 3.5rem; }
+  .lightbox button.lb-ant { left: 1rem; }
+  .lightbox button.lb-prox { right: 1rem; }
+  .lightbox .lb-barra { flex-direction: column; gap: 0.25rem; align-items: flex-start; margin-bottom: 0; padding-bottom: 0; }
+}
+/* Quem faz avulso: ocupa a largura toda do conteúdo, com o mesmo respiro interno da inicial */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .mod-avulso .mod-fim { width: 100%; max-width: none; margin: 0; padding: var(--e6); }
+/* Imagem da apresentação: célula na cor suave da página, imagem inteira (sem corte) com respiro */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .historia { align-items: stretch; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .historia-img { align-self: stretch; display: grid; place-items: center; background: var(--sec-s); padding: var(--e6); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .historia-img img { box-shadow: 0 0.6rem 1.6rem -0.8rem rgb(40 10 25 / 0.45); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .mod-avulso .mod-faixa { padding: 0; background: none; box-shadow: none; border: 0; }
+
+/* ==========================================================================
+   Quem somos, rodada 3: volta ao tom framboesa; imagem preenche a célula inteira (encosta em todos os cantos, sem moldura);
+   galeria e "Onde nos encontrar" sem painel branco; botões do final separados, sem seta.
+   ========================================================================== */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] { --banda: var(--f-sobre); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo { background: color-mix(in srgb, var(--f-sobre) 40%, #0d1b1c); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .galeria-sec > h2, html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre > h2 { background: var(--banda); }
+/* imagem: ocupa a célula toda; a proporção da célula acompanha a da imagem para não cortar */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .historia-img { padding: 0; background: none; display: block; align-self: stretch; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .historia-img img { width: 100%; height: 100%; object-fit: cover; object-position: center; box-shadow: none; display: block; }
+@media (min-width: 56em) {
+  html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .historia { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .historia-img { aspect-ratio: 809 / 618; }
+  html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .historia-texto { padding: var(--e5); font-size: 1rem; line-height: 1.55; display: flex; flex-direction: column; justify-content: center; }
+}
+@media (max-width: 55.99em) { html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .historia-img { aspect-ratio: 809 / 618; } html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .historia-img img { position: static; } }
+/* galeria sem fundo branco */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .galeria-sec { background: none; border: 0; box-shadow: none; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .galeria-sec .galeria { background: none; }
+/* Onde nos encontrar: sem painel, botões separados, sem seta */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre { background: none; border: 0; box-shadow: none; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista { gap: var(--e3); padding-top: var(--e3); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista li + li { border: 0; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista a { grid-template-columns: 5.5rem minmax(0, 1fr); min-height: 6rem; background: var(--banda); color: #fff; transition: background-color 0.15s ease; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-icone { background: color-mix(in srgb, var(--banda) 72%, #000); color: #fff; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-texto strong, html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-texto span { color: #fff; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista a:hover { background: color-mix(in srgb, var(--banda) 78%, #000); }
+@media (max-width: 29.99em) { html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista a { grid-template-columns: 4rem minmax(0, 1fr); } }
+/* Faixa do topo com símbolo: o cartão interno não pode ter fundo, senão ele cobre o símbolo e "corta" o desenho */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo .faixa-card,
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .faixa-titulo .faixa-card { background: none; box-shadow: none; border: 0; border-radius: 0; overflow: visible; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo .faixa-card::before,
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo .faixa-card::after,
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .faixa-titulo .faixa-card::before,
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .faixa-titulo .faixa-card::after { display: none; }
+/* Onde nos encontrar: botões mais claros (tom rosa suave, texto escuro) */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista a { background: #f6d9e6; color: #4a1230; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-icone { background: var(--banda); color: #fff; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-texto strong { color: #3b0f27; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-texto span { color: #5b2a42; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista a:hover { background: #efc4d8; }
+/* O símbolo do topo não pode herdar o recorte diagonal da faixa antiga */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo::after,
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .faixa-titulo::after { clip-path: none; }
+/* Onde nos encontrar: botões na cor rosa suave da página (#fbeef4), ícone em vinho */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista a { background: var(--s-sobre); border: 1px solid color-mix(in srgb, var(--f-sobre) 28%, #fff); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-icone { background: transparent; color: var(--i-sobre); border-right: 1px solid color-mix(in srgb, var(--f-sobre) 22%, #fff); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista a:hover { background: #f4dce8; }

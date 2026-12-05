@@ -228,7 +228,7 @@
       img.src = a.getAttribute('href');
       img.alt = a.getAttribute('data-alt') || '';
       legenda.textContent = a.getAttribute('data-legenda') || '';
-      posicao.textContent = (atual + 1) + ' de ' + links.length;
+      posicao.textContent = (atual + 1) + ' / ' + links.length;
     }
 
     links.forEach(function (a, n) {
@@ -243,7 +243,7 @@
     anterior.addEventListener('click', function () { mostrar(atual - 1); });
     proxima.addEventListener('click', function () { mostrar(atual + 1); });
     fechar.addEventListener('click', function () { dlg.close(); });
-    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (!e.target.closest('img, button, .lb-barra')) dlg.close(); });   // clicar fora da imagem e dos botões fecha
     dlg.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowLeft') { e.preventDefault(); mostrar(atual - 1); }
       if (e.key === 'ArrowRight') { e.preventDefault(); mostrar(atual + 1); }
@@ -377,7 +377,7 @@
       }
     });
     dlg.querySelector('[data-dlg-fechar]').addEventListener('click', function () { dlg.close(); });
-    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (!e.target.closest('img, button, .lb-barra')) dlg.close(); });   // clicar fora da imagem e dos botões fecha
     dlg.addEventListener('close', function () { if (origem) origem.focus(); });
   }
 
