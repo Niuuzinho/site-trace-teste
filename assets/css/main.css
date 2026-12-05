@@ -2214,3 +2214,6 @@ html .mod-folha .mod-lista .cartao-ref:hover .cartao-corpo::after { background: 
   html .mod-folha .mod-lista .cartao-ref .cartao-corpo::after { grid-column: 2; grid-row: 1 / span 4; align-self: center; margin: 0; }
 }
 html[data-contraste] .mod-folha .mod-lista .cartao-ref .cartao-corpo::after { border-color: var(--tinta); color: var(--tinta); }
+
+/* autoria nos cartões: no máximo 2 linhas (a lista completa fica na página da produção) */
+.cartao-ref .ref-autoria { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }

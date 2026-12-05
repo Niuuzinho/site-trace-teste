@@ -16,6 +16,5 @@
     {%- if r.palavras_chave and r.palavras_chave.size > 0 %}
     <ul class="temas">{% for t in r.palavras_chave limit: 3 %}<li>{{ t }}</li>{% endfor %}</ul>
     {%- endif %}
-    <p class="ref-projeto"><span class="ref-projeto-rotulo">Projeto</span> <strong>{{ r.projeto }}</strong></p>
   </div>
 </li>
