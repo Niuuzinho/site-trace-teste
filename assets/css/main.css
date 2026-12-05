@@ -2808,3 +2808,83 @@ html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .faixa-t
 html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista a { background: var(--s-sobre); border: 1px solid color-mix(in srgb, var(--f-sobre) 28%, #fff); }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-icone { background: transparent; color: var(--i-sobre); border-right: 1px solid color-mix(in srgb, var(--f-sobre) 22%, #fff); }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista a:hover { background: #f4dce8; }
+
+/* ==========================================================================
+   Membros, rodada 2
+   ========================================================================== */
+/* símbolo do topo: em telas pequenas fica inteiro (suave, no canto de baixo à direita), nunca cortado */
+@media (max-width: 55.99em) {
+  html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .faixa-titulo::after,
+  html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo::after { width: 8.5rem; right: 1rem; top: auto; bottom: 1rem; transform: none; opacity: 0.22; }
+}
+/* --- Seção 1: texto de abertura solto + cartão da orientadora com foto de ponta a ponta --- */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .membros-intro { background: none; border: 0; box-shadow: none; padding: 0; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .membros-intro p:first-child { font-size: clamp(1.3rem, 1.05rem + 1vw, 1.7rem); line-height: 1.35; font-weight: 700; color: var(--i-membros); max-width: 56rem; padding-left: var(--e4); border-left: 6px solid var(--f-membros); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .membros-intro p + p { margin-top: var(--e4); max-width: 56rem; padding-left: calc(var(--e4) + 6px); font-size: 1.05rem; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .membros-intro p + p::before { display: none; }
+/* seções sem painel branco, só a faixa de título e o conteúdo colado */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] section.bloco { background: none; border: 0; box-shadow: none; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] section.bloco > .cartoes, html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] section.bloco > div { padding: 0; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] section.bloco > .destaque-pessoa { margin: 0; }
+/* orientadora */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaque-pessoa { display: grid; grid-template-columns: 1fr; background: var(--i-membros); border: 0; border-radius: 0; box-shadow: none; text-align: left; color: #fff; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaque-pessoa::before, html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaque-pessoa::after { display: none; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaque-foto { margin: 0; padding: 0; border: 0; background: none; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaque-foto img { width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 0; border: 0; box-shadow: none; display: block; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaque-texto { padding: var(--e5); text-align: left; border: 0; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaque-texto h3 { color: #fff; margin: 0 0 var(--e3); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaque-texto .areas, html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaque-texto .bio { text-align: left; margin-left: 0; margin-right: 0; max-width: 46rem; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaque-texto .pessoa-links { justify-content: flex-start; }
+@media (min-width: 48em) { html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaque-pessoa { grid-template-columns: 19rem minmax(0, 1fr); } html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaque-texto { padding: var(--e6); align-self: center; } }
+/* --- Cartões de membros e consultores --- */
+/* contatos: faixa de células quadradas na base do cartão (mesma ideia da célula da seta) */
+/* --- Egressos: grade de células coladas, bloco de iniciais quadrado --- */
+/* Membros: botões da orientadora quadrados; cartões sem contato ganham a mesma base vazia (alinha as alturas) */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaque-texto .icone-link { border-radius: 0; }
+
+/* ==========================================================================
+   Membros, rodada 3 (cores por seção, espaços, cartões centralizados)
+   ========================================================================== */
+/* Onde nos encontrar: quadrado do ícone rosa claro, resto branco */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista a { background: #fff; border: 1px solid color-mix(in srgb, var(--f-sobre) 22%, #fff); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-icone { background: #faeef4; border-right: 0; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista a:hover { background: #faeef4; }
+
+/* cor própria de cada seção (como na inicial) */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] section.bloco:has(> #h-orientacao) { --sec: #1a4b2e; --sec-s: #e3f1e8; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] section.bloco:has(> #h-membros) { --sec: #5b3fb0; --sec-s: #ece6fa;}
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] section.bloco:has(> #h-consultores) { --sec: #0f6f99; --sec-s: #e0f0f8;}
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] section.bloco:has(> #h-egressos) { --sec: #9b2d4f; --sec-s: #fbeaf0; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] section.bloco > h2 { background: var(--sec); }
+/* espaço entre a faixa de título e o conteúdo */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] section.bloco > h2 + * { margin-top: var(--e3); }
+/* orientadora: cartão numa cor mais clara que a faixa */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaque-pessoa { background: #2a6a45; }
+/* cartões: espaço entre eles, tudo centralizado, cores mais claras */
+/* egressos: espaço entre as células, cor vinho */
+
+/* Membros, rodada 4: cartões no visual antigo, sem as formas atrás; egressos só com o nome */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .pessoa .cartao-img::before, html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .pessoa .cartao-img::after { display: none; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .pessoas { gap: var(--e5); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .egressos { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--e3); padding: 0; margin: 0; list-style: none; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .egressos li { margin: 0; padding: 0.9rem var(--e4); background: var(--sec-s); border-left: 5px solid var(--sec); font-weight: 600; color: var(--tinta); border-radius: 0 0.9rem 0.9rem 0; }
+/* cores dos cartões mais claras (roxo e azul) */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .pessoa { --t-forte: #7a5bd0; --t-tinta: #43299a; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .pessoa[data-cat="consultoria"] { --t-forte: #1a78aa; --t-tinta: #0b4766; }
+
+/* Versão B (para escolher): foto retangular ocupando todo o topo do cartão, com linha colorida embaixo */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .pessoa .cartao-img { display: block; padding: 0; background: none; border-bottom: 0.5rem solid var(--t-forte); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .pessoa .cartao-img img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 20%; border: 0; border-radius: 0; box-shadow: none; display: block; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .pessoa .cartao-corpo { padding-top: var(--e4); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa { border-top: 0; }
+/* Orientadora: mesmo desenho dos cartões (foto retangular de ponta a ponta, linha amarela separando) e espaço sob o título */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] section.bloco > h2 + .destaque-pessoa { margin-top: var(--e3); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaque-pessoa .destaque-foto { border-bottom: 0.5rem solid #ffe08a; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaque-pessoa .destaque-foto img { aspect-ratio: 4 / 3; object-position: center 20%; }
+@media (min-width: 48em) {
+  html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaque-pessoa { grid-template-columns: 22rem minmax(0, 1fr); }
+  html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaque-pessoa .destaque-foto { border-bottom: 0; border-right: 0.5rem solid #ffe08a; }
+  html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaque-pessoa .destaque-foto img { aspect-ratio: auto; height: 100%; }
+}
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaque-texto .icone-link { border-radius: 999px; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .pessoa .cartao-img img { aspect-ratio: 4 / 5; object-position: center 15%; }
