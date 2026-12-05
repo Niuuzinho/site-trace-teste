@@ -31,6 +31,9 @@ galeria:
 - imagem: banners/trace-site
   alt: Banner do TrAce que será substituído por material visual do projeto quando disponível.
   legenda: Legenda placeholder 3
+- imagem: projetos/ad-libras-capa
+  alt: Banner do projeto AD de Libras na listagem institucional.
+  legenda: Legenda placeholder 4
 video: tgbNymZ7vqY
 pdf: /assets/docs/placeholder-projeto.pdf
 equipe:

@@ -27,6 +27,9 @@ galeria:
 - imagem: placeholders/livro
   alt: Imagem placeholder adicional para materiais do projeto.
   legenda: Legenda placeholder 2
+- imagem: placeholders/livro
+  alt: Imagem placeholder adicional para materiais do projeto.
+  legenda: Legenda placeholder 3
 pdf: /assets/docs/placeholder-projeto.pdf
 equipe:
 - nome: Elaine Alves Soares

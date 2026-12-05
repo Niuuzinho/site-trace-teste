@@ -31,6 +31,9 @@ galeria:
 - imagem: projetos/lindworm-capa
   alt: Capa ilustrada do projeto O Príncipe Lindworm usada na listagem de projetos.
   legenda: Legenda placeholder 3
+- imagem: banners/conheca-projetos
+  alt: Banner institucional do TrAce convidando visitantes a conhecer os projetos.
+  legenda: Legenda placeholder 4
 video: 
 pdf: /assets/docs/placeholder-projeto.pdf
 equipe:

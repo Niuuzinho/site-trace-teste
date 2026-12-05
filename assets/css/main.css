@@ -3010,3 +3010,32 @@ html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .proj-p
 .lightbox .btn-x:hover { background: var(--caju, #ffd45c); border-color: #0d1b1c; color: #0d1b1c; }
 .dialogo h2, .pop-versao h2, .painel > h2 { padding-right: 3.5rem; }
 .lightbox button.btn-x { width: 2.75rem; height: 2.75rem; min-width: 0; min-height: 0; border-radius: 50%; padding: 0; }
+
+/* ==========================================================================
+   Projetos, página de projeto, rodada 2: seções expansíveis (galeria e vídeo), equipe em cartões, cabeçalho alinhado
+   ========================================================================== */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .proj-pagina section.sec-larga > details > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--e4); min-height: 4.5rem; padding: 0 0 0 var(--e5); background: var(--sec); color: #fff; cursor: pointer; list-style: none; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .proj-pagina section.sec-larga > details > summary::-webkit-details-marker { display: none; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .proj-pagina section.sec-larga > details > summary h2 { margin: 0; padding: 0; min-height: 0; background: none; font-size: clamp(1.7rem, 1.35rem + 1.2vw, 2.3rem); font-weight: 700; line-height: 1.1; color: #fff; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .proj-pagina section.sec-larga > details > summary::after { content: ""; align-self: stretch; width: 4.5rem; border-left: 1px solid rgb(255 255 255 / 0.35); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 9l7 7 7-7' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 1.5rem no-repeat; transition: background-color 0.15s ease; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .proj-pagina section.sec-larga > details[open] > summary::after { transform: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 15l7-7 7 7' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .proj-pagina section.sec-larga > details > summary:hover::after { background-color: rgb(255 255 255 / 0.18); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .proj-pagina section.sec-larga > details > summary:focus-visible { outline-offset: 3px; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .proj-pagina section.sec-larga > details > summary + * { margin-top: var(--e3); }
+/* equipe: cartões no estilo dos membros */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .sec-equipe .equipe { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--e5); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .sec-equipe .equipe li { display: flex; flex-direction: column; padding: 0; text-align: center; background: #fff; border: 1px solid var(--linha); border-radius: 0; box-shadow: none; overflow: hidden; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .sec-equipe .equipe .equipe-foto { border-bottom: 0.5rem solid var(--sec); line-height: 0; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .sec-equipe .equipe .equipe-foto img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border: 0; border-radius: 0; box-shadow: none; margin: 0; display: block; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .sec-equipe .equipe .equipe-texto { padding: var(--e4); display: grid; gap: var(--e2); align-content: start; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .sec-equipe .equipe h3 { margin: 0; font-size: 1.15rem; line-height: 1.25; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .sec-equipe .equipe p { margin: 0; color: var(--tinta-2); }
+/* cabeçalho: tudo alinhado à esquerda, subtítulo logo abaixo do título e chips embaixo */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .faixa-titulo .subtitulo { text-align: left; margin: var(--e3) 0 0; padding: 0; max-width: 36rem; font-size: 1.2rem; font-weight: 600; line-height: 1.4; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .faixa-titulo .faixa-chips { justify-content: flex-start; margin: var(--e4) 0 0; padding: 0; }
+
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .proj-pagina .sec-galeria .galeria { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .sec-equipe .equipe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 40em) { html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .sec-equipe .equipe { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 64em) { html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .sec-equipe .equipe { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .faixa-titulo .faixa-card h1 { max-width: min(100%, 44rem); font-size: clamp(2.2rem, 1.4rem + 3.2vw, 3.8rem); }
