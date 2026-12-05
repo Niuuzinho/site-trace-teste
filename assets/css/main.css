@@ -1594,3 +1594,109 @@ html[data-contraste="alto"] .selo-versao::after { background: #000; color: #fff;
 /* Filtros fixos: se forem mais altos que a tela, rolam por dentro (assim o foco do teclado sempre chega a todos os controles) */
 @media (min-width: 56em) { .com-filtros > .filtros { max-height: calc(100vh - var(--altura-cabecalho) - 2rem); overflow-y: auto; overscroll-behavior: contain; } }
 @media (min-width: 56em) { .ficha-card { max-height: calc(100vh - var(--altura-cabecalho) - 2rem); overflow-y: auto; } }
+
+/* ==========================================================================
+   Direção "acadêmica" (12/2026): fundo off-white, linhas finas, cantos quase retos,
+   sem sombras nem degradês. A cor de cada página vira só um detalhe (fio, ícone, etiqueta, menu atual).
+   Este bloco vem por último de propósito: ele sobrepõe o visual anterior.
+   ========================================================================== */
+:root { --raio: 0.25rem; --raio-g: 0.375rem; --raio-caixa: 0.25rem; --raio-colado: 0.375rem; }
+.mod { --mod-raio: 0.375rem; }
+html:not([data-escuro]):not([data-contraste]) { --fundo: #faf9f6; --fundo-2: #faf9f6; --linha: #d9d5cc; }
+
+/* botões: retangulares, sem "pulinho" */
+html .botao, html .botao-sec, html .botao-peq { border-radius: 0.25rem; }
+html .botao:hover:not([disabled]), html .botao:active:not([disabled]) { transform: none; }
+
+/* menu: sublinhado fino; só a página atual ganha a cor dela */
+html .nav-grupo > a, html .sub-botao { font-weight: 600; }
+html .atual > .nav-grupo { background: transparent; border-color: var(--t-forte); }
+html .atual > .nav-grupo > a, html .atual > .nav-grupo .sub-botao { color: var(--tinta); }
+html .nav-grupo { border-color: transparent; }
+html .nav-grupo:hover { background: transparent; border-color: var(--linha); }
+html .atual > .nav-grupo:hover { border-color: var(--t-forte); }
+@media (min-width: 64em) { html .nav-grupo { border-bottom-width: 3px; border-radius: 0; } html .nav-grupo > a, html .sub-botao { border-radius: 0; } }
+@media (max-width: 63.99em) { html .nav-grupo { border-left: 4px solid transparent; } html .atual > .nav-grupo { border-left-color: var(--t-forte); } }
+html .submenu a { border-left-color: var(--linha); border-radius: 0; }
+html .submenu a[aria-current="page"] { border-left-color: var(--t-forte); }
+
+/* abertura da inicial: sem cartão escuro; título grande, fio colorido no topo, texto ao lado */
+html .mod-hero { background: none; color: var(--tinta); border-radius: 0; border-top: 4px solid var(--t-forte); border-bottom: 1px solid var(--linha); padding: var(--e6) 0 var(--e6); }
+html .mod-hero::before, html .mod-hero::after { display: none; }
+html .mod-hero h1 { max-width: none; color: var(--tinta); font-size: clamp(2.4rem, 1.4rem + 4vw, 4rem); letter-spacing: -0.01em; }
+html .mod-sub { color: var(--t-tinta); font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); margin: 0; }
+html .mod-lead { color: var(--tinta-2); font-size: 1.1rem; max-width: 36rem; }
+@media (min-width: 56em) {
+  html .mod-hero-texto { display: grid; grid-template-columns: 1.4fr 1fr; column-gap: var(--e7); align-items: end; }
+  html .mod-hero-texto h1 { grid-column: 1; grid-row: 1; }
+  html .mod-hero-texto .mod-sub { grid-column: 1; grid-row: 2; margin-top: var(--e2); }
+  html .mod-hero-texto .mod-lead { grid-column: 2; grid-row: 1 / span 2; align-self: end; padding-bottom: 0.3rem; }
+}
+
+/* carrossel: título discreto, imagem com canto quase reto, controles retangulares */
+html .mod-carrossel-area { padding-top: var(--e6); }
+html .mod-hero-card .secao-topo.car-titulo h2 { background: none; color: var(--tinta-2); padding: 0; border-radius: 0; font-size: 0.85rem; letter-spacing: 0.09em; text-transform: uppercase; font-weight: 700; }
+html .mod-hero-card .car-trilho { border-radius: 0.25rem; box-shadow: none; border: 1px solid var(--linha); }
+html .mod-hero-card .car-controles .botao-peq { border-radius: 0.25rem; }
+
+/* atalhos: cartões brancos com fio colorido em cima, ícone na cor da página */
+html .mod-tile { background: var(--cartao); color: var(--tinta); border: 1px solid var(--linha); border-top: 3px solid var(--tile); border-radius: 0.25rem; min-height: 8.5rem; transition: border-color 0.15s; }
+html .mod-tile::after { display: none; }
+html .mod-tile:hover { transform: none; box-shadow: none; color: var(--tinta); border-color: var(--tile); border-top-color: var(--tile); }
+html .mod-tile-icone { background: none; width: auto; height: auto; color: var(--tile); margin-bottom: var(--e3); justify-content: start; place-items: start; }
+html .mod-tile-icone .icone { width: 1.5rem; height: 1.5rem; }
+html .mod-tile-nome { font-size: 1.15rem; margin-top: 0; color: var(--tinta); }
+html .mod-tile-mais { color: var(--tile); font-weight: 600; }
+
+/* títulos de seção: menores, com fio fino em cima; "Ver todos" vira link com seta */
+html .mod-secao { padding-top: var(--e7); }
+html .mod-secao-topo { margin-bottom: var(--e5); padding-top: var(--e5); border-top: 1px solid var(--linha); }
+html .mod-secao-topo h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); }
+html .mod-secao-topo h2::after { display: none; }
+html .mod-secao-topo .botao-peq { border: 0; background: none; padding: 0; min-height: 0; color: var(--t-tinta); font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; box-shadow: none; }
+html .mod-secao-topo .botao-peq::after { content: " \2192"; content: " \2192" / ""; }
+html .mod-secao-topo .botao-peq:hover:not([disabled]) { background: none; text-decoration-thickness: 2px; box-shadow: none; }
+
+/* cartões (projetos e produções): brancos, fio fino, sem sombra, cor só no fio de cima */
+html .cartao { background: var(--cartao); border: 1px solid var(--linha); border-top: 3px solid var(--t-forte); border-radius: 0.25rem; box-shadow: none; }
+html .mod .cartao { border: 1px solid var(--linha); border-top: 3px solid var(--t-forte); border-radius: 0.25rem; box-shadow: none; }
+html .cartao:hover, html .mod .cartao:hover { transform: none; box-shadow: none; border-color: var(--t-forte); }
+html .cartao-ref { --t-forte: var(--f-producoes); --t-tinta: var(--i-producoes); --t-banda: var(--b-producoes); --t-suave: var(--s-producoes); }
+html .cartao-proj, html .cartao-ref { background: var(--cartao); }
+html .cartao-corpo { padding: var(--e4) var(--e4) var(--e4); }
+html .cartao h3 { font-size: 1.1rem; line-height: 1.3; }
+html .selo-versao { border-radius: 0.25rem; }
+
+/* projeto: ano e situação em texto simples */
+html .cartao-proj .meta { gap: 0; }
+html .cartao-proj .meta li { padding: 0; background: none; box-shadow: none; border-radius: 0; font-weight: 600; color: var(--tinta-2); font-size: 0.9rem; }
+html .cartao-proj .meta li + li::before { content: "\00b7"; margin: 0 0.5rem; }
+html .cartao-proj .meta-ano { background: none; color: var(--t-tinta); font-weight: 700; }
+html .cartao-proj .meta-sit { background: none; box-shadow: none; color: var(--tinta-2); }
+
+/* produção: cabeçalho do cartão vira uma linha de texto com fio embaixo */
+html .cartao-ref .cartao-topo { background: none; color: var(--tinta); padding: 0.7rem var(--e4); border-bottom: 1px solid var(--linha); }
+html .cartao-ref .cartao-topo::before { display: none; }
+html .cartao-ref .ref-tipo { color: var(--t-tinta); font-size: 0.8rem; letter-spacing: 0.07em; text-transform: uppercase; gap: 0.45rem; }
+html .cartao-ref .ref-tipo .icone-tipo { width: 1.1rem; height: 1.1rem; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--t-forte); margin: 0; }
+html .cartao-ref .ref-ano { color: var(--tinta-2); font-size: 0.95rem; font-weight: 600; }
+
+/* palavras-chave e temas: contorno fino, sem preenchimento */
+html .temas li, html .cartao .temas li, html .cartao-proj .temas li, html .cartao-ref .temas li { background: none; border: 1px solid var(--linha); border-radius: 0.2rem; color: var(--tinta-2); font-weight: 500; font-size: 0.8rem; padding: 0.15rem 0.55rem; }
+html .cartao-mais { border-top-color: var(--linha); font-weight: 600; }
+
+/* "Quem faz o TrAce": faixa branca com fio, sem cartão escuro */
+html .mod-cta { background: var(--cartao); color: var(--tinta); border: 1px solid var(--linha); border-top: 3px solid var(--f-membros); border-radius: 0.25rem; }
+html .mod-cta::before, html .mod-cta::after { display: none; }
+html .mod-cta h2 { color: var(--tinta); }
+html .mod-btn { border-radius: 0.25rem; min-height: 2.75rem; padding: 0.6rem 1.25rem; }
+html .mod-btn-claro { background: var(--tinta); color: var(--papel); }
+html .mod-btn-claro:hover { background: var(--f-membros); color: #fff; transform: none; }
+html .mod-avatares img { border-color: var(--cartao); }
+
+/* rodapé: fio mais fino */
+html .rodape { border-top-width: 3px; }
+
+@media (min-width: 56em) { html .mod-hero h1 { white-space: nowrap; } }
+html .mod-sub { margin-bottom: var(--e3); }
+@media (min-width: 56em) { html .mod-sub { margin-bottom: 0; } }
