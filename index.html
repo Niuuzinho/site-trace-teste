@@ -27,51 +27,22 @@ permalink: /
 
 <div class="mod-folha">
 
+{%- assign noticias_todas = site.noticias | sort: "date" | reverse -%}
 <div class="mod-faixa mod-faixa-areia mod-faixa-abre">
-<div class="container mod-carrossel-area">
-  <div class="mod-hero-card">
-    <div class="secao-topo car-titulo"><h2 id="h-novidades">Avisos e novidades</h2></div>
+<section class="container mod-secao mod-noticias" aria-labelledby="h-novidades">
+  <div class="mod-secao-topo">
+    <h2 id="h-novidades">Avisos e novidades</h2>
+    <a class="botao-peq" href="{{ '/noticias/' | relative_url }}">Ver todas<span class="so-leitor"> as notícias</span></a>
+  </div>
+  <div class="mod-hero-card mod-car-dentro">
     {% include carrossel.html itens=site.data.carrossel rotulo="Avisos e novidades" %}
   </div>
-</div>
-
-<nav class="container mod-atalhos" aria-label="Áreas do site">
-  <ul>
-    <li><a class="mod-tile mod-tile-projetos" href="{{ '/projetos/' | relative_url }}"><span class="mod-tile-icone"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-projeto"></use></svg></span><span class="mod-tile-nome">Projetos</span><span class="mod-tile-mais">Explorar <svg class="icone" aria-hidden="true" focusable="false"><use href="#i-seta-dir"></use></svg></span></a></li>
-    <li><a class="mod-tile mod-tile-producoes" href="{{ '/producoes/' | relative_url }}"><span class="mod-tile-icone"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-tipo-capitulo"></use></svg></span><span class="mod-tile-nome">Produções</span><span class="mod-tile-mais">Explorar <svg class="icone" aria-hidden="true" focusable="false"><use href="#i-seta-dir"></use></svg></span></a></li>
-    <li><a class="mod-tile mod-tile-membros" href="{{ '/membros/' | relative_url }}"><span class="mod-tile-icone"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-pessoas"></use></svg></span><span class="mod-tile-nome">Membros</span><span class="mod-tile-mais">Conhecer <svg class="icone" aria-hidden="true" focusable="false"><use href="#i-seta-dir"></use></svg></span></a></li>
-    <li><a class="mod-tile mod-tile-sobre" href="{{ '/quem-somos/' | relative_url }}"><span class="mod-tile-icone"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-sobre"></use></svg></span><span class="mod-tile-nome">Quem somos</span><span class="mod-tile-mais">Conhecer <svg class="icone" aria-hidden="true" focusable="false"><use href="#i-seta-dir"></use></svg></span></a></li>
-    <li><a class="mod-tile mod-tile-contato" href="{{ '/contato/' | relative_url }}"><span class="mod-tile-icone"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-email"></use></svg></span><span class="mod-tile-nome">Contato</span><span class="mod-tile-mais">Falar com a gente <svg class="icone" aria-hidden="true" focusable="false"><use href="#i-seta-dir"></use></svg></span></a></li>
+  <h3 class="so-leitor">Últimas notícias</h3>
+  <ul class="noticias-lista noticias-tres">
+    {%- for n in noticias_todas limit: 3 %}
+    {% include noticia-item.html noticia=n %}
+    {%- endfor %}
   </ul>
-</nav>
-</div>
-
-{%- assign noticias_todas = site.noticias | sort: "date" | reverse -%}
-{%- assign noticia_dest = noticias_todas | first -%}
-<div class="mod-faixa mod-faixa-clara">
-<section class="container mod-secao mod-noticias" aria-labelledby="h-noticias">
-  <div class="mod-secao-topo">
-    <h2 id="h-noticias">Notícias</h2>
-    <a class="botao-peq" href="{{ '/noticias/' | relative_url }}">Ver todas</a>
-  </div>
-  <div class="noticias-home">
-    <article class="noticia-dest">
-      {%- if noticia_dest.imagem %}
-      <div class="noticia-dest-img">{% include img.html nome=noticia_dest.imagem alt="" sizes="(min-width: 56em) 40rem, 100vw" %}</div>
-      {%- endif %}
-      <div class="noticia-dest-corpo">
-        <p class="noticia-meta"><time datetime="{{ noticia_dest.date | date: '%Y-%m-%d' }}">{{ noticia_dest.date | date: "%d/%m/%Y" }}</time>{% if noticia_dest.categoria %} <span class="noticia-cat">{{ noticia_dest.categoria }}</span>{% endif %}</p>
-        <h3><a href="{{ noticia_dest.url | relative_url }}">{{ noticia_dest.title }}</a></h3>
-        <p>{{ noticia_dest.resumo }}</p>
-        <p class="noticia-mais" aria-hidden="true">Ler notícia <svg class="icone" focusable="false"><use href="#i-seta-dir"></use></svg></p>
-      </div>
-    </article>
-    <ul class="noticias-lista">
-      {%- for n in noticias_todas offset: 1 limit: 3 %}
-      {% include noticia-item.html noticia=n %}
-      {%- endfor %}
-    </ul>
-  </div>
 </section>
 </div>
 

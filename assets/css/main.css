@@ -2016,3 +2016,21 @@ html .mod-folha .noticias-home { gap: var(--e5); }
 .noticias-home .noticia-data { align-self: stretch; }
 html[data-contraste] .noticia-data { background: var(--tinta); color: var(--papel); }
 html[data-escuro] .noticia-dest, html[data-escuro] .noticias-home .noticia-linha { background: var(--cartao); }
+
+/* ==========================================================================
+   Avisos e novidades + Notícias numa só moldura: carrossel em cima, três notícias embaixo.
+   ========================================================================== */
+html .mod-folha .mod-car-dentro { border: 0; background: none; border-radius: 0; overflow: visible; padding: var(--e5) var(--e5) 0; }
+html .mod-folha .mod-car-dentro .car-trilho { border: 1px solid color-mix(in srgb, var(--sec, var(--f-inicio)) 40%, #fff); border-radius: 0.375rem; }
+html .mod-folha .mod-car-dentro .carrossel { position: relative; }
+html .mod-folha .mod-noticias .noticias-tres { display: grid; grid-template-columns: 1fr; gap: var(--e3); padding: var(--e4) var(--e5) var(--e5); margin: 0; }
+@media (min-width: 56em) { html .mod-folha .mod-noticias .noticias-tres { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+html .mod-folha .noticias-tres .noticia-linha, html .mod-folha .noticias-tres .noticia-linha:first-child { grid-template-columns: 4.25rem minmax(0, 1fr); gap: var(--e3); padding: var(--e3); background: #fff; border: 1px solid color-mix(in srgb, var(--sec, var(--f-inicio)) 40%, #fff); border-radius: 0.375rem; align-items: stretch; }
+html .mod-folha .noticias-tres .noticia-linha:hover { border-color: var(--sec, var(--f-inicio)); }
+html .mod-folha .noticias-tres .noticia-info { align-self: center; }
+html[data-escuro] .mod-folha .noticias-tres .noticia-linha { background: var(--cartao); }
+@media (max-width: 47.99em) { html .mod-folha .mod-car-dentro { padding: var(--e4) var(--e4) 0; } html .mod-folha .mod-noticias .noticias-tres { padding: var(--e4); } }
+html .mod-folha .mod-noticias .noticias-tres { padding-top: var(--e5); }
+html .mod-folha .noticias-tres .noticia-linha, html .mod-folha .noticias-tres .noticia-linha:first-child { grid-template-columns: 4.9rem minmax(0, 1fr); }
+html .mod-folha .noticias-tres .noticia-mes { white-space: nowrap; }
+@media (max-width: 47.99em) { html .mod-folha .mod-secao-topo { flex-wrap: wrap; } html .mod-folha .mod-secao-topo .botao-peq { margin: 0.55rem var(--e4) 0.55rem auto; } }
