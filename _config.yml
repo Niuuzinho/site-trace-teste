@@ -63,6 +63,7 @@ exclude:
   - CLAUDE.md
   - TUTORIAL-GITHUB.md
   - DIAGNOSTICO.md
+  - PAINEL-VISUAL.md
   - Gemfile
   - Gemfile.lock
   - ferramentas

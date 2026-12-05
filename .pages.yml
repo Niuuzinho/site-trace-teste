@@ -1,0 +1,156 @@
+# Configuração do Pages CMS: o painel visual para editar o site sem mexer em código.
+# Como usar: entre em https://app.pagescms.org com a conta do GitHub e abra o repositório site-trace-teste.
+# Cada alteração salva no painel vira um commit no GitHub e o site é atualizado sozinho.
+#
+# IMPORTANTE: imagens do site precisam ser preparadas antes (ferramentas/otimizar-imagens.py).
+# Por isso, nos campos de imagem, escreva só o NOME da imagem já preparada (ex.: projetos/lindworm-capa).
+# PDFs podem ser enviados pelo painel (campo "PDF para baixar").
+
+media:
+  - name: documentos
+    label: Documentos (PDF)
+    input: assets/docs
+    output: /assets/docs
+
+content:
+  - name: projetos
+    label: Projetos
+    type: collection
+    path: _projetos
+    exclude: [README.md]
+    view:
+      fields: [title, ano, situacao, ordem]
+      primary: title
+      sort: [ordem]
+    fields:
+      - { name: layout, label: "Layout (não mexa)", type: string, default: projeto }
+      - { name: title, label: "Título do projeto", type: string, required: true, description: "Atenção: se mudar o título, mude também o campo 'projeto' das produções e o 'par' da versão LLA." }
+      - { name: subtitulo, label: "Subtítulo", type: string }
+      - { name: resumo, label: "Resumo (aparece nas listas)", type: text }
+      - { name: ano, label: "Ano", type: string, description: "Número ou texto, ex.: 2026 ou Em breve." }
+      - { name: situacao, label: "Situação", type: string, description: "Ex.: Em andamento, Concluído." }
+      - { name: temas, label: "Temas", type: string, list: true }
+      - { name: ordem, label: "Ordem na lista", type: number, required: true, description: "Número que define a posição. Versão LLA: use um número com vírgula, ex.: 1.5." }
+      - { name: destaque, label: "Aparece na página inicial", type: boolean }
+      - { name: par, label: "Versão LLA de qual projeto? (título exato do projeto PP)", type: string, description: "Só preencha nas versões LLA." }
+      - { name: imagem, label: "Imagem do cartão (nome)", type: string, description: "Nome da imagem já preparada, sem tamanho e sem .webp." }
+      - { name: capa, label: "Imagem do banner (nome)", type: string }
+      - { name: capa_alt, label: "Descrição do banner (para leitor de tela)", type: text }
+      - name: ficha
+        label: Ficha do projeto
+        type: object
+        list: true
+        fields:
+          - { name: rotulo, label: "Rótulo", type: string }
+          - { name: valor, label: "Valor", type: string }
+      - name: galeria
+        label: Galeria de fotos
+        type: object
+        list: true
+        fields:
+          - { name: imagem, label: "Imagem (nome)", type: string }
+          - { name: alt, label: "Descrição da foto", type: text }
+          - { name: legenda, label: "Legenda", type: string }
+      - { name: video, label: "Código do vídeo do YouTube", type: string, description: "Só o código. Vazio = a seção Vídeo some." }
+      - { name: pdf, label: "PDF para baixar", type: file, options: { media: documentos }, description: "Vazio = o botão Baixar PDF some." }
+      - name: equipe
+        label: Equipe
+        type: object
+        list: true
+        fields:
+          - { name: nome, label: "Nome", type: string }
+          - { name: texto, label: "O que fez no projeto", type: text }
+          - { name: foto, label: "Foto (nome)", type: string }
+          - { name: alt, label: "Descrição da foto", type: text }
+      - { name: body, label: "Sobre o projeto (texto)", type: rich-text }
+
+  - name: producoes
+    label: Produções
+    type: collection
+    path: _producoes
+    exclude: [README.md]
+    view:
+      fields: [title, tipo, ano]
+      primary: title
+    fields:
+      - { name: layout, label: "Layout (não mexa)", type: string, default: producao }
+      - { name: title, label: "Título", type: string, required: true }
+      - { name: tipo, label: "Tipo", type: select, options: { values: [Artigo, Capítulo, TCC, Dissertação, Videolivro] } }
+      - { name: ano, label: "Ano", type: number }
+      - { name: projeto, label: "Projeto relacionado (título exato)", type: string, description: "Tem que ser igual ao título do projeto. Pode ficar vazio." }
+      - { name: autoria, label: "Autoria", type: string }
+      - { name: resumo, label: "Resumo curto (cartão)", type: text }
+      - { name: citacao, label: "Como citar", type: text }
+      - { name: palavras_chave, label: "Palavras-chave", type: string, list: true }
+      - { name: pdf, label: "PDF para baixar", type: file, options: { media: documentos } }
+      - { name: body, label: "Resumo (texto completo)", type: rich-text }
+
+  - name: noticias
+    label: Notícias
+    type: collection
+    path: _noticias
+    exclude: [README.md]
+    view:
+      fields: [title, date, categoria]
+      primary: title
+      sort: [date]
+    fields:
+      - { name: layout, label: "Layout (não mexa)", type: string, default: noticia }
+      - { name: title, label: "Título", type: string, required: true }
+      - { name: date, label: "Data", type: date }
+      - { name: categoria, label: "Categoria", type: string, description: "Ex.: Evento, Aviso, Publicação." }
+      - { name: resumo, label: "Resumo curto", type: text }
+      - { name: imagem, label: "Imagem (nome)", type: string }
+      - { name: imagem_alt, label: "Descrição da imagem", type: text }
+      - { name: body, label: "Texto da notícia", type: rich-text }
+
+  - name: membros
+    label: Membros
+    type: file
+    path: _data/membros.yml
+    list: true
+    fields:
+      - { name: nome, label: "Nome", type: string }
+      - { name: categoria, label: "Categoria", type: select, options: { values: [orientacao, membros, consultoria] }, description: "orientacao = orientadora, membros, consultoria = consultores." }
+      - { name: funcao, label: "Função", type: string }
+      - { name: areas, label: "Áreas de atuação", type: string }
+      - { name: bio, label: "Bio (opcional)", type: text }
+      - { name: foto, label: "Foto (nome)", type: string }
+      - { name: email, label: "E-mail", type: string }
+      - { name: lattes, label: "Lattes (endereço)", type: string }
+      - { name: linkedin, label: "LinkedIn (endereço)", type: string }
+
+  - name: egressos
+    label: Egressos
+    type: file
+    path: _data/egressos.yml
+    # sem campos: abre como texto. Um nome por linha, começando com "- ".
+
+  - name: carrossel
+    label: Carrossel da página inicial
+    type: file
+    path: _data/carrossel.yml
+    list: true
+    fields:
+      - { name: imagem, label: "Imagem (nome)", type: string }
+      - { name: alt, label: "Descrição da imagem", type: text }
+
+  - name: galeria
+    label: Galeria de Quem somos
+    type: file
+    path: _data/galeria_grupo.yml
+    list: true
+    fields:
+      - { name: imagem, label: "Imagem (nome)", type: string }
+      - { name: alt, label: "Descrição da foto", type: text }
+      - { name: legenda, label: "Legenda", type: string }
+
+  - name: apoio
+    label: Apoio (logos no rodapé)
+    type: file
+    path: _data/apoio.yml
+    list: true
+    fields:
+      - { name: nome, label: "Instituição", type: string }
+      - { name: imagem, label: "Logo (nome)", type: string }
+      - { name: url, label: "Site (endereço)", type: string }
