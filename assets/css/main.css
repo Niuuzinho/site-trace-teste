@@ -1700,3 +1700,81 @@ html .rodape { border-top-width: 3px; }
 @media (min-width: 56em) { html .mod-hero h1 { white-space: nowrap; } }
 html .mod-sub { margin-bottom: var(--e3); }
 @media (min-width: 56em) { html .mod-sub { margin-bottom: 0; } }
+
+/* ==========================================================================
+   Direção acadêmica, 2ª rodada (pedido: "cada conteúdo meio jogado, muita caixa").
+   Na página inicial: menos caixas. Conteúdo direto no fundo, separado por espaço e linhas finas.
+   ========================================================================== */
+html .mod-secao { padding-top: var(--e8); }
+html .mod-secao-topo h2 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem); }
+
+/* atalhos: uma linha de links, sem caixas */
+html .mod-atalhos { padding-top: var(--e5); }
+html .mod-atalhos ul { display: flex; flex-wrap: wrap; gap: var(--e2) 0; }
+html .mod-atalhos li, html .mod-atalhos li:last-child, html .mod-atalhos li:nth-child(4), html .mod-atalhos li:nth-child(5) { grid-column: auto; flex: 0 0 auto; }
+html .mod-atalhos li + li { margin-left: var(--e5); padding-left: var(--e5); border-left: 1px solid var(--linha); }
+html .mod-tile, html .mod-tile:hover { flex-direction: row; align-items: center; gap: 0.6rem; min-height: 0; height: auto; padding: 0.4rem 0; background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; }
+html .mod-tile:hover { border-bottom-color: var(--tile); }
+html .mod-tile-icone { margin: 0; }
+html .mod-tile-icone .icone { width: 1.25rem; height: 1.25rem; }
+html .mod-tile-nome { font-size: 1.05rem; }
+html .mod-tile-mais { display: none; }
+@media (max-width: 39.99em) { html .mod-atalhos li + li { margin-left: 0; padding-left: 0; border-left: 0; } html .mod-atalhos li { flex: 0 0 50%; } }
+
+/* notícias: uma em destaque (com imagem, se houver) + lista com data */
+.noticias-home { display: grid; gap: var(--e6); }
+@media (min-width: 56em) { .noticias-home { grid-template-columns: 1.25fr 1fr; gap: var(--e8); align-items: start; } }
+.noticia-dest-img { line-height: 0; margin-bottom: var(--e4); }
+.noticia-dest-img img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0.25rem; }
+.noticia-meta { margin: 0 0 var(--e1); font-size: 0.85rem; font-weight: 600; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.noticia-cat { margin-left: 0.6rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--t-tinta); }
+.noticia-dest h3 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem); line-height: 1.25; margin: 0 0 var(--e2); }
+.noticia-dest h3 a, .noticia-linha h3 a { color: var(--tinta); text-decoration: none; }
+.noticia-dest h3 a:hover, .noticia-linha h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.noticia-dest p:last-child { color: var(--tinta-2); max-width: 36rem; }
+.noticias-lista { list-style: none; margin: 0; padding: 0; }
+.noticia-linha { padding: var(--e4) 0; border-top: 1px solid var(--linha); }
+.noticia-linha:first-child { border-top: 0; padding-top: 0; }
+.noticia-linha h3 { font-size: 1.1rem; line-height: 1.35; margin: 0; }
+.noticias-ano h2 { font-size: 1.3rem; margin: var(--e6) 0 var(--e3); padding-bottom: var(--e2); border-bottom: 1px solid var(--linha); }
+.noticias-ano .noticia-linha:first-child { border-top: 0; padding-top: var(--e2); }
+.noticia-pagina { max-width: var(--medida); margin-inline: auto; }
+.noticia-pagina .noticia-meta { font-size: 0.95rem; margin-bottom: var(--e4); }
+.noticia-figura { margin: 0 0 var(--e5); line-height: 0; }
+.noticia-figura img { width: 100%; border-radius: 0.25rem; }
+.noticia-texto { font-size: 1.1rem; }
+.noticia-volta { margin-top: var(--e6); padding-top: var(--e4); border-top: 1px solid var(--linha); font-weight: 700; }
+
+/* projetos em destaque: sem caixa; imagem, título e texto direto no fundo */
+html .mod .cartao-proj, html .mod .cartao-proj:hover { background: none; border: 0; border-radius: 0; overflow: visible; }
+html .mod .cartao-proj .cartao-img img { border-radius: 0.25rem; }
+html .mod .cartao-proj .cartao-corpo { padding: var(--e4) 0 0; }
+html .mod .cartao-proj h3 { font-size: 1.2rem; }
+html .mod .cartao-proj .temas { gap: 0; }
+html .mod .cartao-proj .temas li { border: 0; padding: 0; border-radius: 0; background: none; font-size: 0.85rem; color: var(--tinta-2); }
+html .mod .cartao-proj .temas li + li::before { content: "\00b7"; margin: 0 0.45rem; }
+html .mod .cartao-proj .cartao-mais { border-top: 0; padding-top: 0; margin-top: var(--e3); color: var(--t-tinta); }
+
+/* produções recentes: lista em linhas (tipo e ano · título e autoria · projeto) */
+html .mod-lista .cartoes { display: block; }
+html .mod-lista .cartao-ref, html .mod-lista .cartao-ref:hover { display: grid; grid-template-columns: 1fr; gap: var(--e1) var(--e5); padding: var(--e4) 0; background: none; border: 0; border-top: 1px solid var(--linha); border-radius: 0; overflow: visible; }
+html .mod-lista .cartao-ref:last-child { border-bottom: 1px solid var(--linha); }
+html .mod-lista .cartao-ref .cartao-topo { display: flex; gap: var(--e3); justify-content: flex-start; padding: 0; border: 0; }
+html .mod-lista .cartao-corpo { display: contents; }
+html .mod-lista .cartao-ref h3 { margin: 0; font-size: 1.1rem; }
+html .mod-lista .cartao-ref .ref-autoria { margin: 0; font-size: 0.95rem; }
+html .mod-lista .cartao-ref .cartao-corpo > p:not([class]), html .mod-lista .cartao-ref .temas { display: none; }
+html .mod-lista .cartao-ref .ref-projeto { margin: 0 !important; padding: 0; border: 0; font-size: 0.9rem; }
+@media (min-width: 48em) {
+  html .mod-lista .cartao-ref, html .mod-lista .cartao-ref:hover { grid-template-columns: 11rem minmax(0, 1fr) 13rem; align-items: baseline; }
+  html .mod-lista .cartao-ref .cartao-topo { grid-column: 1; grid-row: 1 / span 2; flex-direction: column; gap: 0.1rem; }
+  html .mod-lista .cartao-ref h3 { grid-column: 2; grid-row: 1; }
+  html .mod-lista .cartao-ref .ref-autoria { grid-column: 2; grid-row: 2; }
+  html .mod-lista .cartao-ref .ref-projeto { grid-column: 3; grid-row: 1 / span 2; }
+}
+
+/* "Quem faz o TrAce": sem caixa, só uma linha fina em cima */
+html .mod-cta { background: none; border: 0; border-top: 1px solid var(--linha); border-radius: 0; padding: var(--e6) 0 0; }
+html .mod-fim { padding-top: var(--e8); }
+html .mod-lista .cartao-ref .cartao-topo { align-items: flex-start; }
+html .mod-lista .cartao-ref .ref-ano { margin: 0; }

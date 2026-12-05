@@ -41,6 +41,30 @@ permalink: /
   </ul>
 </nav>
 
+{%- assign noticias_todas = site.noticias | sort: "date" | reverse -%}
+{%- assign noticia_dest = noticias_todas | first -%}
+<section class="container mod-secao mod-noticias" aria-labelledby="h-noticias">
+  <div class="mod-secao-topo">
+    <h2 id="h-noticias">Notícias</h2>
+    <a class="botao-peq" href="{{ '/noticias/' | relative_url }}">Ver todas</a>
+  </div>
+  <div class="noticias-home">
+    <article class="noticia-dest">
+      {%- if noticia_dest.imagem %}
+      <div class="noticia-dest-img">{% include img.html nome=noticia_dest.imagem alt="" sizes="(min-width: 56em) 40rem, 100vw" %}</div>
+      {%- endif %}
+      <p class="noticia-meta"><time datetime="{{ noticia_dest.date | date: '%Y-%m-%d' }}">{{ noticia_dest.date | date: "%d/%m/%Y" }}</time>{% if noticia_dest.categoria %} <span class="noticia-cat">{{ noticia_dest.categoria }}</span>{% endif %}</p>
+      <h3><a href="{{ noticia_dest.url | relative_url }}">{{ noticia_dest.title }}</a></h3>
+      <p>{{ noticia_dest.resumo }}</p>
+    </article>
+    <ul class="noticias-lista">
+      {%- for n in noticias_todas offset: 1 limit: 3 %}
+      {% include noticia-item.html noticia=n %}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
 <section class="container mod-secao" aria-labelledby="h-destaques">
   <div class="mod-secao-topo">
     <h2 id="h-destaques">Projetos em destaque</h2>
@@ -53,7 +77,7 @@ permalink: /
   </ul>
 </section>
 
-<section class="container mod-secao" aria-labelledby="h-recentes">
+<section class="container mod-secao mod-lista" aria-labelledby="h-recentes">
   <div class="mod-secao-topo">
     <h2 id="h-recentes" class="mod-h-roxo">Produções recentes</h2>
     <a class="botao-peq" href="{{ '/producoes/' | relative_url }}">Ver todas</a>

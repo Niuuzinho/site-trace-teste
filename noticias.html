@@ -1,0 +1,24 @@
+---
+layout: default
+title: Notícias
+tema: inicio
+permalink: /noticias/
+---
+{%- assign todas = site.noticias | sort: "date" | reverse -%}
+{% include topo.html titulo="Notícias" lead="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer ac mauris dignissim, gravida dui sed, vulputate sem." %}
+<div class="container pagina-corpo">
+  {%- assign ano_atual = "" -%}
+  {%- for n in todas %}
+    {%- assign ano = n.date | date: "%Y" -%}
+    {%- if ano != ano_atual %}
+      {%- unless forloop.first %}</ul></section>{% endunless %}
+      {%- assign ano_atual = ano %}
+<section class="noticias-ano" aria-labelledby="h-ano-{{ ano }}">
+  <h2 id="h-ano-{{ ano }}">{{ ano }}</h2>
+  <ul class="noticias-lista">
+    {%- endif %}
+    {% include noticia-item.html noticia=n %}
+  {%- endfor %}
+  </ul>
+</section>
+</div>
