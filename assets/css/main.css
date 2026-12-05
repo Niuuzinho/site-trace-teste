@@ -2535,3 +2535,39 @@ html:not([data-contraste]) .mod-faixa-hero::after { width: clamp(14rem, calc(100
   .busca-topo { flex-basis: 9rem; min-width: 6.5rem; }
   .acess-botao { padding: 0 0.7rem; font-size: 0.9rem; }
 }
+
+/* ==========================================================================
+   Quem somos (TrAce), rodada 1: mesma linguagem da inicial (faixa à esquerda com símbolo, painéis quadrados e separados,
+   títulos em faixa sólida, imagens de ponta a ponta).
+   ========================================================================== */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] { --sec: var(--f-sobre); --sec-i: var(--i-sobre); --sec-s: var(--s-sobre); }
+/* faixa do topo */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo { position: relative; overflow: hidden; text-align: left; background: color-mix(in srgb, var(--i-sobre) 88%, #000); padding: var(--e7) 0 var(--e8); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo::after { content: ""; position: absolute; right: max(1.5rem, calc((100vw - 68rem) / 2)); top: 50%; width: clamp(9rem, calc(100vw - 52rem), 17rem); aspect-ratio: 183 / 163; transform: translateY(-50%); background: url("../img/logo/trace-simbolo.svg") center / contain no-repeat; opacity: 0.9; pointer-events: none; display: block; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo .container { max-width: 68rem; width: calc(100% - 3rem); margin-inline: auto; padding-inline: 0; position: relative; z-index: 1; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo .faixa-card { text-align: left; align-items: flex-start; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo .migalhas ol { justify-content: flex-start; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo h1 { font-size: clamp(3rem, 1.5rem + 5vw, 5.5rem); line-height: 1; letter-spacing: -0.02em; margin: var(--e3) 0 0; max-width: none; }
+@media (max-width: 55.99em) { html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo::after { opacity: 0.14; width: 12rem; right: -2rem; } }
+/* corpo alinhado aos painéis */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .pagina-corpo { max-width: 68rem; width: calc(100% - 3rem); margin-inline: auto; padding-inline: 0; padding-top: var(--e6); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .pagina-corpo > * + * { margin-top: var(--e6); }
+/* apresentação: imagem de ponta a ponta + texto em painel branco */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .historia { display: grid; grid-template-columns: 1fr; gap: 0; background: #fff; border: 1px solid color-mix(in srgb, var(--sec) 30%, #fff); border-radius: 0; box-shadow: 0 0.15rem 0.6rem -0.3rem rgb(30 30 20 / 0.2); overflow: hidden; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .historia-img { margin: 0; border-radius: 0; box-shadow: none; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .historia-img img { border-radius: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .historia-texto { background: #fff; border: 0; border-radius: 0; box-shadow: none; padding: var(--e6); border-left: 0; }
+@media (min-width: 56em) { html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .historia { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .historia-texto { border-left: 6px solid var(--sec); padding: var(--e7) var(--e6); } }
+/* quem faz: painel quadrado verde-escuro, igual ao da inicial */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .pessoas-faixa { background: #0b6360; border-radius: 0; box-shadow: none; border: 0; padding: var(--e6); }
+/* galeria: painel com título em faixa sólida */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .galeria-sec { background: #fff; border: 1px solid color-mix(in srgb, var(--sec) 30%, #fff); border-radius: 0; box-shadow: 0 0.15rem 0.6rem -0.3rem rgb(30 30 20 / 0.2); padding: 0; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .galeria-sec > h2 { margin: 0; padding: 0 var(--e5); min-height: 4.5rem; display: flex; align-items: center; background: var(--sec-i); color: #fff; font-size: clamp(1.7rem, 1.35rem + 1.2vw, 2.3rem); line-height: 1.1; letter-spacing: -0.01em; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .galeria-sec > h2::before, html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .galeria-sec > h2::after { display: none; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .galeria-sec .galeria { gap: 3px; background: color-mix(in srgb, var(--sec) 35%, #fff); padding: 0; margin: 0; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .galeria-sec .galeria li, html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .galeria-sec .galeria a, html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .galeria-sec .galeria img { border-radius: 0; box-shadow: none; }
+/* onde nos encontrar: painel quadrado na cor escura da página */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre { background: var(--sec-i); border-radius: 0; box-shadow: none; border: 0; padding: var(--e6); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre::before, html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre::after { display: none; }
+/* Quem somos: se a última miniatura ficar sozinha na linha (celular), ela ocupa a linha toda e não sobra quadrado vazio */
+@media (max-width: 39.99em) { html body[data-tema="sobre"] .galeria-sec .galeria li:last-child:nth-child(odd) { grid-column: 1 / -1; } html body[data-tema="sobre"] .galeria-sec .galeria li:last-child:nth-child(odd) img { aspect-ratio: 16 / 9; } }
