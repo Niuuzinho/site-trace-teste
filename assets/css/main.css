@@ -2082,3 +2082,69 @@ html[data-contraste="alto"] .quadro .cartao-proj { border-color: var(--tinta); b
 html[data-contraste="alto"] .quadro .cartao-proj .meta-ano { background: var(--tinta); color: var(--papel); }
 html[data-contraste="alto"] .quadro .cartao-proj .meta-sit { background: none; border: 2px solid var(--tinta); color: var(--tinta); }
 html[data-contraste="alto"] .quadro .cartao-proj .cartao-mais { background: none; }
+
+/* ==========================================================================
+   Inicial, rodada 11 (escolhas da pessoa): topo A (faixa reta com textura), molduras mais modernas,
+   carrossel maior e sem aperto, cartões de projeto estilo "B" (cantos maiores + sombra), produções horizontais.
+   ========================================================================== */
+/* topo: faixa reta com pontinhos e brilho amarelo, linha amarela embaixo */
+html:not([data-contraste]) .mod-faixa-hero { background-color: #0a4644; background-image: radial-gradient(circle at 100% 0, rgb(255 224 138 / 0.22) 0, rgb(255 224 138 / 0) 45%), radial-gradient(rgb(255 255 255 / 0.10) 1.5px, transparent 1.5px); background-size: auto, 22px 22px; border-bottom: 4px solid #ffd45c; }
+
+/* coluna central mais larga: dá mais espaço ao carrossel e aos cartões */
+html .mod-folha { max-width: 74rem; }
+
+/* molduras modernas: sem aba pesada; painel suave com cantos grandes, título com barrinha e "Ver todos" em pílula */
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) { border: 1px solid color-mix(in srgb, var(--sec) 28%, #fff); border-radius: 1.1rem; box-shadow: 0 1.2rem 2.4rem -1.6rem rgb(30 30 20 / 0.5); background: var(--sec-s); }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo { border-bottom: 0; padding: var(--e4) var(--e5) var(--e2); align-items: center; }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo h2 { display: flex; align-items: center; gap: 0.7rem; padding: 0; background: none; color: var(--sec-i); font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.65rem); letter-spacing: -0.01em; text-transform: none; border-radius: 0; }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo h2::before { display: block; content: ""; width: 0.45rem; height: 1.7rem; border-radius: 0.25rem; background: var(--sec); margin: 0; }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo .botao-peq { margin: 0; border: 1.5px solid var(--sec); border-radius: 999px; background: #fff; color: var(--sec-i); padding-inline: 1.1rem; }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo .botao-peq:hover { background: var(--sec); color: #fff; }
+
+/* carrossel maior: imagem de ponta a ponta dentro do painel, sem borda nem aperto */
+html .mod-folha .mod-car-dentro { padding: 0; }
+html .mod-folha .mod-car-dentro .car-trilho { border: 0; border-radius: 0; }
+html .mod-folha .mod-noticias .noticias-tres { padding: var(--e5); }
+
+/* projetos em destaque: cartão estilo B (cantos grandes, sombra suave) com etiquetas assimétricas e rodapé */
+html .mod-folha .mod-secao .cartao-proj, html .mod-folha .mod-secao .cartao-proj:hover { background: #fff; border: 1px solid color-mix(in srgb, var(--t-forte) 35%, #fff); border-top: 4px solid var(--t-forte); border-radius: 1.1rem; overflow: hidden; box-shadow: 0 0.9rem 2rem -1.1rem rgb(40 40 30 / 0.45); }
+html .mod-folha .mod-secao .cartao-proj:hover { border-color: var(--t-forte); }
+html .mod-folha .mod-secao .cartao-proj .cartao-corpo { padding: var(--e4); display: flex; flex-direction: column; flex: 1; }
+html .mod-folha .mod-secao .cartao-proj .cartao-img img { border-radius: 0; }
+html .mod-folha .mod-secao .cartao-proj h3 { font-size: 1.15rem; }
+html .mod-folha .mod-secao .cartao-proj .meta { gap: var(--e2); }
+html .mod-folha .mod-secao .cartao-proj .meta li { padding: 0.15rem 0.75rem; font-size: 0.85rem; font-weight: 700; border-radius: 0.2rem 0.7rem 0.2rem 0.7rem; }
+html .mod-folha .mod-secao .cartao-proj .meta li + li::before { content: none; }
+html .mod-folha .mod-secao .cartao-proj .meta-ano { background: var(--t-forte); color: #fff; }
+html .mod-folha .mod-secao .cartao-proj .meta-sit { background: var(--t-banda); color: var(--t-tinta); }
+html .mod-folha .mod-secao .cartao-proj .temas { gap: 0.4rem; }
+html .mod-folha .mod-secao .cartao-proj .temas li { border: 1px solid var(--linha); border-radius: 0.2rem; padding: 0.15rem 0.55rem; background: none; }
+html .mod-folha .mod-secao .cartao-proj .temas li + li::before { content: none; }
+html .mod-folha .mod-secao .cartao-proj .cartao-mais { margin: var(--e3) calc(var(--e4) * -1) calc(var(--e4) * -1); padding: 0.7rem var(--e4); border-top: 1px solid color-mix(in srgb, var(--t-forte) 25%, #fff); background: var(--t-suave); }
+
+/* produções recentes: cartões HORIZONTAIS (bloco colorido com tipo e ano à esquerda, texto à direita, projeto na ponta) */
+html .mod-folha .mod-lista .cartoes { display: grid; grid-template-columns: 1fr; gap: var(--e3); padding: var(--e3) var(--e5) var(--e5); }
+html .mod-folha .mod-lista .cartao-ref, html .mod-folha .mod-lista .cartao-ref:hover { display: grid; grid-template-columns: 1fr; padding: 0; background: #fff; border: 1px solid color-mix(in srgb, var(--f-producoes) 30%, #fff); border-radius: 1.1rem; overflow: hidden; box-shadow: 0 0.9rem 2rem -1.2rem rgb(40 40 30 / 0.45); }
+html .mod-folha .mod-lista .cartao-ref:hover { border-color: var(--f-producoes); }
+html .mod-folha .mod-lista .cartao-ref .cartao-topo { display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: var(--e3); padding: var(--e3) var(--e4); background: var(--f-producoes); color: #fff; border: 0; grid-column: auto; grid-row: auto; }
+html .mod-folha .mod-lista .cartao-ref .cartao-topo::before { display: none; }
+html .mod-folha .mod-lista .cartao-ref .ref-tipo { display: flex; align-items: center; gap: 0.6rem; margin: 0; color: #fff; font-size: 0.85rem; }
+html .mod-folha .mod-lista .cartao-ref .ref-tipo .icone-tipo { box-sizing: content-box; width: 1.1rem; height: 1.1rem; padding: 0.45rem; border-radius: 50%; background: #fff; color: var(--f-producoes); }
+html .mod-folha .mod-lista .cartao-ref .ref-ano { margin: 0; color: #fff; font-size: 1.6rem; font-weight: 700; line-height: 1; }
+html .mod-folha .mod-lista .cartao-ref .cartao-corpo { display: flex; flex-direction: column; gap: var(--e1); padding: var(--e4); }
+html .mod-folha .mod-lista .cartao-ref .cartao-corpo > p:not([class]) { display: block; margin: 0; }
+html .mod-folha .mod-lista .cartao-ref .temas { display: flex; margin: var(--e1) 0 0; }
+html .mod-folha .mod-lista .cartao-ref h3 { grid-column: auto; grid-row: auto; font-size: 1.15rem; margin: 0; }
+html .mod-folha .mod-lista .cartao-ref .ref-autoria { grid-column: auto; grid-row: auto; margin: 0; }
+html .mod-folha .mod-lista .cartao-ref .ref-projeto { grid-column: auto; grid-row: auto; margin: var(--e3) 0 0 !important; padding-top: var(--e3); border-top: 1px solid var(--linha); }
+@media (min-width: 48em) {
+  html .mod-folha .mod-lista .cartao-ref, html .mod-folha .mod-lista .cartao-ref:hover { grid-template-columns: 11rem minmax(0, 1fr); }
+  html .mod-folha .mod-lista .cartao-ref .cartao-topo { grid-column: 1; flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--e3); padding: var(--e4); }
+  html .mod-folha .mod-lista .cartao-ref .ref-ano { font-size: 2.2rem; }
+  html .mod-folha .mod-lista .cartao-ref .cartao-corpo { grid-column: 2; display: grid; grid-template-columns: minmax(0, 1fr) 13rem; column-gap: var(--e5); align-content: center; }
+  html .mod-folha .mod-lista .cartao-ref .cartao-corpo > * { grid-column: 1; }
+  html .mod-folha .mod-lista .cartao-ref .ref-projeto { grid-column: 2; grid-row: 1 / span 4; margin: 0 !important; padding: 0 0 0 var(--e4); border-top: 0; border-left: 1px solid var(--linha); align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+}
+@media (max-width: 47.99em) { html .mod-folha .mod-lista .cartoes { padding: var(--e3) var(--e4) var(--e4); } }
+html .mod-folha .mod-lista .cartao-ref .cartao-topo { align-self: stretch; }
+html .mod-folha .mod-lista .cartao-ref .cartao-corpo { align-self: stretch; }
