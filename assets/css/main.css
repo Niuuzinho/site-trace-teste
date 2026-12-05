@@ -2888,3 +2888,12 @@ html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaqu
 }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaque-texto .icone-link { border-radius: 999px; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .pessoa .cartao-img img { aspect-ratio: 4 / 5; object-position: center 15%; }
+/* Membros: animação ao passar o mouse nos cartões (sobe, sombra, borda completa, foto aproxima um pouco) */
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa { border: 1px solid var(--linha); transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa .cartao-img { overflow: hidden; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa .cartao-img img { transition: transform 0.35s ease; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa:hover, html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa:focus-within { transform: translateY(-4px); border-color: var(--t-forte); box-shadow: 0 0.9rem 1.5rem -0.9rem rgb(30 30 20 / 0.45); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa:hover .cartao-img img { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) { html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa, html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa:hover, html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa:focus-within { transform: none !important; transition: none; } html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa:hover .cartao-img img { transform: none !important; } }
+html[data-movimento="reduzido"] body[data-tema="membros"] .cartao.pessoa:hover, html[data-movimento="reduzido"] body[data-tema="membros"] .cartao.pessoa:focus-within { transform: none !important; }
+html[data-movimento="reduzido"] body[data-tema="membros"] .cartao.pessoa:hover .cartao-img img { transform: none !important; }
