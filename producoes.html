@@ -13,6 +13,7 @@ permalink: /producoes/
     <aside class="filtros so-js" aria-label="Filtros de produções">
       <details class="filtros-det" open>
         <summary>Filtrar produções</summary>
+        <div class="filtros-corpo">
         <p>Use a busca e as opções abaixo para navegar pelo acervo.</p>
         <label class="campo" for="busca-lista">Buscar</label>
         <input id="busca-lista" type="search" data-busca placeholder="Título, projeto ou palavra-chave" autocomplete="off">
@@ -29,6 +30,7 @@ permalink: /producoes/
           {%- endfor %}
         </fieldset>
         <button class="botao-peq" type="button" data-limpar>Limpar filtros</button>
+        </div>
       </details>
     </aside>
     <div class="principal">
