@@ -2148,3 +2148,54 @@ html .mod-folha .mod-lista .cartao-ref .ref-projeto { grid-column: auto; grid-ro
 @media (max-width: 47.99em) { html .mod-folha .mod-lista .cartoes { padding: var(--e3) var(--e4) var(--e4); } }
 html .mod-folha .mod-lista .cartao-ref .cartao-topo { align-self: stretch; }
 html .mod-folha .mod-lista .cartao-ref .cartao-corpo { align-self: stretch; }
+
+/* ==========================================================================
+   Inicial, rodada 12: sombras mais leves, "Ver todos" como link, topo das seções com ícone e faixa, produções redesenhadas.
+   ========================================================================== */
+/* 1. sombras leves */
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) { box-shadow: 0 0.15rem 0.6rem -0.3rem rgb(30 30 20 / 0.16); }
+html .mod-folha .mod-secao .cartao-proj, html .mod-folha .mod-secao .cartao-proj:hover, html .mod-folha .mod-lista .cartao-ref, html .mod-folha .mod-lista .cartao-ref:hover { box-shadow: 0 0.1rem 0.35rem rgb(30 30 20 / 0.1); }
+html .mod-folha .mod-secao .cartao-proj:hover, html .mod-folha .mod-lista .cartao-ref:hover { box-shadow: 0 0.35rem 0.9rem -0.3rem rgb(30 30 20 / 0.2); }
+
+/* 2. "Ver todos": link simples com seta, sem caixa */
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo .botao-peq { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2.75rem; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; color: var(--sec-i); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: color-mix(in srgb, var(--sec) 45%, transparent); text-underline-offset: 0.3em; }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo .botao-peq:hover { background: none; color: var(--sec-i); text-decoration-color: var(--sec); }
+html .mod-folha .mod-secao-topo .botao-peq::after { display: inline-block; transition: transform 0.15s ease; }
+html .mod-folha .mod-secao-topo .botao-peq:hover::after { transform: translateX(3px); }
+
+/* 3. topo da seção: faixa um tom mais forte, ícone em quadradinho colorido, título normal e linha fina embaixo */
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo { padding: var(--e3) var(--e5); background: color-mix(in srgb, var(--sec) 10%, var(--sec-s)); border-bottom: 1px solid color-mix(in srgb, var(--sec) 25%, #fff); }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo h2 { gap: 0.8rem; font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.55rem); }
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo h2::before { display: none; }
+html .sec-icone { display: inline-grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 0.7rem; background: var(--sec, var(--tinta)); color: #fff; }
+html .sec-icone .icone { width: 1.4rem; height: 1.4rem; }
+html[data-escuro] .sec-icone, html[data-contraste] .sec-icone { display: none; }
+
+/* 4. produções: faixa lateral colorida, bloco do tipo em tom suave, etiquetas assimétricas e "Projeto" em destaque */
+html .mod-folha .mod-lista .cartao-ref, html .mod-folha .mod-lista .cartao-ref:hover { border-left: 5px solid var(--f-producoes); border-radius: 0.9rem; }
+html .mod-folha .mod-lista .cartao-ref .cartao-topo { background: var(--s-producoes); color: var(--i-producoes); }
+html .mod-folha .mod-lista .cartao-ref .ref-tipo { color: var(--i-producoes); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+html .mod-folha .mod-lista .cartao-ref .ref-tipo .icone-tipo { box-sizing: content-box; width: 1.5rem; height: 1.5rem; padding: 0.65rem; background: var(--f-producoes); color: #fff; box-shadow: none; }
+html .mod-folha .mod-lista .cartao-ref .ref-ano { color: var(--i-producoes); }
+html .mod-folha .mod-lista .cartao-ref h3 { font-size: 1.25rem; line-height: 1.25; }
+html .mod-folha .mod-lista .cartao-ref .ref-autoria { color: var(--tinta-2); font-weight: 500; }
+html .mod-folha .mod-lista .cartao-ref .temas li { border: 0; border-radius: 0.2rem 0.7rem 0.2rem 0.7rem; background: var(--b-producoes); color: var(--i-producoes); font-weight: 600; padding: 0.15rem 0.75rem; }
+html .mod-folha .mod-lista .cartao-ref .ref-projeto { border: 0; background: var(--s-producoes); border-radius: 0.75rem; padding: var(--e3) var(--e4); margin: var(--e3) 0 0 !important; }
+html .mod-folha .mod-lista .cartao-ref .ref-projeto-rotulo { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; color: var(--i-producoes); }
+html .mod-folha .mod-lista .cartao-ref .ref-projeto strong { font-size: 1rem; color: var(--tinta); }
+@media (min-width: 48em) {
+  html .mod-folha .mod-lista .cartao-ref, html .mod-folha .mod-lista .cartao-ref:hover { grid-template-columns: 10rem minmax(0, 1fr); }
+  html .mod-folha .mod-lista .cartao-ref .cartao-topo { align-items: center; text-align: center; border-right: 1px solid color-mix(in srgb, var(--f-producoes) 18%, #fff); }
+  html .mod-folha .mod-lista .cartao-ref .ref-tipo { flex-direction: column; gap: 0.6rem; font-size: 0.75rem; }
+  html .mod-folha .mod-lista .cartao-ref .ref-ano { font-size: 1.9rem; }
+  html .mod-folha .mod-lista .cartao-ref .cartao-corpo { padding: var(--e4) var(--e5); }
+  html .mod-folha .mod-lista .cartao-ref .ref-projeto { margin: 0 !important; padding: var(--e3) var(--e4); border-left: 0; align-self: center; justify-content: center; }
+}
+html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo .botao-peq { display: inline-block; padding: 0.6rem 0; white-space: nowrap; }
+html .mod-folha .mod-secao-topo .botao-peq::after { display: inline; transform: none !important; }
+@media (max-width: 47.99em) {
+  html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo { flex-wrap: nowrap; padding: var(--e3) var(--e4); gap: var(--e2); }
+  html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo h2 { font-size: 1.1rem; gap: 0.6rem; min-width: 0; }
+  html .sec-icone { width: 2.2rem; height: 2.2rem; }
+  html:not([data-escuro]):not([data-contraste]) .mod-folha .mod-secao:not(.mod-fim) .mod-secao-topo .botao-peq { margin: 0; font-size: 0.9rem; }
+}
