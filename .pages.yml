@@ -1,18 +1,22 @@
 # Configuração do Pages CMS: o painel visual para editar o site sem mexer em código.
-# Como usar: entre em https://app.pagescms.org com a conta do GitHub e abra o repositório site-trace-teste.
-# Cada alteração salva no painel vira um commit no GitHub e o site é atualizado sozinho.
+# Entre em https://app.pagescms.org com a conta do GitHub e abra o repositório site-trace-teste.
+# Cada alteração salva vira um commit no GitHub e o site se atualiza sozinho.
 #
-# IMPORTANTE: imagens do site precisam ser preparadas antes (ferramentas/otimizar-imagens.py).
-# Por isso, nos campos de imagem, escreva só o NOME da imagem já preparada (ex.: projetos/lindworm-capa).
-# PDFs podem ser enviados pelo painel (campo "PDF para baixar").
+# IMAGENS: envie a foto original pelo próprio campo de imagem. Um processo automático do GitHub
+# prepara os tamanhos e ajusta o campo em cerca de 1 a 2 minutos.
 
 media:
+  - name: imagens
+    label: Imagens
+    input: imagens-novas
+    output: /imagens-novas
   - name: documentos
     label: Documentos (PDF)
     input: assets/docs
     output: /assets/docs
 
 content:
+  # ------------------------------------------------------------------ PROJETOS
   - name: projetos
     label: Projetos
     type: collection
@@ -23,49 +27,49 @@ content:
       primary: title
       sort: [ordem]
     fields:
-      - { name: layout, label: "Layout (não mexa)", type: string, default: projeto }
-      - { name: title, label: "Título do projeto", type: string, required: true, description: "Atenção: se mudar o título, mude também o campo 'projeto' das produções e o 'par' da versão LLA." }
-      - { name: subtitulo, label: "Subtítulo", type: string }
-      - { name: resumo, label: "Resumo (aparece nas listas)", type: text }
-      - { name: ano, label: "Ano", type: string, description: "Número ou texto, ex.: 2026 ou Em breve." }
-      - { name: situacao, label: "Situação", type: string, description: "Ex.: Em andamento, Concluído." }
-      - { name: temas, label: "Temas", type: string, list: true }
-      - { name: ordem, label: "Ordem na lista", type: number, required: true, description: "Número que define a posição. Versão LLA: use um número com vírgula, ex.: 1.5." }
-      - { name: destaque, label: "Aparece na página inicial", type: boolean }
-      - { name: par, label: "Versão LLA de qual projeto? (título exato do projeto PP)", type: string, description: "Só preencha nas versões LLA." }
-      - { name: imagem, label: "Imagem do cartão (nome)", type: string, description: "Nome da imagem já preparada, sem tamanho e sem .webp." }
-      - { name: capa, label: "Imagem do banner (nome)", type: string }
-      - { name: capa_alt, label: "Descrição do banner (para leitor de tela)", type: text }
+      - { name: title, label: "Nome do projeto", type: string, required: true, description: "Se mudar o nome, mude também o campo 'Projeto' das produções ligadas a ele (e o da versão LLA)." }
+      - { name: subtitulo, label: "Frase de apoio (abaixo do nome)", type: string, description: "Uma frase curta que aparece logo abaixo do nome, na página do projeto." }
+      - { name: resumo, label: "Resumo curto (aparece nos cartões das listas)", type: text }
+      - { name: ano, label: "Ano do projeto", type: string, description: "Pode ser um número (2026) ou um texto (Em breve)." }
+      - { name: situacao, label: "Situação do projeto", type: string, description: "Por exemplo: Em andamento, Concluído, Em breve." }
+      - { name: temas, label: "Temas do projeto (um por linha)", type: string, list: true, description: "Aparecem como etiquetas e viram filtros na lista de projetos." }
+      - { name: ordem, label: "Posição na lista (número)", type: number, required: true, description: "O menor número aparece primeiro. Versão LLA: use o número do projeto com ,5 (ex.: 1,5 aparece logo depois do 1)." }
+      - { name: destaque, label: "Mostrar na página inicial?", type: boolean }
+      - { name: par, label: "É a versão LLA de qual projeto? (só para versões LLA)", type: string, description: "Escreva o nome do projeto original, exatamente igual. Deixe vazio nos outros projetos." }
+      - { name: imagem, label: "Imagem do cartão (aparece nas listas)", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] }, description: "Envie a foto original. O site prepara os tamanhos sozinho." }
+      - { name: capa, label: "Imagem grande do topo da página do projeto", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] } }
+      - { name: capa_alt, label: "Descrição da imagem do topo (para quem não enxerga)", type: text, description: "Em uma frase, diga o que aparece na imagem." }
       - name: ficha
-        label: Ficha do projeto
+        label: "Ficha do projeto (informações ao lado do texto)"
         type: object
         list: true
         fields:
-          - { name: rotulo, label: "Rótulo", type: string }
-          - { name: valor, label: "Valor", type: string }
+          - { name: rotulo, label: "Título da informação", type: string, description: "Ex.: Parceria, Formato, Financiamento." }
+          - { name: valor, label: "Informação", type: string, description: "Ex.: UFBA, Impresso e digital." }
       - name: galeria
-        label: Galeria de fotos
+        label: "Galeria de fotos"
         type: object
         list: true
         fields:
-          - { name: imagem, label: "Imagem (nome)", type: string }
-          - { name: alt, label: "Descrição da foto", type: text }
-          - { name: legenda, label: "Legenda", type: string }
-      - { name: video, label: "Código do vídeo do YouTube", type: string, description: "Só o código. Vazio = a seção Vídeo some." }
-      - { name: pdf, label: "PDF para baixar", type: file, options: { media: documentos }, description: "Vazio = o botão Baixar PDF some." }
+          - { name: imagem, label: "Foto", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] } }
+          - { name: alt, label: "Descrição da foto (para quem não enxerga)", type: text }
+          - { name: legenda, label: "Legenda (aparece junto da foto)", type: string }
+      - { name: video, label: "Vídeo do YouTube (só o código)", type: string, description: "É o final do endereço, depois de v=. Ex.: em youtube.com/watch?v=tgbNymZ7vqY o código é tgbNymZ7vqY. Vazio = a seção Vídeo some." }
+      - { name: pdf, label: "Arquivo PDF para baixar", type: file, options: { media: documentos }, description: "Vazio = o botão Baixar PDF não aparece." }
       - name: equipe
-        label: Equipe
+        label: "Equipe do projeto"
         type: object
         list: true
         fields:
-          - { name: nome, label: "Nome", type: string }
-          - { name: texto, label: "O que fez no projeto", type: text }
-          - { name: foto, label: "Foto (nome)", type: string }
-          - { name: alt, label: "Descrição da foto", type: text }
-      - { name: body, label: "Sobre o projeto (texto)", type: rich-text }
+          - { name: nome, label: "Nome da pessoa", type: string, description: "Escreva igual ao nome na lista de Pessoas do grupo, para aparecer no perfil dela." }
+          - { name: texto, label: "O que a pessoa fez no projeto", type: text }
+          - { name: foto, label: "Foto da pessoa", type: image, options: { media: imagens, path: imagens-novas/membros, extensions: [jpg, jpeg, png, webp] } }
+          - { name: alt, label: "Descrição da foto (para quem não enxerga)", type: text }
+      - { name: body, label: "Texto da seção 'Sobre o projeto'", type: rich-text }
 
+  # ---------------------------------------------------------------- PRODUÇÕES
   - name: producoes
-    label: Produções
+    label: Produções (artigos, TCCs, livros...)
     type: collection
     path: _producoes
     exclude: [README.md]
@@ -73,18 +77,18 @@ content:
       fields: [title, tipo, ano]
       primary: title
     fields:
-      - { name: layout, label: "Layout (não mexa)", type: string, default: producao }
-      - { name: title, label: "Título", type: string, required: true }
-      - { name: tipo, label: "Tipo", type: select, options: { values: [Artigo, Capítulo, TCC, Dissertação, Videolivro] } }
-      - { name: ano, label: "Ano", type: number }
-      - { name: projeto, label: "Projeto relacionado (título exato)", type: string, description: "Tem que ser igual ao título do projeto. Pode ficar vazio." }
-      - { name: autoria, label: "Autoria", type: string }
-      - { name: resumo, label: "Resumo curto (cartão)", type: text }
-      - { name: citacao, label: "Como citar", type: text }
-      - { name: palavras_chave, label: "Palavras-chave", type: string, list: true }
-      - { name: pdf, label: "PDF para baixar", type: file, options: { media: documentos } }
-      - { name: body, label: "Resumo (texto completo)", type: rich-text }
+      - { name: title, label: "Título da produção", type: string, required: true }
+      - { name: tipo, label: "Tipo de produção", type: select, options: { values: [Artigo, Capítulo, TCC, Dissertação, Videolivro] } }
+      - { name: ano, label: "Ano de publicação", type: number }
+      - { name: projeto, label: "Projeto ao qual pertence (opcional)", type: string, description: "Escreva o nome do projeto exatamente como está na lista de Projetos. Pode ficar vazio." }
+      - { name: autoria, label: "Quem escreveu (autoria)", type: string, description: "Separe os nomes com ponto e vírgula. Ex.: Maria Silva; João Souza." }
+      - { name: resumo, label: "Resumo curto (aparece nos cartões das listas)", type: text }
+      - { name: citacao, label: "Como citar (texto pronto para copiar)", type: text }
+      - { name: palavras_chave, label: "Palavras-chave (uma por linha)", type: string, list: true }
+      - { name: pdf, label: "Arquivo PDF para baixar", type: file, options: { media: documentos }, description: "Vazio = o botão Baixar PDF não aparece." }
+      - { name: body, label: "Resumo completo (texto da página)", type: rich-text }
 
+  # ----------------------------------------------------------------- NOTÍCIAS
   - name: noticias
     label: Notícias
     type: collection
@@ -95,62 +99,63 @@ content:
       primary: title
       sort: [date]
     fields:
-      - { name: layout, label: "Layout (não mexa)", type: string, default: noticia }
-      - { name: title, label: "Título", type: string, required: true }
-      - { name: date, label: "Data", type: date }
-      - { name: categoria, label: "Categoria", type: string, description: "Ex.: Evento, Aviso, Publicação." }
-      - { name: resumo, label: "Resumo curto", type: text }
-      - { name: imagem, label: "Imagem (nome)", type: string }
-      - { name: imagem_alt, label: "Descrição da imagem", type: text }
+      - { name: title, label: "Título da notícia", type: string, required: true }
+      - { name: date, label: "Data da notícia", type: date, description: "Define a ordem e os filtros de ano e mês." }
+      - { name: categoria, label: "Categoria", type: string, description: "Ex.: Evento, Aviso, Publicação. Vira filtro na página de Notícias." }
+      - { name: resumo, label: "Resumo curto (aparece nos cartões)", type: text }
+      - { name: imagem, label: "Imagem da notícia (opcional)", type: image, options: { media: imagens, path: imagens-novas/noticias, extensions: [jpg, jpeg, png, webp] } }
+      - { name: imagem_alt, label: "Descrição da imagem (para quem não enxerga)", type: text }
       - { name: body, label: "Texto da notícia", type: rich-text }
 
+  # ------------------------------------------------------------------- PESSOAS
   - name: membros
-    label: Membros
+    label: Pessoas do grupo
     type: file
     path: _data/membros.yml
     list: true
     fields:
-      - { name: nome, label: "Nome", type: string }
-      - { name: categoria, label: "Categoria", type: select, options: { values: [orientacao, membros, consultoria] }, description: "orientacao = orientadora, membros, consultoria = consultores." }
-      - { name: funcao, label: "Função", type: string }
+      - { name: nome, label: "Nome completo", type: string }
+      - { name: categoria, label: "Grupo da pessoa", type: select, options: { values: [orientacao, membros, consultoria] }, description: "orientacao = orientadora; membros = integrantes; consultoria = consultores." }
+      - { name: funcao, label: "Função (etiqueta no cartão)", type: string, description: "Ex.: Coordenadora do Grupo, Membro, Consultor." }
       - { name: areas, label: "Áreas de atuação", type: string }
-      - { name: bio, label: "Bio (opcional)", type: text }
-      - { name: foto, label: "Foto (nome)", type: string }
+      - { name: bio, label: "Apresentação curta (opcional)", type: text }
+      - { name: foto, label: "Foto", type: image, options: { media: imagens, path: imagens-novas/membros, extensions: [jpg, jpeg, png, webp] }, description: "Foto vertical (4 por 5) funciona melhor." }
       - { name: email, label: "E-mail", type: string }
-      - { name: lattes, label: "Lattes (endereço)", type: string }
-      - { name: linkedin, label: "LinkedIn (endereço)", type: string }
+      - { name: lattes, label: "Endereço do Currículo Lattes", type: string }
+      - { name: linkedin, label: "Endereço do LinkedIn", type: string }
 
   - name: egressos
-    label: Egressos
+    label: Egressos (quem já passou pelo grupo)
     type: file
     path: _data/egressos.yml
-    # sem campos: abre como texto. Um nome por linha, começando com "- ".
+    # Sem campos: abre como texto. Um nome por linha, começando com "- ".
 
+  # ---------------------------------------------------- OUTRAS PARTES DO SITE
   - name: carrossel
-    label: Carrossel da página inicial
+    label: Slides da página inicial (Avisos e novidades)
     type: file
     path: _data/carrossel.yml
     list: true
     fields:
-      - { name: imagem, label: "Imagem (nome)", type: string }
-      - { name: alt, label: "Descrição da imagem", type: text }
+      - { name: imagem, label: "Imagem do slide", type: image, options: { media: imagens, path: imagens-novas/banners, extensions: [jpg, jpeg, png, webp] }, description: "Use imagens com a mesma proporção em todos os slides." }
+      - { name: alt, label: "Descrição da imagem (para quem não enxerga)", type: text, description: "Não deixe vazio: descreva o que aparece, incluindo os textos da imagem." }
 
   - name: galeria
-    label: Galeria de Quem somos
+    label: Fotos da página Quem somos
     type: file
     path: _data/galeria_grupo.yml
     list: true
     fields:
-      - { name: imagem, label: "Imagem (nome)", type: string }
-      - { name: alt, label: "Descrição da foto", type: text }
+      - { name: imagem, label: "Foto", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] } }
+      - { name: alt, label: "Descrição da foto (para quem não enxerga)", type: text }
       - { name: legenda, label: "Legenda", type: string }
 
   - name: apoio
-    label: Apoio (logos no rodapé)
+    label: Instituições que apoiam o grupo (rodapé)
     type: file
     path: _data/apoio.yml
     list: true
     fields:
-      - { name: nome, label: "Instituição", type: string }
-      - { name: imagem, label: "Logo (nome)", type: string }
-      - { name: url, label: "Site (endereço)", type: string }
+      - { name: nome, label: "Nome da instituição", type: string }
+      - { name: imagem, label: "Logo da instituição", type: image, options: { media: imagens, path: imagens-novas/apoio, extensions: [jpg, jpeg, png, webp] } }
+      - { name: url, label: "Site da instituição (endereço)", type: string }

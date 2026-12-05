@@ -45,6 +45,15 @@ rodape:
 
 # Projetos e produções são "coleções": cada item é um arquivo de texto em
 # _projetos/ ou _producoes/ e ganha sua própria página automaticamente.
+# Layout padrão de cada coleção: assim, um projeto/produção/notícia novo não precisa da linha "layout".
+defaults:
+  - scope: { path: "", type: projetos }
+    values: { layout: projeto }
+  - scope: { path: "", type: producoes }
+    values: { layout: producao }
+  - scope: { path: "", type: noticias }
+    values: { layout: noticia }
+
 collections:
   projetos:
     output: true
@@ -64,6 +73,7 @@ exclude:
   - TUTORIAL-GITHUB.md
   - DIAGNOSTICO.md
   - PAINEL-VISUAL.md
+  - imagens-novas
   - Gemfile
   - Gemfile.lock
   - ferramentas
