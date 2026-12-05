@@ -272,6 +272,10 @@ Aprovado página por página com a pessoa (capturas inteiras). **Publicação na
 
 ---
 
+- **Textos editáveis pelo painel (dez/2026):** títulos, apresentações e títulos de seção de todas as páginas ficam em `_data/textos.yml` (templates leem `site.data.textos.*`); descrição do site, formulário, redes, contato e rodapé saíram do `_config.yml` para `_data/geral.yml` (templates leem `site.data.geral.*`). O `.pages.yml` tem entradas "Textos das páginas", "Página Quem somos", "Informações gerais e rodapé" e "Menu do site". Conferido: HTML gerado idêntico ao anterior. **Ao criar um texto novo numa página, ponha-o em `textos.yml` e no `.pages.yml`.** Continuam no código: logo, símbolo, cores, rótulos pequenos de interface (filtros, botões, avisos).
+
+---
+
 ## 6. Acessibilidade — o que já existe e deve ser preservado
 
 - HTML semântico, um `h1` por página, migalhas de pão, `aria-current`, rótulos em todos os campos, `alt` em todas as imagens,

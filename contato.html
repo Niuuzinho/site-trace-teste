@@ -4,16 +4,17 @@ tema: contato
 title: Contato
 permalink: /contato/
 ---
-{%- assign acao = site.formulario_url | default: '' -%}
-{% include topo.html titulo=page.title %}
+{%- assign t = site.data.textos.contato -%}
+{%- assign acao = site.data.geral.formulario_url | default: '' -%}
+{% include topo.html titulo=t.titulo %}
 <div class="container pagina-corpo">
   <div class="contato-grade">
     <div class="contato-info">
-      <h2 class="form-titulo" id="h-canais">Onde nos encontrar</h2>
-      <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. A página já foi organizada para leitura confortável, navegação clara e uso simples em telas pequenas.</p>
-      {%- assign ig = site.redes.instagram | default: '' -%}
-      {%- assign mail = site.contato.email | default: '' -%}
-      {%- assign local = site.contato.endereco | default: '' -%}
+      <h2 class="form-titulo" id="h-canais">{{ t.canais_titulo | escape }}</h2>
+      <p class="lead">{{ t.apresentacao | escape }}</p>
+      {%- assign ig = site.data.geral.redes.instagram | default: '' -%}
+      {%- assign mail = site.data.geral.contato.email | default: '' -%}
+      {%- assign local = site.data.geral.contato.endereco | default: '' -%}
       {%- if ig != '' or mail != '' or local != '' %}
       <ul class="contato-canais">
         {%- if ig != '' %}
@@ -29,7 +30,7 @@ permalink: /contato/
       {%- endif %}
     </div>
     <form class="formulario contato-form" aria-labelledby="h-form"{% if acao != '' %} action="{{ acao }}" method="post"{% else %} data-demo{% endif %}>
-      <h2 class="form-titulo" id="h-form">Envie uma mensagem</h2>
+      <h2 class="form-titulo" id="h-form">{{ t.form_titulo | escape }}</h2>
       <input type="hidden" name="_subject" value="[Contato pelo site] - Nova mensagem" data-assunto-email>
       <div class="form-linha">
         <div>
@@ -41,7 +42,7 @@ permalink: /contato/
           <input class="campo-texto" id="email" name="email" type="email" autocomplete="email" required>
         </div>
       </div>
-      {%- assign assuntos = site.contato.assuntos -%}
+      {%- assign assuntos = site.data.geral.contato.assuntos -%}
       {%- if assuntos and assuntos.size > 0 %}
       <div>
         <label for="assunto">Assunto</label>
@@ -56,7 +57,7 @@ permalink: /contato/
       <div>
         <label for="mensagem">Mensagem</label>
         <textarea class="campo-area" id="mensagem" name="mensagem" rows="6" required></textarea>
-        <p class="ajuda">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse potenti. Integer vel mauris nec odio posuere fermentum.</p>
+        <p class="ajuda">{{ t.form_ajuda | escape }}</p>
       </div>
       <div>
         <button class="botao" type="submit">Enviar</button>

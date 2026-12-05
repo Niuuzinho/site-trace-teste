@@ -4,10 +4,11 @@ title: Produções
 tema: producoes
 permalink: /producoes/
 ---
+{%- assign t = site.data.textos.producoes -%}
 {%- assign producoes = site.producoes | sort: "ano" | reverse -%}
 {%- assign tipos = producoes | map: "tipo" | uniq | sort -%}
 {%- assign anos = producoes | map: "ano" | uniq | sort | reverse -%}
-{% include topo.html titulo="Produções" lead="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer ac mauris dignissim, gravida dui sed, vulputate sem. Duis feugiat tincidunt massa, nec tincidunt justo volutpat sit amet." %}
+{% include topo.html titulo=t.titulo lead=t.apresentacao %}
 <div class="container pagina-corpo">
   <div class="com-filtros" data-filtravel data-unidade="produção(ões) exibida(s).">
     <aside class="filtros so-js" aria-label="Filtros de produções">

@@ -4,6 +4,7 @@ title: Notícias
 tema: noticias
 permalink: /noticias/
 ---
+{%- assign t = site.data.textos.noticias -%}
 {%- assign todas = site.noticias | sort: "date" | reverse -%}
 {%- assign categorias = todas | map: "categoria" | uniq | sort -%}
 {%- assign anos_txt = "" -%}
@@ -13,7 +14,7 @@ permalink: /noticias/
 {%- for n in todas %}{% assign m = n.date | date: "%m" %}{% assign meses_txt = meses_txt | append: m | append: "," %}{% endfor -%}
 {%- assign meses_usados = meses_txt | split: "," | uniq | sort -%}
 {%- assign nomes_meses = "janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro" | split: "," -%}
-{% include topo.html titulo="Notícias" lead="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer ac mauris dignissim, gravida dui sed, vulputate sem." %}
+{% include topo.html titulo=t.titulo lead=t.apresentacao %}
 <div class="container pagina-corpo">
   <div class="com-filtros" data-filtravel data-unidade="notícia(s) exibida(s).">
     <aside class="filtros so-js" aria-label="Filtros de notícias">

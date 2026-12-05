@@ -4,18 +4,19 @@ title: Membros
 tema: membros
 permalink: /membros/
 ---
+{%- assign t = site.data.textos.membros -%}
 {%- assign orientacao = site.data.membros | where: "categoria", "orientacao" -%}
 {%- assign equipe = site.data.membros | where: "categoria", "membros" -%}
 {%- assign consultoria = site.data.membros | where: "categoria", "consultoria" -%}
-{% include topo.html titulo="Membros, consultores e orientação" %}
+{% include topo.html titulo=t.titulo %}
 <div class="container pagina-corpo">
   <div class="membros-topo">
     <div class="membros-intro">
-      <p>Nessa página você encontrará os integrantes atuais do grupo TrAce. Abaixo, estão fotos em preto e branco, até a altura do peito, dos membros e consultores e informações sobre suas áreas de interesse, currículo Lattes, LinkedIn e contato.</p>
-      <p>Em seguida, você também pode encontrar uma lista com os nomes dos egressos, pessoas que já passaram pelo grupo, mas não estão mais conosco.</p>
+      <p>{{ t.intro_1 | escape }}</p>
+      <p>{{ t.intro_2 | escape }}</p>
     </div>
     <section class="bloco" aria-labelledby="h-orientacao">
-      <h2 id="h-orientacao">Orientadora</h2>
+      <h2 id="h-orientacao">{{ t.orientadora_titulo | escape }}</h2>
       {%- for pessoa in orientacao %}
       <div class="destaque-pessoa">
         <div class="destaque-foto">
@@ -34,7 +35,7 @@ permalink: /membros/
   </div>
 
   <section class="bloco" aria-labelledby="h-membros">
-    <h2 id="h-membros">Membros</h2>
+    <h2 id="h-membros">{{ t.membros_titulo | escape }}</h2>
     <ul class="cartoes pessoas">
       {%- for pessoa in equipe %}
       {% include pessoa.html pessoa=pessoa %}
@@ -43,7 +44,7 @@ permalink: /membros/
   </section>
 
   <section class="bloco" aria-labelledby="h-consultores">
-    <h2 id="h-consultores">Consultores</h2>
+    <h2 id="h-consultores">{{ t.consultores_titulo | escape }}</h2>
     <ul class="cartoes pessoas">
       {%- for pessoa in consultoria %}
       {% include pessoa.html pessoa=pessoa %}
@@ -52,7 +53,7 @@ permalink: /membros/
   </section>
 
   <section class="bloco" aria-labelledby="h-egressos">
-    <h2 id="h-egressos">Egressos</h2>
+    <h2 id="h-egressos">{{ t.egressos_titulo | escape }}</h2>
     <div><ul class="egressos">
       {%- for nome in site.data.egressos %}
       <li>{{ nome }}</li>

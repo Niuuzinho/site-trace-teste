@@ -35,7 +35,7 @@ layout: default
 
   {%- if page.galeria == 'grupo' %}
   <section class="galeria-sec" aria-labelledby="h-galeria">
-    <h2 id="h-galeria">Galeria</h2>
+    <h2 id="h-galeria">{{ site.data.textos.quem_somos.galeria_titulo | escape }}</h2>
     {% include galeria.html itens=site.data.galeria_grupo rotulo="Galeria de fotos do grupo" %}
   </section>
   {%- endif %}
@@ -43,7 +43,7 @@ layout: default
 
   {%- if site.data.apoio and site.data.apoio.size > 0 %}
   <section class="apoio-faixa" aria-labelledby="h-apoio-pg">
-    <h2 id="h-apoio-pg">Apoio</h2>
+    <h2 id="h-apoio-pg">{{ site.data.textos.quem_somos.apoio_titulo | escape }}</h2>
     <ul>
       {%- for a in site.data.apoio %}
       <li>{% if a.url and a.url != '' %}<a href="{{ a.url }}" target="_blank" rel="noopener noreferrer">{% include img.html nome=a.imagem alt=a.nome sizes="10rem" %}<span class="so-leitor"> (abre em outra guia)</span></a>{% else %}{% include img.html nome=a.imagem alt=a.nome sizes="10rem" %}{% endif %}</li>
@@ -52,11 +52,11 @@ layout: default
   </section>
   {%- endif %}
 
-  {%- assign ig = site.redes.instagram | default: '' -%}
+  {%- assign ig = site.data.geral.redes.instagram | default: '' -%}
   {%- if page.redes and ig != '' %}
   {%- assign ig_nome = ig | split: '/' | where_exp: "x", "x != ''" | last -%}
   <section class="encontre" aria-labelledby="h-encontre">
-    <h2 id="h-encontre">Onde nos encontrar</h2>
+    <h2 id="h-encontre">{{ site.data.textos.quem_somos.encontre_titulo | escape }}</h2>
     <ul class="encontre-lista">
       <li><a href="{{ ig }}" target="_blank" rel="noopener noreferrer">
         <span class="encontre-icone" aria-hidden="true"><svg class="icone" focusable="false"><use href="#i-instagram"></use></svg></span>
