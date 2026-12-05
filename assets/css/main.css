@@ -1778,3 +1778,35 @@ html .mod-cta { background: none; border: 0; border-top: 1px solid var(--linha);
 html .mod-fim { padding-top: var(--e8); }
 html .mod-lista .cartao-ref .cartao-topo { align-items: flex-start; }
 html .mod-lista .cartao-ref .ref-ano { margin: 0; }
+
+/* ==========================================================================
+   Direção acadêmica, 3ª rodada (pedido: "as coisas precisam de fundo, de contraste").
+   A página inicial vira uma sequência de FAIXAS de fundo (areia / branco), de ponta a ponta,
+   em vez de caixas soltas. Dentro de cada faixa o conteúdo fica direto, sem caixa.
+   ========================================================================== */
+html:not([data-escuro]):not([data-contraste]) { --fundo: #ebe7de; --fundo-2: #ebe7de; --linha: #c9c3b5; }
+html .mod-faixa { padding: var(--e8) 0; }
+html .mod-faixa-clara { background: var(--papel); }
+html .mod-faixa-clara .noticia-linha, html .mod-faixa-clara .cartao-ref { border-color: var(--linha); }
+html[data-contraste] .mod-faixa { border-top: 2px solid var(--tinta); }
+
+/* faixa de abertura: verde-escuro chapado, só título e subtítulo */
+html .mod-faixa-hero { padding: var(--e7) 0; background: #0a4644; }
+html[data-contraste] .mod-faixa-hero { background: var(--papel); }
+html .mod-faixa-hero .mod-topo { padding: 0; }
+html .mod-faixa-hero .mod-hero { border: 0; padding: 0; }
+html:not([data-contraste]) .mod-faixa-hero .mod-hero h1 { color: #fff; }
+html:not([data-contraste]) .mod-faixa-hero .mod-sub { color: #ffe08a; }
+html .mod-faixa-hero .mod-hero-texto { display: block; }
+html .mod-faixa-hero .mod-sub { margin-top: var(--e2); }
+
+/* carrossel + atalhos juntos na primeira faixa de areia */
+html .mod-faixa-abre { padding: var(--e6) 0 var(--e7); }
+html .mod-faixa-abre .mod-carrossel-area, html .mod-faixa-abre .mod-atalhos { padding-top: 0; }
+html .mod-faixa-abre .mod-atalhos { margin-top: var(--e5); }
+
+/* seções dentro das faixas: sem fio nem espaço extra (a faixa já separa) */
+html .mod-faixa .mod-secao { padding-top: 0; margin: 0; }
+html .mod-faixa .mod-secao-topo { border-top: 0; padding-top: 0; }
+html .mod-faixa .mod-fim { padding: 0; }
+html .mod-faixa .mod-cta { border-top: 0; padding: 0; }
