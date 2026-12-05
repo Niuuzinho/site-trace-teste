@@ -1810,3 +1810,19 @@ html .mod-faixa .mod-secao { padding-top: 0; margin: 0; }
 html .mod-faixa .mod-secao-topo { border-top: 0; padding-top: 0; }
 html .mod-faixa .mod-fim { padding: 0; }
 html .mod-faixa .mod-cta { border-top: 0; padding: 0; }
+
+/* ==========================================================================
+   Direção acadêmica, 4ª rodada (desenho da pessoa): topo de ponta a ponta + uma "folha" central
+   com fundo próprio, diferente do fundo da página, que aparece nas laterais em telas largas.
+   ========================================================================== */
+html:not([data-escuro]):not([data-contraste]) { --fundo: #dcd6c8; --fundo-2: #dcd6c8; --linha: #c9c3b5; }
+html .mod-folha { background: var(--papel); max-width: 66rem; margin: 0 auto calc(var(--e7) * -1); padding: var(--e7) var(--e7) var(--e8); border-inline: 1px solid var(--linha); }
+html .mod-folha .container { max-width: none; padding-inline: 0; }
+html .mod-folha .mod-faixa, html .mod-folha .mod-faixa-clara, html .mod-folha .mod-faixa-areia { background: none; padding: 0; border: 0; }
+html .mod-folha .mod-faixa + .mod-faixa { margin-top: var(--e7); padding-top: var(--e7); border-top: 1px solid var(--linha); }
+html .mod-folha .mod-carrossel-area { padding-top: 0; }
+html .mod-folha .mod-atalhos { margin-top: var(--e5); padding-top: 0; }
+html .mod-folha .mod-secao-topo { margin-bottom: var(--e5); }
+html .mod-folha .mod-avatares { justify-content: flex-start; }
+@media (min-width: 56em) { html .mod-folha .mod-cta { grid-template-columns: 1fr 1.4fr; } html .mod-folha .mod-avatares { justify-content: flex-end; } }
+@media (max-width: 47.99em) { html .mod-folha { padding: var(--e6) var(--e4) var(--e7); border-inline: 0; } }
