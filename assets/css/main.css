@@ -1826,3 +1826,55 @@ html .mod-folha .mod-secao-topo { margin-bottom: var(--e5); }
 html .mod-folha .mod-avatares { justify-content: flex-start; }
 @media (min-width: 56em) { html .mod-folha .mod-cta { grid-template-columns: 1fr 1.4fr; } html .mod-folha .mod-avatares { justify-content: flex-end; } }
 @media (max-width: 47.99em) { html .mod-folha { padding: var(--e6) var(--e4) var(--e7); border-inline: 0; } }
+
+/* ==========================================================================
+   Direção acadêmica, 5ª rodada: cores novas (verde-azulado profundo + cinza frio + amarelo),
+   topo centralizado e maior, seções com fundos alternados (e uma faixa escura no fim) e
+   controles do carrossel centralizados e maiores.
+   ========================================================================== */
+html:not([data-escuro]):not([data-contraste]) { --fundo: #d3dbdc; --fundo-2: #d3dbdc; --linha: #c2cccc; --faixa-tom: #e9f1f0; }
+html[data-escuro] { --faixa-tom: var(--papel-2); }
+html[data-contraste] { --faixa-tom: var(--papel); }
+
+/* topo: centralizado e maior */
+html .mod-faixa-hero { padding: var(--e8) 0; background: #093a39; }
+html:not([data-contraste]) .mod-faixa-hero .mod-hero-texto { text-align: center; max-width: none; }
+html .mod-faixa-hero .mod-hero h1 { font-size: clamp(3rem, 1.5rem + 6vw, 6rem); line-height: 1.02; }
+html .mod-faixa-hero .mod-sub { font-size: clamp(1.25rem, 1rem + 1.3vw, 2rem); margin-top: var(--e3); }
+html:not([data-contraste]) .mod-faixa-hero .mod-sub { color: #ffd45c; }
+
+/* folha: as seções vão de borda a borda dela, cada uma com seu fundo */
+html .mod-folha { padding: 0; border-inline: 0; }
+html .mod-folha .mod-faixa, html .mod-folha .mod-faixa + .mod-faixa { margin: 0; padding: var(--e8) var(--e7); border: 0; }
+html .mod-folha .mod-faixa-abre { background: var(--papel); padding-top: var(--e6); padding-bottom: var(--e7); }
+html .mod-folha .mod-faixa-clara { background: var(--faixa-tom); }
+html .mod-folha .mod-faixa-areia:not(.mod-faixa-abre) { background: var(--papel); }
+html .mod-folha .mod-faixa:has(.mod-fim) { background: #0b6360; color: #fff; }
+html .mod-folha .mod-faixa:has(.mod-fim) .mod-cta h2 { color: #fff; }
+html .mod-folha .mod-faixa:has(.mod-fim) .mod-btn-claro { background: #ffd45c; color: #1b1400; }
+html .mod-folha .mod-faixa:has(.mod-fim) .mod-btn-claro:hover { background: #fff; color: #1b1400; }
+html .mod-folha .mod-faixa:has(.mod-fim) .mod-avatares img { border-color: #fff; }
+html[data-contraste] .mod-folha .mod-faixa { border-top: 2px solid var(--tinta); }
+html[data-contraste] .mod-folha .mod-faixa:has(.mod-fim) { background: var(--papel); color: var(--tinta); }
+html[data-contraste] .mod-folha .mod-faixa:has(.mod-fim) .mod-cta h2 { color: var(--tinta); }
+@media (max-width: 47.99em) { html .mod-folha .mod-faixa, html .mod-folha .mod-faixa + .mod-faixa { padding: var(--e7) var(--e4); } html .mod-folha .mod-faixa-abre { padding-top: var(--e5); } }
+
+/* um fio curto na cor de cada seção, em cima do título */
+html .mod-secao-topo h2::before, html .mod-cta h2::before { content: ""; display: block; width: 3rem; height: 4px; margin-bottom: var(--e3); background: var(--f-inicio); }
+html #h-destaques::before { background: var(--f-projetos); }
+html #h-recentes::before { background: var(--f-producoes); }
+html #h-quem::before { background: #ffd45c; }
+html[data-contraste] .mod-secao-topo h2::before, html[data-contraste] .mod-cta h2::before { background: var(--tinta); }
+
+/* carrossel: bolinhas centralizadas embaixo da imagem, maiores; setas maiores */
+html .mod-hero-card .car-pontos { left: 50%; transform: translateX(-50%); bottom: 1rem; padding: 0.15rem 0.7rem; background: rgb(0 0 0 / 0.6); }
+html .mod-hero-card .car-ponto { width: 3rem; height: 3rem; }
+html .mod-hero-card .car-ponto::before { width: 1rem; height: 1rem; border-width: 2px; }
+html .mod-hero-card .car-controles .botao-peq { width: 3.5rem; height: 3.5rem; }
+html .mod-hero-card .car-controles .botao-peq::before { width: 0.85rem; height: 0.85rem; }
+@media (max-width: 39.99em) {
+  html .mod-hero-card .car-js .car-controles { gap: var(--e4); }
+  html .mod-hero-card .car-controles .botao-peq { width: 3.25rem; height: 3.25rem; }
+  html .mod-hero-card .car-pontos { left: auto; transform: none; bottom: auto; }
+}
+@media (max-width: 39.99em) { html .mod-hero-card .car-pontos { background: none; padding: 0; } }
