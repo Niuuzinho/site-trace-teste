@@ -7,9 +7,9 @@
     <h3>{{ p.nome }}</h3>
     {%- if p.funcao and p.funcao != '' %}<p class="funcao"><span class="etiqueta-funcao">{{ p.funcao }}</span></p>{% endif %}
     <p class="areas">{{ p.areas }}</p>
-    {% include contatos-pessoa.html pessoa=p %}
+    {% include contatos-pessoa.html pessoa=p mais=true %}
   </div>
-  <button class="perfil-abrir" type="button" data-perfil-abrir aria-haspopup="dialog" hidden><span class="so-leitor">Ver projetos e produções de {{ p.nome }}</span></button>
+  <button class="perfil-abrir" type="button" data-perfil-abrir tabindex="-1" aria-hidden="true" hidden></button>
   <div class="perfil-dados" hidden>
     <div class="perfil-contatos">{% include contatos-pessoa.html pessoa=p rotulos=true %}</div>
     <div class="perfil-listas">
