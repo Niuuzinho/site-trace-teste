@@ -234,6 +234,23 @@ Nas listas/cartões, a imagem é decorativa (`alt=""`) porque o título está ao
 
 ---
 
+## 5b. Redesenho "visual acadêmico" (branch `claude/visual-academico`, dez/2026)
+
+Trabalho feito página por página, mostrando capturas inteiras (nunca cortadas) à pessoa. A `main` (site publicado) **não** foi alterada. Esta seção **vale mais** que as descrições antigas da inicial acima (que ficaram só como histórico). Já pronta: **página inicial**. Pendentes: demais páginas (começando por "TrAce/Quem somos"), tema escuro e alto contraste no estilo novo, publicação na `main` (perguntar antes).
+
+- **CSS novo** fica no FIM de `main.css`, em blocos "Inicial, rodada N", com prefixo `html:not([data-escuro]):not([data-contraste])` (só tema claro). Um rodada posterior sobrescreve a anterior; ao mexer, procure o último bloco que mexe no mesmo seletor.
+- **Topo da inicial:** faixa verde plana larga com texto à esquerda alinhado aos painéis (68rem), "Portal" pequeno e **"TrAce" enorme** (`.mod-h1-portal` / `.mod-h1-trace` dentro do h1), barrinha amarela, subtítulo amarelo e o parágrafo original "Reunimos projetos..." embaixo. À direita, o **símbolo do TrAce** (`assets/img/logo/trace-simbolo.svg`, branco, **redesenhado em vetor** a partir do logo: dois balões, símbolo internacional de acessibilidade e globo/balão com duas setas; o arquivo `assets/img/logo/trace-simbolo.svg` pode ser trocado pelo original em SVG se o grupo tiver). O símbolo é um `::after` da faixa (`.mod-faixa-hero`).
+- **Painéis da inicial** (`.mod-faixa` dentro de `.mod-folha`, largura 74rem): **separados**, **sem cantos arredondados**, com sombra leve. Cada seção tem uma faixa de título **sólida na cor escura da seção** (título grande em branco) e o botão **"Ver todos" quadrado e branco colado no canto superior direito**. Cores por seção (`--sec`, `--sec-s`, `--sec-i`): Avisos e novidades **vinho** (`#9b2d4f`/`#66183a`), Projetos **azul**, Produções **roxo**. "Quem faz o TrAce" é um painel verde-escuro (`#0b6360`) com avatares sobrepostos (sorteio por JS, Manoela sempre primeira).
+- **Avisos e novidades:** carrossel colado de ponta a ponta no painel + **lista de 3 notícias** em linhas brancas de ponta a ponta (data em texto colorido com barra, categoria, título, seta redonda). Coleção `_noticias/` e página `/noticias/` (menu e rodapé têm "Notícias").
+- **Projetos em destaque:** 3 cartões brancos lado a lado (só o `destaque: true`, versão PP), **sem fundo no painel** e com pequeno espaço entre eles; o pé "Conhecer o projeto" é uma **faixa azul forte com texto branco**.
+- **Produções recentes:** 5 linhas brancas de ponta a ponta (bloco de tipo e ano à esquerda, título, autoria, resumo, palavras-chave, seta à direita). **A linha "Projeto: ..." foi removida dos cartões de produção em todo o site** (nem toda produção tem projeto).
+- **Autoria com mais de um autor:** os cartões de produção limitam a autoria a 2 linhas.
+- **Cabeçalho:** entre 64em e 74em os espaços foram reduzidos para o menu com "Notícias" caber (testar sempre a rolagem lateral em 1024 px).
+- **CSS morto removido** (07/12): classes sem uso (`.mod-tile`, `.mod-atalhos`, `.quem-faz-*`, `.noticia-dest*`, `.down-*`, `.com-ficha-capa`, etc.) e 5 ícones do sprite. Conferido por comparação de capturas antes/depois em 12 páginas x 3 temas x 2 larguras.
+- **Preferências da pessoa neste trabalho:** não usar travessão nos textos para ela; sempre capturas de página inteira; mockups partem do design atual e sem excesso de informação; mostrar opções lado a lado quando ela pedir exemplos.
+
+---
+
 ## 6. Acessibilidade — o que já existe e deve ser preservado
 
 - HTML semântico, um `h1` por página, migalhas de pão, `aria-current`, rótulos em todos os campos, `alt` em todas as imagens,
