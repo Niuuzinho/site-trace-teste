@@ -254,6 +254,14 @@ content:
       - { name: form_titulo, label: "Contato: título do formulário", type: string, description: "Aparece na faixa laranja do bloco do formulário, à direita." }
       - { name: form_ajuda, label: "Contato: texto de ajuda embaixo do campo Mensagem", type: text, description: "Aparece em letra pequena, logo abaixo da caixa de mensagem do formulário." }
 
+  - name: acessibilidade_pagina
+    label: "Página 'Declaração de acessibilidade'"
+    type: file
+    path: acessibilidade.md
+    fields:
+      - { name: title, label: "Título da página", type: string, description: "Aparece na faixa colorida do topo da página Acessibilidade." }
+      - { name: body, label: "Texto da declaração", type: rich-text, description: "Aparece na página Acessibilidade (link no rodapé). Descreve o que o site faz por acessibilidade e como relatar um problema." }
+
   # =================================================================== EM TODAS AS PÁGINAS
   - name: g-geral
     label: "Em todas as páginas"

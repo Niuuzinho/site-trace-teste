@@ -22,6 +22,9 @@ layout: default
   {%- else %}
   <div class="texto pagina-simples caixa">
     {{ corpo }}
+    {%- if page.url == '/acessibilidade/' %}
+    <p><a class="botao" href="{{ '/contato/' | relative_url }}">Ir para Contato</a></p>
+    {%- endif %}
   </div>
   {%- endif %}
 
