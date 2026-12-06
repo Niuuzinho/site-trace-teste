@@ -36,8 +36,12 @@
             {%- endfor %}
           </ul>
           {%- elsif item.auto == 'projetos' %}
+          {%- assign sub_projetos = site.projetos | where_exp: "p", "p.par == nil" | sort_natural: "title" %}
           <ul class="submenu" id="sub-{{ forloop.index }}">
-            {% include menu-projetos.html %}
+            <li class="tema-projetos"><a href="{{ '/projetos/' | relative_url }}"{% if page.url == '/projetos/' %} aria-current="page"{% endif %}>Todos os projetos</a></li>
+            {%- for p in sub_projetos %}
+            <li class="tema-projetos"><a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.title }}</a></li>
+            {%- endfor %}
           </ul>
           {%- endif %}
         </li>

@@ -34,11 +34,8 @@ temas:
 - tema um
 - tema dois
 
-# Posição na lista e no menu. Use um número que ainda NÃO exista.
-# (Os projetos de hoje usam 1, 2, 3, 4. Obrigatório.)
-ordem: 5
-
-# Na página inicial aparecem os primeiros projetos da lista (pela "ordem"). Não precisa marcar nada.
+# A lista e o menu de projetos ficam em ordem alfabética pelo nome. Não precisa de número.
+# Para aparecer na página inicial, escolha o projeto no painel (Página inicial > Textos da página inicial).
 
 # Faz parte de um projeto guarda-chuva (ex.: um livro do Projeto Era Uma Vez)? Escreva o nome EXATAMENTE
 # igual ao do projeto guarda-chuva. Se não for o caso, APAGUE a linha.
@@ -89,7 +86,7 @@ equipe:
 #   title: Nome do projeto (versão LLA)
 #   par: Nome do projeto
 #   permalink: /projetos/nome-do-projeto/lla/
-# e, na cópia, troque "ordem" por um número logo depois do original.
+# e, na cópia, mantenha o nome igual ao do original, mudando só o final (versão LLA).
 # ---------------------------------------------------------------------
 ---
 Aqui embaixo vai o texto "Sobre o projeto", em parágrafos normais.

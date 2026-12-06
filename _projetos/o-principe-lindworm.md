@@ -10,7 +10,6 @@ temas:
 - audiodescrição
 - leitura fácil
 guarda_chuva: Projeto Era Uma Vez
-ordem: 1
 imagem: projetos/lindworm-capa
 capa: projetos/lindworm-banner
 capa_alt: Banner ilustrado do projeto O Príncipe Lindworm, com céu em tons de azul, vitral central e serpente verde enrolada ao redor do título.

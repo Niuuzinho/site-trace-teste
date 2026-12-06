@@ -32,9 +32,9 @@ content:
           - { name: apresentacao, label: "Texto de apresentação do topo", type: text }
           - { name: avisos_titulo, label: "Título da seção de avisos e novidades", type: string }
           - { name: destaques_titulo, label: "Título da seção de projetos", type: string }
-          - { name: qtd_projetos, label: "Quantos projetos aparecem na inicial", type: number, description: "Aparecem os primeiros da lista de Projetos, pela 'Posição na lista'. Para mudar quais aparecem, mude a posição dos projetos." }
+          - { name: projetos_inicio, label: "Projetos que aparecem na página inicial", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title, multiple: true }, description: "Escolha quais e em que ordem. Se não escolher nenhum, aparecem os 3 primeiros da lista (A a Z)." }
           - { name: recentes_titulo, label: "Título da seção de produções recentes", type: string }
-          - { name: qtd_producoes, label: "Quantas produções aparecem na inicial", type: number, description: "Aparecem as mais recentes (pelo ano)." }
+          - { name: producoes_inicio, label: "Produções que aparecem na página inicial", type: reference, options: { collection: producoes, value: "{title}", label: "{title}", search: title, multiple: true }, description: "Escolha quais e em que ordem. Se não escolher nenhuma, aparecem as 5 mais recentes (pelo ano)." }
       - name: carrossel
         label: "Slides (carrossel de avisos e novidades)"
         type: file
@@ -127,9 +127,9 @@ content:
         path: _projetos
         exclude: [README.md]
         view:
-          fields: [title, ano, situacao, ordem]
+          fields: [title, ano, situacao]
           primary: title
-          sort: [ordem]
+          sort: [title]
         fields:
           - { name: title, label: "Nome do projeto", type: string, required: true, description: "Se mudar o nome, mude também o campo 'Projeto' das produções e o da versão LLA." }
           - { name: subtitulo, label: "Frase de apoio (abaixo do nome)", type: string }
@@ -137,9 +137,8 @@ content:
           - { name: ano, label: "Ano do projeto", type: string, description: "Pode ser um número (2026) ou um texto (Em breve)." }
           - { name: situacao, label: "Situação do projeto", type: select, options: { values: [Em andamento, Concluído, Em breve, Em pausa] } }
           - { name: temas, label: "Temas do projeto (escolha da lista)", type: select, options: { multiple: true, values: [livro multiformato, audiodescrição, leitura fácil, Libras, pesquisa, livro, acervo, site, acessibilidade, web, tradução, legendagem, formação, Teste] }, description: "Viram etiquetas e filtros. Falta algum tema? Peça para acrescentar à lista." }
-          - { name: ordem, label: "Posição na lista (número)", type: number, required: true, description: "O menor aparece primeiro. Os primeiros também aparecem na página inicial. Versão LLA: use o número do projeto com .5 (ex.: 1.5 fica logo depois do 1)." }
           - { name: par, label: "Versão LLA: de qual projeto? (preencha só se esta página for a versão LLA)", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title }, description: "Escolha o projeto original. Nos outros projetos, deixe vazio." }
-          - { name: guarda_chuva, label: "Faz parte de qual projeto guarda-chuva? (opcional)", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title }, description: "Ex.: um livro que faz parte do Projeto Era Uma Vez. Ele aparece dentro do guarda-chuva no menu. Nas versões LLA, deixe vazio." }
+          - { name: guarda_chuva, label: "Faz parte de qual projeto guarda-chuva? (opcional)", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title }, description: "Ex.: um livro que faz parte do Projeto Era Uma Vez. A página do guarda-chuva mostra os livros dele. Nas versões LLA, deixe vazio." }
           - { name: permalink, label: "Endereço da página (só versões LLA)", type: string, hidden: true }
           - { name: imagem, label: "Imagem do cartão (aparece nas listas)", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] }, description: "Envie a foto original. O site prepara os tamanhos sozinho." }
           - { name: capa, label: "Imagem grande do topo da página", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] } }

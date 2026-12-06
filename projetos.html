@@ -5,7 +5,7 @@ tema: projetos
 permalink: /projetos/
 ---
 {%- assign t = site.data.textos.projetos -%}
-{%- assign projetos = site.projetos | sort: "ordem" -%}
+{%- assign projetos = site.projetos | sort_natural: "title" -%}
 {%- assign situacoes = projetos | map: "situacao" | uniq | sort -%}
 {%- assign temas_txt = projetos | map: "temas" | join: "|" -%}
 {%- assign temas = temas_txt | split: "|" | uniq | sort_natural -%}

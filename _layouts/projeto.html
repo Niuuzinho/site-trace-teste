@@ -52,7 +52,7 @@ layout: default
       </section>
     </div>
     <div class="bloco-b">
-      {%- assign filhos_gc = site.projetos | where_exp: "p", "p.par == nil" | where: "guarda_chuva", page.title | sort: "ordem" -%}
+      {%- assign filhos_gc = site.projetos | where_exp: "p", "p.par == nil" | where: "guarda_chuva", page.title | sort_natural: "title" -%}
       {%- if filhos_gc.size > 0 %}
       <section class="sec-larga sec-filhos" aria-labelledby="h-filhos">
         <h2 id="h-filhos">{{ site.data.textos.projetos.filhos_titulo | default: "Projetos que fazem parte deste" | escape }}</h2>

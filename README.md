@@ -41,7 +41,7 @@ O passo a passo completo, para o repositório `site-trace-teste`, está em **TUT
 
 **Atalho (recomendado):** a pasta `_modelos/` tem dois arquivos prontos, `projeto-modelo.md` e `producao-modelo.md`, com cada campo explicado em português. Copie o texto de um deles, crie um arquivo novo em `_projetos/` ou `_producoes/` (no GitHub: **Add file → Create new file**) e troque as informações. A pasta `_modelos/` não vai para o site.
 
-**Adicionar um projeto:** copie um arquivo de `_projetos/`, renomeie (use letras minúsculas e hifens) e edite os campos entre os `---`. O texto da seção "Sobre o projeto" fica abaixo do segundo `---`. `ordem` define a posição na lista; `destaque: true` faz o projeto aparecer na página inicial.
+**Adicionar um projeto:** copie um arquivo de `_projetos/`, renomeie (use letras minúsculas e hifens) e edite os campos entre os `---`. O texto da seção "Sobre o projeto" fica abaixo do segundo `---`. A lista e o menu ficam em ordem alfabética pelo nome. Para um projeto aparecer na página inicial, escolha-o no painel (Página inicial).
 
 **Adicionar uma produção:** copie um arquivo de `_producoes/`. O campo `projeto` deve ter exatamente o título de um projeto para a produção aparecer na página dele e ganhar o link. No computador o botão "Baixar PDF" abre o PDF em outra guia; no celular ele baixa direto. Para a produção ter botão "Baixar PDF", coloque `pdf: /assets/docs/nome-do-arquivo.pdf` no começo do arquivo (sem esse campo, o botão não aparece).
 
@@ -111,7 +111,7 @@ Para mostrar logos de instituições que apoiam o grupo, edite `_data/apoio.yml`
 Cada versão do livro tem a sua própria página. No arquivo de cada uma, use `pdf: /assets/docs/nome-do-arquivo.pdf` (o PDF em português padrão no arquivo normal, e o PDF em linguagem literária acessível no arquivo da versão LLA). O botão "Baixar PDF" aparece sozinho na ficha de cada versão.
 
 ### Versão "Linguagem literária acessível" de um projeto
-Para um projeto ter as duas versões (Português padrão e Linguagem literária acessível), copie o arquivo do projeto em `_projetos/`, dê outro nome (por exemplo `nome-lla.md`) e, no começo do arquivo copiado: troque o `title` para "Nome do projeto (versão LLA)", acrescente `par: Nome do projeto` (exatamente o título da versão em português padrão) e `permalink: /projetos/nome-do-projeto/lla/`. Troque a `ordem` da cópia por um número logo depois do original (por exemplo 1.5, se o original é 1) e apague a linha `destaque` da cópia. Na lista de Projetos as duas versões aparecem como dois cartões, com um selinho PP ou LLA. Depois troque os textos pelos da versão LLA. Os dois botões "Português padrão | Linguagem literária acessível" aparecem sozinhos nas duas páginas.
+Para um projeto ter as duas versões (Português padrão e Linguagem literária acessível), copie o arquivo do projeto em `_projetos/`, dê outro nome (por exemplo `nome-lla.md`) e, no começo do arquivo copiado: troque o `title` para "Nome do projeto (versão LLA)", acrescente `par: Nome do projeto` (exatamente o título da versão em português padrão) e `permalink: /projetos/nome-do-projeto/lla/`. Na lista de Projetos as duas versões aparecem como dois cartões, com um selinho PP ou LLA. Depois troque os textos pelos da versão LLA. Os dois botões "Português padrão | Linguagem literária acessível" aparecem sozinhos nas duas páginas.
 
 
 ### Contato: e-mail, endereço e formulário de verdade

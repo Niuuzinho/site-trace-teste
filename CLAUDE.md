@@ -88,7 +88,7 @@ CLAUDE.md              este arquivo
 
 ### Projetos (`_projetos/*.md`)
 Campos do front matter: `title`, `subtitulo`, `resumo` (usado em listas), `ano` (número ou texto, ex.: "Em breve"),
-`situacao`, `temas` (lista), `ordem` (número; **obrigatório**, define a ordem), `destaque` (true = aparece na página inicial),
+`situacao`, `temas` (lista), (**sem `ordem` nem `destaque`**: lista e menu são em ordem alfabética pelo título, e a inicial usa a lista `projetos_inicio` do painel; ver 5c)),
 `imagem` (capa das listas), `capa` + `capa_alt` (imagem do cabeçalho da página), `ficha` (lista de `rotulo`/`valor`),
 `galeria` (lista de `imagem`/`alt`/`legenda`), `video` (só o código do YouTube; vazio = esconde a seção),
 `pdf` (caminho do PDF; botão na ficha) (cada versão LLA tem o seu `pdf` no próprio arquivo), `equipe` (lista de `nome`/`texto`/`foto`/`alt`). O corpo do arquivo é o texto de "Sobre o projeto".
@@ -105,7 +105,7 @@ Há comentários marcando quem usa foto genérica.
 
 ### Menu (`_data/navegacao.yml`)
 Itens com `titulo`, `url`, `tema`, `secao` (prefixos que deixam o item marcado como "página atual"), `filhos` (submenu fixo)
-ou `auto: projetos` (submenu que lista os projetos sozinho, na ordem de `ordem`).
+ou `auto: projetos` (submenu que lista os projetos sozinho, em ordem alfabética).
 
 ### Imagens
 Sempre via `{% include img.html nome="grupo/nome" alt="..." sizes="..." %}`: gera `<img>` com `srcset`, `width`/`height`
@@ -273,7 +273,8 @@ Aprovado página por página com a pessoa (capturas inteiras). **Publicação na
 ---
 
 - **Textos editáveis pelo painel (dez/2026):** os textos de cada página ficam em **um arquivo por página** em `_data/textos/<pagina>.yml` (inicio, quem_faz, quem_somos, membros, projetos, producoes, noticias, contato, erro; templates leem `site.data.textos.<pagina>.*`); descrição do site, formulário, redes, contato e rodapé (inclusive os títulos do rodapé e o título "Apoio") ficam em `_data/geral.yml` (`site.data.geral.*`). **Quem somos:** foto, descrição e texto moram em `_data/textos/quem_somos.yml`; `quem-somos.md` só tem a parte técnica (o layout `pagina.html` lê os dados quando `page.url == '/quem-somos/'`). O `.pages.yml` está **organizado em grupos** (Página inicial, Sobre o grupo, Projetos, Produções, Notícias, Contato, Em todas as páginas).
-- **Projeto guarda-chuva e menu em 3 níveis (05/12):** o campo `guarda_chuva:` (título do projeto-mãe, mesma regra de "chave" que `par:`) põe um projeto dentro de outro. O menu "Projetos" (`_includes/menu-projetos.html` + `menu-projeto-item.html`, JS `iniciarSubmenusInternos`) mostra: guarda-chuva > livros > "Português padrão"/"Linguagem literária acessível" (qualquer projeto com versão LLA vira botão com as duas versões). Sem JavaScript tudo aparece aberto. A página do guarda-chuva lista os filhos (`.sec-filhos`) e a ficha dos filhos tem "Faz parte de". Lindworm e Livro 2 estão sob "Projeto Era Uma Vez" (projeto de teste com Lorem ipsum, `ordem: 0.5`, imagem placeholder `placeholders/livro2`). **Pages CMS NÃO tem campos condicionais**; o que existe é `hidden: true` (usado em permalink e nos campos técnicos do menu) e o campo `block`, não usado.
+- **Projeto guarda-chuva (05/12, REVISADO):** o campo `guarda_chuva:` (título do projeto-mãe, mesma regra de "chave" que `par:`) liga um projeto a outro. **O menu NÃO tem mais níveis** (a pessoa testou um menu em 3 níveis e preferiu o simples): o guarda-chuva é um item comum no menu "Projetos" (um nível, A a Z, só versões PP) e na lista. A página do guarda-chuva lista os filhos (`.sec-filhos`) e a ficha dos filhos tem "Faz parte de". Lindworm e Livro 2 estão sob "Projeto Era Uma Vez" (projeto de teste com Lorem ipsum, imagem placeholder `placeholders/livro2`). **Pages CMS NÃO tem campos condicionais**; o que existe é `hidden: true` (usado em permalink e nos campos técnicos do menu).
+- **Ordem e inicial (05/12):** o campo `ordem` foi REMOVIDO dos projetos. Lista, menu, rodapé e perfis ficam em ordem alfabética. Na inicial, `_data/textos/inicio.yml` tem `projetos_inicio` e `producoes_inicio` (listas de títulos escolhidas no painel, na ordem escolhida); se estiverem vazias, aparecem os 3 primeiros projetos (A a Z) e as 5 produções mais recentes (pelo ano). Os campos `qtd_projetos`/`qtd_producoes` foram removidos.
 - **Ficha do projeto padronizada (05/12):** `ficha:` agora é um objeto fixo (coordenacao, parceria, financiamento, formato, publico, objetivo, recorte, aplicacao, outras); campo vazio some da página. Antes era lista `rotulo/valor`. Dados antigos foram migrados (o que não tinha campo foi para `outras`). **O campo `destaque` foi REMOVIDO:** a inicial mostra os primeiros projetos pela `ordem` (quantidade em `_data/textos/inicio.yml`: `qtd_projetos`, `qtd_producoes`). Temas e situação do projeto, categoria da notícia e função do membro são **listas de seleção** no `.pages.yml` (para um tema novo, acrescentar à lista de `temas` lá). `par:` (LLA) e `projeto:` (produção) usam o campo `reference` (escolher na lista). Notícias: a lista da página Notícias é em **linhas** (`.noticia-item`), não cartões. Galeria do projeto: miniaturas de tamanho fixo (18rem x 13,5rem), alinhadas à esquerda. Conferido: HTML gerado idêntico ao anterior. **Ao criar um texto novo numa página, ponha-o em `textos.yml` e no `.pages.yml`.** Continuam no código: logo, símbolo, cores, rótulos pequenos de interface (filtros, botões, avisos).
 
 ---
@@ -317,7 +318,7 @@ Usa `color-mix()` (faixa em degradê; navegadores antigos usam a cor sólida), `
 - O GitHub Pages usa **Jekyll 3.x + Liquid 4** (gem `github-pages`). Não usar plugins fora da lista permitida, nem `{% liquid %}` ou `{% render %}`.
 - **String vazia é verdadeira em Liquid.** Para testar "preenchido" use `{% if x != '' %}` (vários includes já fazem `| default: ''` antes).
 - `assign` dentro de `include` vaza para quem chamou. Parâmetros do include são lidos como `include.nome`.
-- Ordenação: `sort: "ordem"` exige `ordem` em todos os itens (nil complica a ordenação no Jekyll 3).
+- Ordenação: projetos usam `sort_natural: "title"` (A a Z, sem campo de número). Acentos podem ordenar depois do Z.
 - `where: "destaque", true` e `where: "projeto", page.title` são usados; `slugify` mantém letras acentuadas (valores dos filtros usam isso nos dois lados).
 
 ---
