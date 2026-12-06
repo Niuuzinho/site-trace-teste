@@ -6,5 +6,7 @@ apresentacao: Reunimos projetos, pesquisas e produções voltados à ampliação
 avisos_titulo: Avisos e novidades
 destaques_titulo: Projetos em destaque
 recentes_titulo: Produções recentes
+projetos_manual: false
 projetos_inicio: []
+producoes_manual: false
 producoes_inicio: []

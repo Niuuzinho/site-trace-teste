@@ -35,7 +35,7 @@ temas:
 - tema dois
 
 # A lista e o menu de projetos ficam em ordem alfabética pelo nome. Não precisa de número.
-# Para aparecer na página inicial, escolha o projeto no painel (Página inicial > Textos da página inicial).
+# Na página inicial os projetos são sorteados a cada visita; para destacar alguns, use "Escolher manualmente" no painel (Página inicial).
 
 # Faz parte de um projeto guarda-chuva (ex.: um livro do Projeto Era Uma Vez)? Escreva o nome EXATAMENTE
 # igual ao do projeto guarda-chuva. Se não for o caso, APAGUE a linha.
