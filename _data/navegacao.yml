@@ -11,6 +11,7 @@
   secao:
     - /quem-somos/
     - /membros/
+    - /acessibilidade/
   filhos:
     - titulo: Sobre nós
       url: /quem-somos/
@@ -18,6 +19,9 @@
     - titulo: Membros
       url: /membros/
       tema: membros
+    - titulo: Acessibilidade
+      url: /acessibilidade/
+      tema: sobre
 - titulo: Projetos
   url: /projetos/
   tema: projetos
