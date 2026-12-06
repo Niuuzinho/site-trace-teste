@@ -5,10 +5,23 @@ tema: inicio
 permalink: /
 ---
 {%- assign t = site.data.textos.inicio -%}
-{%- assign destaques = site.projetos | where_exp: "p", "p.par == nil" | sort: "ordem" %}
-{%- assign qtd_proj = t.qtd_projetos | default: 3 | plus: 0 -%}
-{%- assign qtd_prod = t.qtd_producoes | default: 5 | plus: 0 -%}
-{%- assign recentes = site.producoes | sort: "ano" | reverse %}
+{%- comment -%} Projetos e produções da inicial: os escolhidos no painel; se nada for escolhido, os 3 primeiros projetos (A-Z) e as 5 produções mais recentes. {%- endcomment -%}
+{%- if t.projetos_inicio and t.projetos_inicio.size > 0 -%}
+  {%- assign destaques = "" | split: "" -%}
+  {%- for ti in t.projetos_inicio %}{% assign pp = site.projetos | where: "title", ti | first %}{% if pp %}{% assign destaques = destaques | push: pp %}{% endif %}{% endfor -%}
+  {%- assign qtd_proj = destaques.size -%}
+{%- else -%}
+  {%- assign destaques = site.projetos | where_exp: "p", "p.par == nil" | sort_natural: "title" -%}
+  {%- assign qtd_proj = 3 -%}
+{%- endif -%}
+{%- if t.producoes_inicio and t.producoes_inicio.size > 0 -%}
+  {%- assign recentes = "" | split: "" -%}
+  {%- for ti in t.producoes_inicio %}{% assign pr = site.producoes | where: "title", ti | first %}{% if pr %}{% assign recentes = recentes | push: pr %}{% endif %}{% endfor -%}
+  {%- assign qtd_prod = recentes.size -%}
+{%- else -%}
+  {%- assign recentes = site.producoes | sort: "ano" | reverse -%}
+  {%- assign qtd_prod = 5 -%}
+{%- endif %}
 <div class="mod">
 
 <div class="mod-faixa mod-faixa-hero">

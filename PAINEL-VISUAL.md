@@ -14,7 +14,7 @@ O arquivo `.pages.yml` (na raiz do repositório) já está pronto. Ele ensina ao
 - Para dar acesso a outras pessoas do grupo: no Pages CMS, abra o repositório e use **Collaborators** (convite por e-mail). Elas também precisam ter permissão de escrita no repositório do GitHub.
 
 ## Como o painel está organizado
-- **Página inicial:** textos do topo e das seções, quantos projetos e produções aparecem, slides do carrossel, faixa "Quem faz o TrAce".
+- **Página inicial:** textos do topo e das seções, quais projetos e produções aparecem, slides do carrossel, faixa "Quem faz o TrAce".
 - **Sobre o grupo:** Quem somos (foto, texto, galeria) e Membros (textos, pessoas, egressos).
 - **Projetos, Produções, Notícias:** os textos da página de lista e a lista de itens (criar, editar, apagar).
 - **Contato:** textos da página.

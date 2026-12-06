@@ -1,5 +1,5 @@
 {%- assign p = include.pessoa -%}
-{%- assign projs = site.projetos | where_exp: "x", "x.par == nil" | sort: "ordem" -%}
+{%- assign projs = site.projetos | where_exp: "x", "x.par == nil" | sort_natural: "title" -%}
 {%- assign prods = site.producoes | sort: "ano" | reverse -%}
 <li class="cartao pessoa" data-cat="{{ p.categoria }}" data-nome="{{ p.nome | escape }}">
   <div class="cartao-img">{% include img.html nome=p.foto alt=p.nome sizes="(min-width: 64em) 17rem, (min-width: 40em) 30vw, 45vw" %}</div>

@@ -5,7 +5,6 @@ ano: Em breve
 situacao: Em andamento
 temas:
 - livro multiformato
-ordem: 0.5
 imagem: placeholders/livro2
 capa: placeholders/livro2
 capa_alt: Imagem placeholder do projeto guarda-chuva.

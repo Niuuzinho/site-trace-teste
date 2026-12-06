@@ -9,7 +9,6 @@ temas:
 - Libras
 - audiodescrição
 - pesquisa
-ordem: 2
 imagem: projetos/ad-libras-capa
 capa: projetos/ad-libras-banner
 capa_alt: Imagem ilustrativa do projeto AD de Libras.
