@@ -8,6 +8,7 @@ situacao: Em andamento
 temas:
 - livro
 - acervo
+guarda_chuva: Projeto Era Uma Vez
 ordem: 3
 imagem: placeholders/livro2
 capa: placeholders/livro2

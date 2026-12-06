@@ -120,6 +120,7 @@ content:
         fields:
           - { name: titulo, label: "Título da página", type: string }
           - { name: apresentacao, label: "Texto de apresentação (abaixo do título)", type: text }
+          - { name: filhos_titulo, label: "Título da seção de projetos dentro de um guarda-chuva", type: string }
       - name: projetos
         label: "Lista de projetos"
         type: collection
@@ -137,8 +138,9 @@ content:
           - { name: situacao, label: "Situação do projeto", type: select, options: { values: [Em andamento, Concluído, Em breve, Em pausa] } }
           - { name: temas, label: "Temas do projeto (escolha da lista)", type: select, options: { multiple: true, values: [livro multiformato, audiodescrição, leitura fácil, Libras, pesquisa, livro, acervo, site, acessibilidade, web, tradução, legendagem, formação, Teste] }, description: "Viram etiquetas e filtros. Falta algum tema? Peça para acrescentar à lista." }
           - { name: ordem, label: "Posição na lista (número)", type: number, required: true, description: "O menor aparece primeiro. Os primeiros também aparecem na página inicial. Versão LLA: use o número do projeto com .5 (ex.: 1.5 fica logo depois do 1)." }
-          - { name: par, label: "É a versão LLA de qual projeto? (só versões LLA)", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title }, description: "Escolha o projeto original. Deixe vazio nos outros." }
-          - { name: permalink, label: "Endereço da página (só versões LLA, não mexa)", type: string }
+          - { name: par, label: "Versão LLA: de qual projeto? (preencha só se esta página for a versão LLA)", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title }, description: "Escolha o projeto original. Nos outros projetos, deixe vazio." }
+          - { name: guarda_chuva, label: "Faz parte de qual projeto guarda-chuva? (opcional)", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title }, description: "Ex.: um livro que faz parte do Projeto Era Uma Vez. Ele aparece dentro do guarda-chuva no menu. Nas versões LLA, deixe vazio." }
+          - { name: permalink, label: "Endereço da página (só versões LLA)", type: string, hidden: true }
           - { name: imagem, label: "Imagem do cartão (aparece nas listas)", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] }, description: "Envie a foto original. O site prepara os tamanhos sozinho." }
           - { name: capa, label: "Imagem grande do topo da página", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] } }
           - { name: capa_alt, label: "Descrição da imagem do topo (para quem não enxerga)", type: text }
@@ -301,18 +303,18 @@ content:
         list: true
         fields:
           - { name: titulo, label: "Nome que aparece no menu", type: string }
-          - { name: url, label: "Endereço da página (não mexa)", type: string }
-          - { name: tema, label: "Cor da página (não mexa)", type: string }
-          - { name: secao, label: "Endereços que marcam o item (não mexa)", type: string, list: true }
-          - { name: auto, label: "Lista automática (não mexa)", type: string }
+          - { name: url, label: "Endereço da página (não mexa)", type: string , hidden: true }
+          - { name: tema, label: "Cor da página (não mexa)", type: string , hidden: true }
+          - { name: secao, label: "Endereços que marcam o item (não mexa)", type: string, list: true , hidden: true }
+          - { name: auto, label: "Lista automática (não mexa)", type: string , hidden: true }
           - name: filhos
             label: "Itens do submenu"
             type: object
             list: true
             fields:
               - { name: titulo, label: "Nome do item", type: string }
-              - { name: url, label: "Endereço da página (não mexa)", type: string }
-              - { name: tema, label: "Cor da página (não mexa)", type: string }
+              - { name: url, label: "Endereço da página (não mexa)", type: string , hidden: true }
+              - { name: tema, label: "Cor da página (não mexa)", type: string , hidden: true }
       - name: erro
         label: "Página 'não encontrada' (erro 404)"
         type: file
