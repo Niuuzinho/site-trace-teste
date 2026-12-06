@@ -4,6 +4,7 @@ title: Projetos
 tema: projetos
 permalink: /projetos/
 ---
+{%- assign ui = site.data.textos.interface -%}
 {%- assign t = site.data.textos.projetos -%}
 {%- assign projetos = site.projetos | sort_natural: "title" -%}
 {%- assign situacoes = projetos | map: "situacao" | uniq | sort -%}
@@ -12,34 +13,34 @@ permalink: /projetos/
 {% include topo.html titulo=t.titulo lead=t.apresentacao %}
 <div class="container pagina-corpo">
   <div class="com-filtros" data-filtravel data-unidade="projeto(s) exibido(s).">
-    <aside class="filtros so-js" aria-label="Filtros de projetos">
+    <aside class="filtros so-js" aria-label="{{ ui.filtros.proj_nome }}">
       <details class="filtros-det" open>
-        <summary>Filtrar projetos</summary>
+        <summary>{{ ui.filtros.proj_titulo }}</summary>
         <div class="filtros-corpo">
-        <p>Use a busca e os filtros abaixo para explorar o acervo.</p>
-        <label class="campo" for="busca-lista">Buscar</label>
-        <input id="busca-lista" type="search" data-busca placeholder="Título, tema ou palavra-chave" autocomplete="off">
+        <p>{{ ui.filtros.proj_ajuda }}</p>
+        <label class="campo" for="busca-lista">{{ ui.geral.buscar }}</label>
+        <input id="busca-lista" type="search" data-busca placeholder="{{ ui.filtros.proj_dica }}" autocomplete="off">
         <fieldset>
-          <legend>Status do projeto</legend>
+          <legend>{{ ui.filtros.proj_status }}</legend>
           {%- for s in situacoes %}
           <label class="opcao"><input type="checkbox" data-grupo="situacao" value="{{ s | slugify }}"><span>{{ s }}</span></label>
           {%- endfor %}
         </fieldset>
         <div data-modo="todos">
           <fieldset>
-            <legend>Temas e formatos</legend>
+            <legend>{{ ui.filtros.proj_temas }}</legend>
             {%- for t in temas %}
             <label class="opcao"><input type="checkbox" data-grupo="temas" value="{{ t | slugify }}"><span>{{ t }}</span></label>
             {%- endfor %}
           </fieldset>
         </div>
-        <button class="botao-peq" type="button" data-limpar>Limpar filtros</button>
+        <button class="botao-peq" type="button" data-limpar>{{ ui.filtros.limpar }}</button>
         </div>
       </details>
     </aside>
     <div class="principal quadro">
       <div class="quadro-topo">
-        <h2>Lista de projetos</h2>
+        <h2>{{ ui.filtros.proj_lista }}</h2>
         <p class="contagem" role="status" aria-live="polite" data-contagem></p>
       </div>
       <ul class="cartoes">
@@ -47,13 +48,13 @@ permalink: /projetos/
         {% include projeto-item.html projeto=p filtravel=true %}
         {%- endfor %}
       </ul>
-      <p class="vazio" data-vazio hidden>Nenhum projeto corresponde aos filtros atuais.</p>
+      <p class="vazio" data-vazio hidden>{{ ui.filtros.proj_vazio }}</p>
     </div>
   </div>
 </div>
 <div id="info-versao" class="pop-versao" popover role="dialog" aria-labelledby="info-versao-t">
-  <button class="btn-x" type="button" popovertarget="info-versao" popovertargetaction="hide" aria-label="Fechar" title="Fechar"></button>
-  <h2 id="info-versao-t">Versões do projeto</h2>
-  <p><strong class="sigla sigla-pp">PP</strong> é a versão em <strong>Português padrão</strong>.</p>
-  <p><strong class="sigla sigla-lla">LLA</strong> é a versão em <strong>Linguagem literária acessível</strong>.</p>
+  <button class="btn-x" type="button" popovertarget="info-versao" popovertargetaction="hide" aria-label="{{ ui.geral.fechar }}" title="{{ ui.geral.fechar }}"></button>
+  <h2 id="info-versao-t">{{ ui.projetos.versoes }}</h2>
+  <p><strong class="sigla sigla-pp">PP</strong> {{ ui.projetos.e_versao }} <strong>{{ ui.projetos.pp }}</strong>.</p>
+  <p><strong class="sigla sigla-lla">LLA</strong> {{ ui.projetos.e_versao }} <strong>{{ ui.projetos.lla }}</strong>.</p>
 </div>

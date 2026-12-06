@@ -267,6 +267,202 @@ content:
     label: "Em todas as páginas"
     type: group
     items:
+      - name: interface
+        label: "Textos fixos do site (botões, rótulos e avisos)"
+        type: file
+        path: _data/textos/interface.yml
+        description: "São as palavras pequenas que aparecem em botões, filtros, ficha e avisos. Cada campo diz onde a palavra aparece."
+        fields:
+          - name: geral
+            label: "Em todo o site"
+            type: object
+            fields:
+              - { name: pular, label: "Link escondido \"pular\" (aparece ao apertar Tab no começo da página)", type: string }
+              - { name: logo_alt, label: "Descrição do logo (lida por leitores de tela)", type: string }
+              - { name: menu, label: "Botão que abre o menu no celular", type: string }
+              - { name: nav_principal, label: "Nome do menu para leitores de tela", type: string }
+              - { name: todos_projetos, label: "Primeiro item do submenu Projetos", type: string }
+              - { name: busca_rapida, label: "Nome da busca do topo para leitores de tela", type: string }
+              - { name: buscar_acervo, label: "Rótulo da busca do topo (lido por leitores de tela)", type: string }
+              - { name: buscar, label: "Palavra \"Buscar\" (busca do topo, filtros e botão da página Busca)", type: string }
+              - { name: acessibilidade, label: "Botão do painel de acessibilidade, no topo (e link do rodapé)", type: string }
+              - { name: fechar, label: "Botão X de todas as janelas", type: string }
+              - { name: outra_guia, label: "Aviso lido por leitores de tela em links externos", type: string }
+              - { name: voltar_topo, label: "Botão redondo que volta ao topo (e sua dica)", type: string }
+              - { name: ano, label: "Palavra \"Ano\" lida por leitores de tela antes do ano", type: string }
+              - { name: voce_esta_em, label: "Nome da trilha de navegação no topo (leitores de tela)", type: string }
+              - { name: inicio, label: "Primeiro item da trilha de navegação", type: string }
+              - { name: ir_contato, label: "Botão no fim da Declaração de acessibilidade", type: string }
+              - { name: baixar_pdf, label: "Botão de PDF (projeto e produção)", type: string }
+              - { name: ver_todas, label: "Botão \"Ver todas\" (notícias e produções, página inicial)", type: string }
+              - { name: ver_todos, label: "Botão \"Ver todos\" (projetos, página inicial)", type: string }
+              - { name: email, label: "Título da janela de e-mail (e campo do formulário de Contato)", type: string }
+              - { name: as_noticias, label: "Complemento escondido de \"Ver todas\" na página inicial (leitores de tela)", type: string }
+          - name: painel
+            label: "Painel de acessibilidade (botão no topo)"
+            type: object
+            fields:
+              - { name: titulo, label: "Título do painel de acessibilidade", type: string }
+              - { name: intro, label: "Frase de abertura do painel", type: string }
+              - { name: tamanho, label: "Título do controle de tamanho do texto", type: string }
+              - { name: diminuir, label: "Nome do botão A− (leitores de tela)", type: string }
+              - { name: aumentar, label: "Nome do botão A+ (leitores de tela)", type: string }
+              - { name: escuro, label: "Opção do painel: nome", type: string }
+              - { name: escuro_ajuda, label: "Opção Tema escuro: explicação", type: string }
+              - { name: fonte, label: "Opção do painel: nome", type: string }
+              - { name: fonte_ajuda, label: "Opção Fonte de leitura: explicação", type: string }
+              - { name: contraste, label: "Opção do painel: nome", type: string }
+              - { name: contraste_ajuda, label: "Opção Mais contraste: explicação", type: string }
+              - { name: espaco, label: "Opção do painel: nome", type: string }
+              - { name: espaco_ajuda, label: "Opção Leitura confortável: explicação", type: string }
+              - { name: movimento, label: "Opção do painel: nome", type: string }
+              - { name: movimento_ajuda, label: "Opção Menos movimento: explicação", type: string }
+              - { name: restaurar, label: "Botão que volta tudo ao padrão", type: string }
+          - name: rodape
+            label: "Rodapé"
+            type: object
+            fields:
+              - { name: redes, label: "Nome do grupo de botões de redes sociais (leitores de tela)", type: string }
+              - { name: arquivo_projetos, label: "Link no topo da coluna de projetos", type: string }
+              - { name: producoes, label: "Link do rodapé", type: string }
+              - { name: noticias, label: "Link do rodapé", type: string }
+              - { name: equipe, label: "Link do rodapé (leva a Membros)", type: string }
+              - { name: contato, label: "Link do rodapé", type: string }
+          - name: inicio
+            label: "Página inicial"
+            type: object
+            fields:
+              - { name: ultimas, label: "Título escondido da lista de notícias (leitores de tela)", type: string }
+          - name: carrossel
+            label: "Carrossel da página inicial"
+            type: object
+            fields:
+              - { name: nome, label: "Nome do carrossel (leitores de tela)", type: string }
+              - { name: slides, label: "Instrução do carrossel (leitores de tela)", type: string }
+              - { name: de, label: "Palavra entre o número e o total (\"1 de 3\"), leitores de tela", type: string }
+              - { name: anterior, label: "Botão do carrossel", type: string }
+              - { name: proximo, label: "Botão do carrossel", type: string }
+              - { name: ir_slide, label: "Nome das bolinhas do carrossel (leitores de tela)", type: string }
+          - name: projetos
+            label: "Projetos (cartão, ficha e página)"
+            type: object
+            fields:
+              - { name: conhecer, label: "Rodapé do cartão de projeto", type: string }
+              - { name: versao_texto, label: "Nome do seletor PP | LLA (leitores de tela)", type: string }
+              - { name: pp, label: "Nome da versão PP (seletor e janela de ajuda)", type: string }
+              - { name: lla, label: "Nome da versão LLA (seletor e janela de ajuda)", type: string }
+              - { name: ficha, label: "Título do quadro azul ao lado do texto", type: string }
+              - { name: situacao, label: "Palavra lida por leitores de tela antes da situação", type: string }
+              - { name: faz_parte, label: "Nome do campo na ficha do projeto", type: string }
+              - { name: coordenacao, label: "Nome do campo na ficha do projeto", type: string }
+              - { name: parceria, label: "Nome do campo na ficha do projeto", type: string }
+              - { name: financiamento, label: "Nome do campo na ficha do projeto", type: string }
+              - { name: formato, label: "Nome do campo na ficha do projeto", type: string }
+              - { name: publico, label: "Nome do campo na ficha do projeto", type: string }
+              - { name: objetivo, label: "Nome do campo na ficha do projeto", type: string }
+              - { name: recorte, label: "Nome do campo na ficha do projeto", type: string }
+              - { name: aplicacao, label: "Nome do campo na ficha do projeto", type: string }
+              - { name: outras, label: "Nome do campo na ficha do projeto", type: string }
+              - { name: temas, label: "Nome do campo na ficha do projeto", type: string }
+              - { name: sobre, label: "Título da caixa de texto do projeto", type: string }
+              - { name: galeria, label: "Título da seção de fotos", type: string }
+              - { name: video, label: "Título da seção de vídeo", type: string }
+              - { name: equipe, label: "Título da seção de equipe", type: string }
+              - { name: versoes, label: "Título da janelinha que explica PP e LLA", type: string }
+              - { name: e_versao, label: "Frase da janelinha que explica PP e LLA", type: string }
+          - name: producoes
+            label: "Produções (cartão, página e citação)"
+            type: object
+            fields:
+              - { name: ler, label: "Rodapé do cartão de produção", type: string }
+              - { name: resumo, label: "Título da seção do resumo", type: string }
+              - { name: palavras, label: "Título da seção de palavras-chave", type: string }
+              - { name: ficha, label: "Título do quadro ao lado do texto", type: string }
+              - { name: projeto, label: "Nome do campo na ficha", type: string }
+              - { name: autoria, label: "Nome do campo na ficha", type: string }
+              - { name: como_citar, label: "Título do bloco de citação", type: string }
+              - { name: copiar, label: "Botão do bloco de citação", type: string }
+              - { name: formatos_ajuda, label: "Frase acima dos botões BibTeX e RIS", type: string }
+              - { name: bibtex, label: "Botão do bloco de citação", type: string }
+              - { name: ris, label: "Botão do bloco de citação", type: string }
+          - name: noticias
+            label: "Notícias"
+            type: object
+            fields:
+              - { name: ver_todas, label: "Link no fim da página de uma notícia", type: string }
+          - name: membros
+            label: "Membros"
+            type: object
+            fields:
+              - { name: ver_perfil, label: "Botão + do cartão do membro (dica e leitores de tela)", type: string }
+              - { name: areas, label: "Rótulo no cartão da orientadora", type: string }
+              - { name: copiar_email, label: "Botão da janela de e-mail", type: string }
+              - { name: escrever_email, label: "Botão da janela de e-mail", type: string }
+          - name: sobre
+            label: "Quem somos"
+            type: object
+            fields:
+              - { name: fale, label: "Botão do bloco final de Quem somos", type: string }
+              - { name: pagina_contato, label: "Texto pequeno do botão acima", type: string }
+          - name: contato
+            label: "Formulário de Contato"
+            type: object
+            fields:
+              - { name: nome, label: "Campo do formulário", type: string }
+              - { name: assunto, label: "Campo do formulário", type: string }
+              - { name: escolha_assunto, label: "Primeira opção da lista Assunto", type: string }
+              - { name: mensagem, label: "Campo do formulário", type: string }
+              - { name: enviar, label: "Botão do formulário", type: string }
+          - name: filtros
+            label: "Filtros e buscas das listas"
+            type: object
+            fields:
+              - { name: proj_nome, label: "Nome do quadro de filtros (leitores de tela)", type: string }
+              - { name: proj_titulo, label: "Título do quadro de filtros (celular)", type: string }
+              - { name: proj_ajuda, label: "Frase no quadro de filtros de Projetos", type: string }
+              - { name: proj_dica, label: "Texto de dica do campo de busca de Projetos", type: string }
+              - { name: proj_status, label: "Grupo de filtros de Projetos", type: string }
+              - { name: proj_temas, label: "Grupo de filtros de Projetos", type: string }
+              - { name: limpar, label: "Botão dos filtros (Projetos, Produções e Notícias)", type: string }
+              - { name: proj_lista, label: "Título da lista (leitores de tela)", type: string }
+              - { name: proj_vazio, label: "Aviso quando os filtros não acham nada", type: string }
+              - { name: prod_nome, label: "Nome do quadro de filtros (leitores de tela)", type: string }
+              - { name: prod_titulo, label: "Título do quadro de filtros (celular)", type: string }
+              - { name: prod_ajuda, label: "Frase no quadro de filtros de Produções", type: string }
+              - { name: prod_dica, label: "Texto de dica do campo de busca de Produções", type: string }
+              - { name: prod_tipo, label: "Grupo de filtros de Produções", type: string }
+              - { name: prod_lista, label: "Título da lista (leitores de tela)", type: string }
+              - { name: prod_vazio, label: "Aviso quando os filtros não acham nada", type: string }
+              - { name: not_nome, label: "Nome do quadro de filtros (leitores de tela)", type: string }
+              - { name: not_titulo, label: "Título do quadro de filtros (celular)", type: string }
+              - { name: not_ajuda, label: "Frase no quadro de filtros de Notícias", type: string }
+              - { name: not_dica, label: "Texto de dica do campo de busca de Notícias", type: string }
+              - { name: not_categoria, label: "Grupo de filtros de Notícias", type: string }
+              - { name: not_mes, label: "Grupo de filtros de Notícias", type: string }
+              - { name: not_lista, label: "Título da lista (leitores de tela)", type: string }
+              - { name: not_vazio, label: "Aviso quando os filtros não acham nada", type: string }
+          - name: busca
+            label: "Página Busca"
+            type: object
+            fields:
+              - { name: nome, label: "Nome do formulário de busca (leitores de tela)", type: string }
+              - { name: rotulo, label: "Rótulo do campo de busca da página Busca", type: string }
+          - name: galeria
+            label: "Galeria de fotos ampliada"
+            type: object
+            fields:
+              - { name: ampliar, label: "Nome da miniatura (leitores de tela)", type: string }
+              - { name: ampliada, label: "Título da janela da foto ampliada (leitores de tela)", type: string }
+              - { name: anterior, label: "Seta da foto ampliada (leitores de tela)", type: string }
+              - { name: proxima, label: "Seta da foto ampliada (leitores de tela)", type: string }
+          - name: video
+            label: "Vídeo"
+            type: object
+            fields:
+              - { name: carregar, label: "Botão que carrega o vídeo do YouTube", type: string }
+              - { name: assistir, label: "Link para quem não usa JavaScript", type: string }
+              - { name: aviso, label: "Aviso abaixo do botão", type: string }
+
       - name: geral
         label: "Contatos, redes sociais e rodapé"
         type: file

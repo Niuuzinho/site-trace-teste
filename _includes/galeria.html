@@ -1,3 +1,4 @@
+{%- assign ui = site.data.textos.interface -%}
 {%- comment -%}
   Galeria de miniaturas com imagem ampliada.
   Parâmetros: itens (lista com imagem, alt e legenda), rotulo (nome da galeria para leitores de tela).
@@ -9,22 +10,22 @@
   {%- assign maior = meta.ws | last %}
   <li><a href="{{ '/assets/img/' | append: g.imagem | append: '-' | append: maior | append: '.webp' | relative_url }}" data-alt="{{ g.alt | escape }}" data-legenda="{{ g.legenda | escape }}">
     {% include img.html nome=g.imagem alt=g.alt sizes="(min-width: 40em) 10rem, 45vw" %}
-    <span class="so-leitor">Ampliar imagem {{ forloop.index }}: {{ g.legenda }}</span>
+    <span class="so-leitor">{{ ui.galeria.ampliar }} {{ forloop.index }}: {{ g.legenda }}</span>
     {%- if g.legenda and g.legenda != '' %}<span class="gal-legenda" aria-hidden="true">{{ g.legenda }}</span>{% endif %}
   </a></li>
   {%- endfor %}
 </ul>
 <dialog class="lightbox" data-lightbox aria-labelledby="lb-titulo">
   <div class="lightbox-int">
-    <h2 class="so-leitor" id="lb-titulo">Imagem ampliada</h2>
-    <button class="btn-x" type="button" data-lb-fechar autofocus aria-label="Fechar" title="Fechar"></button>
+    <h2 class="so-leitor" id="lb-titulo">{{ ui.galeria.ampliada }}</h2>
+    <button class="btn-x" type="button" data-lb-fechar autofocus aria-label="{{ ui.geral.fechar }}" title="{{ ui.geral.fechar }}"></button>
     <figure class="lightbox-fig"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></figure>
     <div class="lb-barra">
       <p class="lightbox-info" data-lb-legenda></p>
       <p class="lb-pos"><strong data-lb-posicao></strong></p>
     </div>
-    <button type="button" class="lb-nav lb-ant" data-lb-anterior><span class="so-leitor">Anterior</span></button>
-    <button type="button" class="lb-nav lb-prox" data-lb-proxima><span class="so-leitor">Próxima</span></button>
+    <button type="button" class="lb-nav lb-ant" data-lb-anterior><span class="so-leitor">{{ ui.galeria.anterior }}</span></button>
+    <button type="button" class="lb-nav lb-prox" data-lb-proxima><span class="so-leitor">{{ ui.galeria.proxima }}</span></button>
   </div>
 </dialog>
 {%- endif -%}

@@ -1,3 +1,4 @@
+{%- assign ui = site.data.textos.interface -%}
 {%- comment -%}
   Cartão de produção usado na página inicial, na lista e nas páginas de projeto.
   Parâmetros: producao (obrigatório), filtravel=true (só na lista com filtros).
@@ -7,7 +8,7 @@
 <li class="cartao cartao-ref"{% if include.filtravel %} data-item data-texto="{{ busca | strip | escape }}" data-tipo="{{ r.tipo | slugify }}" data-ano="{{ r.ano }}"{% endif %}>
   <div class="cartao-topo">
     <p class="ref-tipo">{% include icone-tipo.html tipo=r.tipo %}{{ r.tipo }}</p>
-    <p class="ref-ano"><span class="so-leitor">Ano </span>{{ r.ano }}</p>
+    <p class="ref-ano"><span class="so-leitor">{{ ui.geral.ano }} </span>{{ r.ano }}</p>
   </div>
   <div class="cartao-corpo">
     <h3><a href="{{ r.url | relative_url }}">{{ r.title }}</a></h3>
@@ -16,6 +17,6 @@
     {%- if r.palavras_chave and r.palavras_chave.size > 0 %}
     <ul class="temas">{% for t in r.palavras_chave limit: 3 %}<li>{{ t }}</li>{% endfor %}</ul>
     {%- endif %}
-    <p class="ref-mais" aria-hidden="true">Ler produção</p>
+    <p class="ref-mais" aria-hidden="true">{{ ui.producoes.ler }}</p>
   </div>
 </li>

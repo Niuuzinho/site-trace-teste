@@ -42,6 +42,7 @@ markdown: kramdown
 exclude:
   - README.md
   - CLAUDE.md
+  - MIGRACAO.md
   - TUTORIAL-GITHUB.md
   - DIAGNOSTICO.md
   - PAINEL-VISUAL.md

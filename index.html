@@ -4,6 +4,7 @@ title: Início
 tema: inicio
 permalink: /
 ---
+{%- assign ui = site.data.textos.interface -%}
 {%- assign t = site.data.textos.inicio -%}
 {%- comment -%}
   Projetos da inicial (3 lugares): os escolhidos no painel (projetos_inicio) ocupam os primeiros lugares;
@@ -42,12 +43,12 @@ permalink: /
 <section class="container mod-secao mod-noticias" aria-labelledby="h-novidades">
   <div class="mod-secao-topo">
     <h2 id="h-novidades">{{ t.avisos_titulo | escape }}</h2>
-    <a class="botao-peq" href="{{ '/noticias/' | relative_url }}">Ver todas<span class="so-leitor"> as notícias</span></a>
+    <a class="botao-peq" href="{{ '/noticias/' | relative_url }}">{{ ui.geral.ver_todas }}<span class="so-leitor"> {{ ui.geral.as_noticias }}</span></a>
   </div>
   <div class="mod-hero-card mod-car-dentro">
     {% include carrossel.html itens=site.data.carrossel rotulo=t.avisos_titulo %}
   </div>
-  <h3 class="so-leitor">Últimas notícias</h3>
+  <h3 class="so-leitor">{{ ui.inicio.ultimas }}</h3>
   <ul class="noticias-lista noticias-tres">
     {%- for n in noticias_todas limit: 3 %}
     {% include noticia-item.html noticia=n %}
@@ -62,7 +63,7 @@ permalink: /
 <section class="container mod-secao" aria-labelledby="h-destaques">
   <div class="mod-secao-topo">
     <h2 id="h-destaques">{{ t.destaques_titulo | escape }}</h2>
-    <a class="botao-peq" href="{{ '/projetos/' | relative_url }}">Ver todos</a>
+    <a class="botao-peq" href="{{ '/projetos/' | relative_url }}">{{ ui.geral.ver_todos }}</a>
   </div>
   <ul class="cartoes" data-sorteio-cartoes="3" data-fixos="{{ fixos_proj }}">
     {%- for p in destaques limit: qtd_proj %}
@@ -76,7 +77,7 @@ permalink: /
 <section class="container mod-secao mod-lista" aria-labelledby="h-recentes">
   <div class="mod-secao-topo">
     <h2 id="h-recentes" class="mod-h-roxo">{{ t.recentes_titulo | escape }}</h2>
-    <a class="botao-peq" href="{{ '/producoes/' | relative_url }}">Ver todas</a>
+    <a class="botao-peq" href="{{ '/producoes/' | relative_url }}">{{ ui.geral.ver_todas }}</a>
   </div>
   <ul class="cartoes">
     {%- for r in recentes limit: qtd_prod %}
