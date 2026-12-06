@@ -32,9 +32,11 @@ content:
           - { name: apresentacao, label: "Texto de apresentação do topo", type: text }
           - { name: avisos_titulo, label: "Título da seção de avisos e novidades", type: string }
           - { name: destaques_titulo, label: "Título da seção de projetos", type: string }
-          - { name: projetos_inicio, label: "Projetos que aparecem na página inicial", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title, multiple: true }, description: "Escolha quais e em que ordem. Se não escolher nenhum, aparecem os 3 primeiros da lista (A a Z)." }
+          - { name: projetos_manual, label: "Escolher os projetos da página inicial manualmente", type: boolean, description: "Desligado (padrão): 3 projetos sorteados, mudam a cada visita. Ligado: aparecem só os que você escolher no campo abaixo (bom para épocas de destaque)." }
+          - { name: projetos_inicio, label: "Projetos escolhidos (só vale com a opção acima ligada)", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title, multiple: true }, description: "Escolha quais e em que ordem." }
           - { name: recentes_titulo, label: "Título da seção de produções recentes", type: string }
-          - { name: producoes_inicio, label: "Produções que aparecem na página inicial", type: reference, options: { collection: producoes, value: "{title}", label: "{title}", search: title, multiple: true }, description: "Escolha quais e em que ordem. Se não escolher nenhuma, aparecem as 5 mais recentes (pelo ano)." }
+          - { name: producoes_manual, label: "Escolher as produções da página inicial manualmente", type: boolean, description: "Desligado (padrão): aparecem as 5 mais recentes (pelo ano). Ligado: aparecem só as que você escolher no campo abaixo." }
+          - { name: producoes_inicio, label: "Produções escolhidas (só vale com a opção acima ligada)", type: reference, options: { collection: producoes, value: "{title}", label: "{title}", search: title, multiple: true }, description: "Escolha quais e em que ordem. " }
       - name: carrossel
         label: "Slides (carrossel de avisos e novidades)"
         type: file

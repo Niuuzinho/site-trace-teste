@@ -285,6 +285,16 @@
     });
   }
 
+  /* Sorteio dos cartões de projeto da inicial (muda a cada visita; sem JavaScript valem os 3 primeiros A-Z) */
+  function sortearCartoes(lista) {
+    var itens = todos(':scope > li', lista);
+    for (var i = itens.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = itens[i]; itens[i] = itens[j]; itens[j] = t;
+    }
+    itens.forEach(function (li) { lista.appendChild(li); });
+  }
+
   /* 6. Página de busca ------------------------------------------------------- */
   function iniciarBuscaGeral() {
     var form = doc.querySelector('[data-busca-pagina]');
@@ -586,6 +596,7 @@
     todos('[data-galeria]').forEach(iniciarGaleria);
     todos('[data-video]').forEach(iniciarVideo);
     todos('[data-sorteio]').forEach(sortearPessoas);
+    todos('[data-sorteio-cartoes]').forEach(sortearCartoes);
     todos('form[data-demo]').forEach(iniciarFormularioDemo);
     todos('form.contato-form:not([data-demo])').forEach(iniciarFormularioReal);
     iniciarBuscaGeral();

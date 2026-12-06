@@ -5,16 +5,22 @@ tema: inicio
 permalink: /
 ---
 {%- assign t = site.data.textos.inicio -%}
-{%- comment -%} Projetos e produções da inicial: os escolhidos no painel; se nada for escolhido, os 3 primeiros projetos (A-Z) e as 5 produções mais recentes. {%- endcomment -%}
-{%- if t.projetos_inicio and t.projetos_inicio.size > 0 -%}
+{%- comment -%}
+  Projetos da inicial: por padrão SORTEADOS a cada visita (3 entre todos os projetos PP).
+  Com "escolher manualmente" ligado no painel, aparecem os da lista projetos_inicio.
+  Produções: por padrão as 5 mais recentes; com "escolher manualmente", as da lista producoes_inicio.
+{%- endcomment -%}
+{%- assign sortear_proj = true -%}
+{%- if t.projetos_manual and t.projetos_inicio and t.projetos_inicio.size > 0 -%}
+  {%- assign sortear_proj = false -%}
   {%- assign destaques = "" | split: "" -%}
   {%- for ti in t.projetos_inicio %}{% assign pp = site.projetos | where: "title", ti | first %}{% if pp %}{% assign destaques = destaques | push: pp %}{% endif %}{% endfor -%}
   {%- assign qtd_proj = destaques.size -%}
 {%- else -%}
   {%- assign destaques = site.projetos | where_exp: "p", "p.par == nil" | sort_natural: "title" -%}
-  {%- assign qtd_proj = 3 -%}
+  {%- assign qtd_proj = destaques.size -%}
 {%- endif -%}
-{%- if t.producoes_inicio and t.producoes_inicio.size > 0 -%}
+{%- if t.producoes_manual and t.producoes_inicio and t.producoes_inicio.size > 0 -%}
   {%- assign recentes = "" | split: "" -%}
   {%- for ti in t.producoes_inicio %}{% assign pr = site.producoes | where: "title", ti | first %}{% if pr %}{% assign recentes = recentes | push: pr %}{% endif %}{% endfor -%}
   {%- assign qtd_prod = recentes.size -%}
@@ -65,7 +71,7 @@ permalink: /
     <h2 id="h-destaques">{{ t.destaques_titulo | escape }}</h2>
     <a class="botao-peq" href="{{ '/projetos/' | relative_url }}">Ver todos</a>
   </div>
-  <ul class="cartoes">
+  <ul class="cartoes"{% if sortear_proj %} data-sorteio-cartoes="3"{% endif %}>
     {%- for p in destaques limit: qtd_proj %}
     {% include projeto-item.html projeto=p %}
     {%- endfor %}
