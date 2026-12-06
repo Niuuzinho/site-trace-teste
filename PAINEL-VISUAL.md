@@ -36,3 +36,5 @@ Dicas: fotos de pessoas funcionam melhor na vertical (4 por 5). Use nomes de arq
 - **Não mostra prévia do site.** Para ver o resultado, espere a publicação e recarregue a página.
 - **Pode apagar os comentários** (as linhas com `#`) dos arquivos em `_data/` quando você salva por ali. Os textos e as imagens continuam; só os lembretes em comentário somem.
 - **O nome do projeto é uma chave:** se mudar, mude também o campo "Projeto" das produções e o campo da versão LLA.
+
+**Dica:** quase todo campo do painel tem, embaixo do nome, uma frase dizendo **onde aquele texto ou imagem aparece no site** (por exemplo "aparece só nos cartões" ou "aparece na ficha da página"). Ao criar um campo novo em `.pages.yml`, mantenha esse costume.
