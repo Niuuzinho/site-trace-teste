@@ -35,6 +35,7 @@ layout: default
         <p class="citacao-texto" data-citacao>{{ page.citacao }}</p>
         <button class="botao-peq so-js" type="button" data-copiar-citacao>Copiar citação</button>
         <p class="so-leitor" role="status" data-citacao-aviso></p>
+        {% include citacao-formatos.html %}
       </div>
       {%- if page.pdf %}
       <div class="ficha-rodape"><a class="botao" href="{{ page.pdf | relative_url }}" target="_blank" rel="noopener" data-pdf>Baixar PDF<span class="so-leitor" data-pdf-dica> (abre em outra guia)</span></a></div>

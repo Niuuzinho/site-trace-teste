@@ -1,0 +1,47 @@
+{%- comment -%}
+  Botões "Baixar BibTeX" e "Baixar RIS" da ficha da produção. Funcionam sem JavaScript:
+  o arquivo vai dentro do próprio link (data:). Usa os campos da produção (page): title, tipo, ano, autoria,
+  resumo, palavras_chave. O endereço (url) só entra quando "url" estiver preenchida no _config.yml.
+{%- endcomment -%}
+{%- capture nl %}
+{% endcapture -%}
+{%- assign lb = '{' -%}{%- assign rb = '}' -%}
+{%- assign cf_titulo = page.title | strip_newlines | replace: '&', '\&' | replace: '%', '\%' | replace: '#', '\#' | replace: '_', '\_' -%}
+{%- assign cf_chave = page.title | slugify | truncate: 40, '' | append: '-' | append: page.ano -%}
+{%- assign cf_autores = '' -%}
+{%- assign lista_aut = page.autoria | split: ';' -%}
+{%- for a in lista_aut %}{% assign a1 = a | strip %}{% if a1 != '' %}{% if cf_autores == '' %}{% assign cf_autores = a1 %}{% else %}{% assign cf_autores = cf_autores | append: ' and ' | append: a1 %}{% endif %}{% endif %}{% endfor -%}
+{%- case page.tipo -%}
+  {%- when 'Artigo' -%}{%- assign tipo_bib = 'article' -%}{%- assign tipo_ris = 'JOUR' -%}
+  {%- when 'Capítulo' -%}{%- assign tipo_bib = 'incollection' -%}{%- assign tipo_ris = 'CHAP' -%}
+  {%- when 'Dissertação' -%}{%- assign tipo_bib = 'mastersthesis' -%}{%- assign tipo_ris = 'THES' -%}
+  {%- when 'TCC' -%}{%- assign tipo_bib = 'misc' -%}{%- assign tipo_ris = 'THES' -%}
+  {%- else -%}{%- assign tipo_bib = 'misc' -%}{%- assign tipo_ris = 'GEN' -%}
+{%- endcase -%}
+{%- assign cf_url = '' -%}{%- if site.url and site.url != '' %}{% assign cf_url = page.url | absolute_url %}{% endif -%}
+{%- assign ind = '  ' -%}
+{%- capture bib -%}
+@{{ tipo_bib }}{{ lb }}{{ cf_chave }},{{ nl -}}
+{%- if cf_autores != '' %}{{ ind }}author = {{ lb }}{{ cf_autores }}{{ rb }},{{ nl }}{% endif -%}
+{{ ind }}title = {{ lb }}{{ lb }}{{ cf_titulo }}{{ rb }}{{ rb }},{{ nl -}}
+{{ ind }}year = {{ lb }}{{ page.ano }}{{ rb }},{{ nl -}}
+{%- if page.tipo == 'TCC' %}{{ ind }}howpublished = {{ lb }}Trabalho de Conclusão de Curso{{ rb }},{{ nl }}{% endif -%}
+{%- if page.palavras_chave and page.palavras_chave.size > 0 %}{{ ind }}keywords = {{ lb }}{{ page.palavras_chave | join: ', ' }}{{ rb }},{{ nl }}{% endif -%}
+{%- if cf_url != '' %}{{ ind }}url = {{ lb }}{{ cf_url }}{{ rb }},{{ nl }}{% endif -%}
+{{ rb }}{{ nl -}}
+{%- endcapture -%}
+{%- capture ris -%}
+TY  - {{ tipo_ris }}{{ nl -}}
+{%- for a in lista_aut %}{% assign a1 = a | strip %}{% if a1 != '' %}AU  - {{ a1 }}{{ nl }}{% endif %}{% endfor -%}
+TI  - {{ page.title | strip_newlines }}{{ nl -}}
+PY  - {{ page.ano }}{{ nl -}}
+{%- for k in page.palavras_chave %}KW  - {{ k }}{{ nl }}{% endfor -%}
+{%- if page.resumo and page.resumo != '' %}AB  - {{ page.resumo | strip_newlines }}{{ nl }}{% endif -%}
+{%- if cf_url != '' %}UR  - {{ cf_url }}{{ nl }}{% endif -%}
+ER  - {{ nl -}}
+{%- endcapture -%}
+<div class="citacao-formatos">
+  <p class="citacao-ajuda">Para Zotero, Mendeley e EndNote:</p>
+  <a class="botao-peq" href="data:application/x-bibtex;charset=utf-8,{{ bib | cgi_escape | replace: '+', '%20' }}" download="{{ cf_chave }}.bib">Baixar BibTeX</a>
+  <a class="botao-peq" href="data:application/x-research-info-systems;charset=utf-8,{{ ris | cgi_escape | replace: '+', '%20' }}" download="{{ cf_chave }}.ris">Baixar RIS</a>
+</div>
