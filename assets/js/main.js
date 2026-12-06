@@ -287,7 +287,9 @@
 
   /* Sorteio dos cartões de projeto da inicial (muda a cada visita; sem JavaScript valem os 3 primeiros A-Z) */
   function sortearCartoes(lista) {
-    var itens = todos(':scope > li', lista);
+    var todosLi = todos(':scope > li', lista);
+    var fixos = parseInt(lista.getAttribute('data-fixos'), 10) || 0;
+    var itens = todosLi.slice(fixos);
     for (var i = itens.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
       var t = itens[i]; itens[i] = itens[j]; itens[j] = t;

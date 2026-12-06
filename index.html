@@ -6,28 +6,21 @@ permalink: /
 ---
 {%- assign t = site.data.textos.inicio -%}
 {%- comment -%}
-  Projetos da inicial: por padrão SORTEADOS a cada visita (3 entre todos os projetos PP).
-  Com "escolher manualmente" ligado no painel, aparecem os da lista projetos_inicio.
-  Produções: por padrão as 5 mais recentes; com "escolher manualmente", as da lista producoes_inicio.
+  Projetos da inicial (3 lugares): os escolhidos no painel (projetos_inicio) ocupam os primeiros lugares;
+  os lugares que sobram são SORTEADOS a cada visita entre os demais projetos PP.
+  Produções (5 lugares): as escolhidas (producoes_inicio) vêm primeiro; o resto completa com as mais recentes.
 {%- endcomment -%}
-{%- assign sortear_proj = true -%}
-{%- if t.projetos_manual and t.projetos_inicio and t.projetos_inicio.size > 0 -%}
-  {%- assign sortear_proj = false -%}
-  {%- assign destaques = "" | split: "" -%}
-  {%- for ti in t.projetos_inicio %}{% assign pp = site.projetos | where: "title", ti | first %}{% if pp %}{% assign destaques = destaques | push: pp %}{% endif %}{% endfor -%}
-  {%- assign qtd_proj = destaques.size -%}
-{%- else -%}
-  {%- assign destaques = site.projetos | where_exp: "p", "p.par == nil" | sort_natural: "title" -%}
-  {%- assign qtd_proj = destaques.size -%}
-{%- endif -%}
-{%- if t.producoes_manual and t.producoes_inicio and t.producoes_inicio.size > 0 -%}
-  {%- assign recentes = "" | split: "" -%}
-  {%- for ti in t.producoes_inicio %}{% assign pr = site.producoes | where: "title", ti | first %}{% if pr %}{% assign recentes = recentes | push: pr %}{% endif %}{% endfor -%}
-  {%- assign qtd_prod = recentes.size -%}
-{%- else -%}
-  {%- assign recentes = site.producoes | sort: "ano" | reverse -%}
-  {%- assign qtd_prod = 5 -%}
-{%- endif %}
+{%- assign destaques = "" | split: "" -%}
+{%- for ti in t.projetos_inicio %}{% assign pp = site.projetos | where: "title", ti | first %}{% if pp %}{% assign destaques = destaques | push: pp %}{% endif %}{% endfor -%}
+{%- assign fixos_proj = destaques.size -%}
+{%- assign todos_pp = site.projetos | where_exp: "p", "p.par == nil" | sort_natural: "title" -%}
+{%- for p in todos_pp %}{% unless t.projetos_inicio contains p.title %}{% assign destaques = destaques | push: p %}{% endunless %}{% endfor -%}
+{%- assign qtd_proj = destaques.size -%}
+{%- assign recentes = "" | split: "" -%}
+{%- for ti in t.producoes_inicio %}{% assign pr = site.producoes | where: "title", ti | first %}{% if pr %}{% assign recentes = recentes | push: pr %}{% endif %}{% endfor -%}
+{%- assign todas_prod = site.producoes | sort: "ano" | reverse -%}
+{%- for r in todas_prod %}{% unless t.producoes_inicio contains r.title %}{% assign recentes = recentes | push: r %}{% endunless %}{% endfor -%}
+{%- assign qtd_prod = 5 -%}
 <div class="mod">
 
 <div class="mod-faixa mod-faixa-hero">
@@ -71,7 +64,7 @@ permalink: /
     <h2 id="h-destaques">{{ t.destaques_titulo | escape }}</h2>
     <a class="botao-peq" href="{{ '/projetos/' | relative_url }}">Ver todos</a>
   </div>
-  <ul class="cartoes"{% if sortear_proj %} data-sorteio-cartoes="3"{% endif %}>
+  <ul class="cartoes" data-sorteio-cartoes="3" data-fixos="{{ fixos_proj }}">
     {%- for p in destaques limit: qtd_proj %}
     {% include projeto-item.html projeto=p %}
     {%- endfor %}
