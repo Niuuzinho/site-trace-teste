@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+{%- assign ui = site.data.textos.interface -%}
 {%- assign titulo_base = page.par | default: page.title -%}
 {%- assign versao_pp = nil -%}
 {%- if page.par %}{% assign versao_pp = site.projetos | where: "title", page.par | first %}{% endif -%}
@@ -10,7 +11,7 @@ layout: default
 {% include topo.html titulo=page.title subtitulo=page.subtitulo pai="Projetos" pai_url="/projetos/" chips=chips %}
 <div class="container pagina-corpo">
   {%- if versao_pp or versao_lla %}
-  <nav class="versao-troca" aria-label="Versão do texto desta página"><a href="{{ url_pp | relative_url }}"{% unless page.par %} aria-current="page"{% endunless %}>Português padrão</a><a href="{{ url_lla | relative_url }}"{% if page.par %} aria-current="page"{% endif %}>Linguagem literária acessível</a></nav>
+  <nav class="versao-troca" aria-label="{{ ui.projetos.versao_texto }}"><a href="{{ url_pp | relative_url }}"{% unless page.par %} aria-current="page"{% endunless %}>{{ ui.projetos.pp }}</a><a href="{{ url_lla | relative_url }}"{% if page.par %} aria-current="page"{% endif %}>{{ ui.projetos.lla }}</a></nav>
   {%- endif %}
   <div class="com-ficha prod-pagina proj-pagina">
     <figure class="projeto-capa">
@@ -19,33 +20,33 @@ layout: default
     <div class="proj-lateral">
       <aside class="ficha-card ficha-prod" aria-labelledby="h-ficha">
         <div class="ficha-topo">
-          <div class="ficha-titulos"><h2 id="h-ficha">Ficha do projeto</h2><p class="ficha-tipo"><span class="so-leitor">Situação: </span>{{ page.situacao }}</p></div>
-          <p class="ficha-ano"><span class="so-leitor">Ano </span>{{ page.ano }}</p>
+          <div class="ficha-titulos"><h2 id="h-ficha">{{ ui.projetos.ficha }}</h2><p class="ficha-tipo"><span class="so-leitor">{{ ui.projetos.situacao }}: </span>{{ page.situacao }}</p></div>
+          <p class="ficha-ano"><span class="so-leitor">{{ ui.geral.ano }} </span>{{ page.ano }}</p>
         </div>
         <dl class="ficha">
-          <div><dt>Temas</dt><dd><ul class="temas">{% for t in page.temas %}<li>{{ t }}</li>{% endfor %}</ul></dd></div>
+          <div><dt>{{ ui.projetos.temas }}</dt><dd><ul class="temas">{% for t in page.temas %}<li>{{ t }}</li>{% endfor %}</ul></dd></div>
           {%- assign fx = page.ficha -%}
           {%- assign gc = page.guarda_chuva | default: versao_pp.guarda_chuva -%}
-          {%- if gc and gc != '' %}{% assign gc_p = site.projetos | where: "title", gc | first %}<div><dt>Faz parte de</dt><dd>{% if gc_p %}<a href="{{ gc_p.url | relative_url }}">{{ gc }}</a>{% else %}{{ gc }}{% endif %}</dd></div>{% endif %}
-          {%- if fx.coordenacao and fx.coordenacao != '' %}<div><dt>Coordenação</dt><dd>{{ fx.coordenacao }}</dd></div>{% endif %}
-          {%- if fx.parceria and fx.parceria != '' %}<div><dt>Parceria</dt><dd>{{ fx.parceria }}</dd></div>{% endif %}
-          {%- if fx.financiamento and fx.financiamento != '' %}<div><dt>Financiamento</dt><dd>{{ fx.financiamento }}</dd></div>{% endif %}
-          {%- if fx.formato and fx.formato != '' %}<div><dt>Formato</dt><dd>{{ fx.formato }}</dd></div>{% endif %}
-          {%- if fx.publico and fx.publico != '' %}<div><dt>Público de interesse</dt><dd>{{ fx.publico }}</dd></div>{% endif %}
-          {%- if fx.objetivo and fx.objetivo != '' %}<div><dt>Objetivo</dt><dd>{{ fx.objetivo }}</dd></div>{% endif %}
-          {%- if fx.recorte and fx.recorte != '' %}<div><dt>Recorte</dt><dd>{{ fx.recorte }}</dd></div>{% endif %}
-          {%- if fx.aplicacao and fx.aplicacao != '' %}<div><dt>Aplicação</dt><dd>{{ fx.aplicacao }}</dd></div>{% endif %}
-          {%- if fx.outras and fx.outras != '' %}<div><dt>Outras informações</dt><dd>{{ fx.outras | newline_to_br }}</dd></div>{% endif %}
+          {%- if gc and gc != '' %}{% assign gc_p = site.projetos | where: "title", gc | first %}<div><dt>{{ ui.projetos.faz_parte }}</dt><dd>{% if gc_p %}<a href="{{ gc_p.url | relative_url }}">{{ gc }}</a>{% else %}{{ gc }}{% endif %}</dd></div>{% endif %}
+          {%- if fx.coordenacao and fx.coordenacao != '' %}<div><dt>{{ ui.projetos.coordenacao }}</dt><dd>{{ fx.coordenacao }}</dd></div>{% endif %}
+          {%- if fx.parceria and fx.parceria != '' %}<div><dt>{{ ui.projetos.parceria }}</dt><dd>{{ fx.parceria }}</dd></div>{% endif %}
+          {%- if fx.financiamento and fx.financiamento != '' %}<div><dt>{{ ui.projetos.financiamento }}</dt><dd>{{ fx.financiamento }}</dd></div>{% endif %}
+          {%- if fx.formato and fx.formato != '' %}<div><dt>{{ ui.projetos.formato }}</dt><dd>{{ fx.formato }}</dd></div>{% endif %}
+          {%- if fx.publico and fx.publico != '' %}<div><dt>{{ ui.projetos.publico }}</dt><dd>{{ fx.publico }}</dd></div>{% endif %}
+          {%- if fx.objetivo and fx.objetivo != '' %}<div><dt>{{ ui.projetos.objetivo }}</dt><dd>{{ fx.objetivo }}</dd></div>{% endif %}
+          {%- if fx.recorte and fx.recorte != '' %}<div><dt>{{ ui.projetos.recorte }}</dt><dd>{{ fx.recorte }}</dd></div>{% endif %}
+          {%- if fx.aplicacao and fx.aplicacao != '' %}<div><dt>{{ ui.projetos.aplicacao }}</dt><dd>{{ fx.aplicacao }}</dd></div>{% endif %}
+          {%- if fx.outras and fx.outras != '' %}<div><dt>{{ ui.projetos.outras }}</dt><dd>{{ fx.outras | newline_to_br }}</dd></div>{% endif %}
         </dl>
         {%- if page.pdf and page.pdf != '' %}
-        {%- if page.par %}{% assign nome_pdf = "Linguagem literária acessível" %}{% elsif versao_lla %}{% assign nome_pdf = "Português padrão" %}{% else %}{% assign nome_pdf = "" %}{% endif %}
-        <div class="ficha-rodape"><a class="botao" href="{{ page.pdf | relative_url }}" target="_blank" rel="noopener" data-pdf>Baixar PDF{% if nome_pdf != "" %}<span class="so-leitor"> ({{ nome_pdf }})</span>{% endif %}<span class="so-leitor" data-pdf-dica> (abre em outra guia)</span></a></div>
+        {%- if page.par %}{% assign nome_pdf = ui.projetos.lla %}{% elsif versao_lla %}{% assign nome_pdf = ui.projetos.pp %}{% else %}{% assign nome_pdf = "" %}{% endif %}
+        <div class="ficha-rodape"><a class="botao" href="{{ page.pdf | relative_url }}" target="_blank" rel="noopener" data-pdf>{{ ui.geral.baixar_pdf }}{% if nome_pdf != "" %}<span class="so-leitor"> ({{ nome_pdf }})</span>{% endif %}<span class="so-leitor" data-pdf-dica> {{ ui.geral.outra_guia }}</span></a></div>
         {%- endif %}
       </aside>
     </div>
     <div class="proj-principal">
       <section class="resumo proj-sobre" aria-labelledby="h-sobre">
-        <h2 id="h-sobre">Sobre o projeto</h2>
+        <h2 id="h-sobre">{{ ui.projetos.sobre }}</h2>
         <div class="resumo-texto">
         {{ content }}
         </div>
@@ -66,7 +67,7 @@ layout: default
       {%- if page.galeria and page.galeria.size > 0 %}
       <section class="sec-larga sec-galeria" aria-labelledby="h-galeria">
         <details class="sec-exp" open>
-          <summary><h2 id="h-galeria">Galeria</h2></summary>
+          <summary><h2 id="h-galeria">{{ ui.projetos.galeria }}</h2></summary>
           {% include galeria.html itens=page.galeria rotulo="Galeria de imagens do projeto" %}
         </details>
       </section>
@@ -74,14 +75,14 @@ layout: default
       {%- if page.video and page.video != '' %}
       <section class="sec-larga sec-video" aria-labelledby="h-video">
         <details class="sec-exp" open>
-          <summary><h2 id="h-video">Vídeo</h2></summary>
+          <summary><h2 id="h-video">{{ ui.projetos.video }}</h2></summary>
           {% include video.html id=page.video titulo=page.title %}
         </details>
       </section>
       {%- endif %}
       {%- if page.equipe and page.equipe.size > 0 %}
       <section class="sec-larga sec-equipe" aria-labelledby="h-equipe">
-        <h2 id="h-equipe">Equipe e manutenção</h2>
+        <h2 id="h-equipe">{{ ui.projetos.equipe }}</h2>
         <ul class="equipe">
           {%- for e in page.equipe %}
           <li>

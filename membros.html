@@ -4,6 +4,7 @@ title: Membros
 tema: membros
 permalink: /membros/
 ---
+{%- assign ui = site.data.textos.interface -%}
 {%- assign t = site.data.textos.membros -%}
 {%- assign orientacao = site.data.membros | where: "categoria", "orientacao" -%}
 {%- assign equipe = site.data.membros | where: "categoria", "membros" -%}
@@ -25,7 +26,7 @@ permalink: /membros/
         <div class="destaque-texto">
           <h3>{{ pessoa.nome }}</h3>
           <p class="funcao"><span class="etiqueta-funcao">{{ pessoa.funcao }}</span></p>
-          <p class="areas"><span class="areas-rotulo">Áreas de atuação</span>{{ pessoa.areas }}</p>
+          <p class="areas"><span class="areas-rotulo">{{ ui.membros.areas }}</span>{{ pessoa.areas }}</p>
           {%- if pessoa.bio %}<p class="bio">{{ pessoa.bio }}</p>{% endif %}
           {% include contatos-pessoa.html pessoa=pessoa rotulos=true %}
         </div>
@@ -72,18 +73,18 @@ permalink: /membros/
     </div>
   </div>
   <div class="perfil-corpo" data-perfil-listas></div>
-  <button class="btn-x" type="button" data-perfil-fechar aria-label="Fechar" title="Fechar"></button>
+  <button class="btn-x" type="button" data-perfil-fechar aria-label="{{ ui.geral.fechar }}" title="{{ ui.geral.fechar }}"></button>
 </dialog>
 <dialog class="dialogo" data-dialogo-email aria-labelledby="dlg-email-titulo">
   <div class="dialogo-int">
-    <button class="btn-x" type="button" data-dlg-fechar autofocus aria-label="Fechar" title="Fechar"></button>
-    <h2 id="dlg-email-titulo">E-mail</h2>
+    <button class="btn-x" type="button" data-dlg-fechar autofocus aria-label="{{ ui.geral.fechar }}" title="{{ ui.geral.fechar }}"></button>
+    <h2 id="dlg-email-titulo">{{ ui.geral.email }}</h2>
     <p class="dialogo-nome" data-dlg-nome></p>
     <p class="dialogo-email" data-dlg-email></p>
     <p class="aviso-form" role="status" aria-live="polite" data-dlg-aviso></p>
     <div class="acoes">
-      <button class="botao" type="button" data-dlg-copiar>Copiar e-mail</button>
-      <a class="botao-sec" href="#" data-dlg-abrir>Escrever e-mail</a>
+      <button class="botao" type="button" data-dlg-copiar>{{ ui.membros.copiar_email }}</button>
+      <a class="botao-sec" href="#" data-dlg-abrir>{{ ui.membros.escrever_email }}</a>
     </div>
   </div>
 </dialog>

@@ -1,3 +1,4 @@
+{%- assign ui = site.data.textos.interface -%}
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: 'pt-BR' }}">
 <head>
@@ -7,7 +8,7 @@
 {%- if page.collection == 'projetos' -%}{%- assign tema = 'projetos' -%}{%- elsif page.collection == 'producoes' -%}{%- assign tema = 'producoes' -%}{%- elsif page.collection == 'noticias' -%}{%- assign tema = 'noticias' -%}{%- endif -%}
 <body data-tema="{{ tema }}">
 {% include icones.html %}
-<a class="pular" href="#conteudo">Pular para o conteúdo principal</a>
+<a class="pular" href="#conteudo">{{ ui.geral.pular }}</a>
 {% include header.html %}
 <main id="conteudo" tabindex="-1">
 {{ content }}

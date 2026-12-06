@@ -1,0 +1,145 @@
+# Textos fixos da interface (botões, rótulos, avisos). Editável pelo painel (Pages CMS).
+geral:
+  pular: Pular para o conteúdo principal
+  logo_alt: TrAce, Tradução e Acessibilidade. Ir para a página inicial
+  menu: Menu
+  nav_principal: Navegação principal
+  todos_projetos: Todos os projetos
+  busca_rapida: Busca rápida
+  buscar_acervo: Buscar no acervo
+  buscar: Buscar
+  acessibilidade: Acessibilidade
+  fechar: Fechar
+  outra_guia: (abre em outra guia)
+  voltar_topo: Voltar ao topo
+  ano: Ano
+  voce_esta_em: Você está em
+  inicio: Início
+  ir_contato: Ir para Contato
+  baixar_pdf: Baixar PDF
+  ver_todas: Ver todas
+  ver_todos: Ver todos
+  email: E-mail
+  as_noticias: as notícias
+painel:
+  titulo: Leitura e acessibilidade
+  intro: Você pode ajustar o texto, o contraste e o movimento da interface conforme sua preferência.
+  tamanho: Tamanho do texto
+  diminuir: Diminuir o texto
+  aumentar: Aumentar o texto
+  escuro: Tema escuro
+  escuro_ajuda: Troca o fundo claro por um fundo escuro, mais confortável em ambientes com pouca luz.
+  fonte: Fonte de leitura
+  fonte_ajuda: Troca para uma fonte mais aberta e mais fácil de diferenciar letra por letra.
+  contraste: Mais contraste
+  contraste_ajuda: Aumenta o contraste entre fundo, texto e botões.
+  espaco: Leitura confortável
+  espaco_ajuda: Aumenta o espaçamento do texto e deixa a leitura mais respirada.
+  movimento: Menos movimento
+  movimento_ajuda: Reduz transições e pequenos movimentos visuais da interface.
+  restaurar: Restaurar
+rodape:
+  redes: Redes sociais do grupo
+  arquivo_projetos: Arquivo geral de projetos
+  producoes: Produções
+  noticias: Notícias
+  equipe: Equipe
+  contato: Contato
+carrossel:
+  nome: Carrossel
+  slides: Slides (use as setas do teclado para trocar)
+  de: de
+  anterior: Anterior
+  proximo: Próximo
+  ir_slide: Ir para o slide
+membros:
+  ver_perfil: Ver projetos e produções
+  areas: Áreas de atuação
+  copiar_email: Copiar e-mail
+  escrever_email: Escrever e-mail
+galeria:
+  ampliar: Ampliar imagem
+  ampliada: Imagem ampliada
+  anterior: Anterior
+  proxima: Próxima
+producoes:
+  ler: Ler produção
+  resumo: Resumo
+  palavras: Palavras-chave
+  ficha: Ficha bibliográfica
+  projeto: Projeto relacionado
+  autoria: Autoria
+  como_citar: Como citar
+  copiar: Copiar citação
+  formatos_ajuda: 'Para Zotero, Mendeley e EndNote:'
+  bibtex: Baixar BibTeX
+  ris: Baixar RIS
+projetos:
+  conhecer: Conhecer o projeto
+  versao_texto: Versão do texto desta página
+  pp: Português padrão
+  lla: Linguagem literária acessível
+  ficha: Ficha do projeto
+  situacao: Situação
+  faz_parte: Faz parte de
+  coordenacao: Coordenação
+  parceria: Parceria
+  financiamento: Financiamento
+  formato: Formato
+  publico: Público de interesse
+  objetivo: Objetivo
+  recorte: Recorte
+  aplicacao: Aplicação
+  outras: Outras informações
+  temas: Temas
+  sobre: Sobre o projeto
+  galeria: Galeria
+  video: Vídeo
+  equipe: Equipe e manutenção
+  versoes: Versões do projeto
+  e_versao: é a versão em
+video:
+  carregar: Carregar vídeo
+  assistir: Assistir no YouTube
+  aviso: O vídeo só é carregado do YouTube depois que você clicar no botão.
+noticias:
+  ver_todas: Ver todas as notícias
+sobre:
+  fale: Fale com a gente
+  pagina_contato: Página de contato
+inicio:
+  ultimas: Últimas notícias
+filtros:
+  proj_nome: Filtros de projetos
+  proj_titulo: Filtrar projetos
+  proj_ajuda: Use a busca e os filtros abaixo para explorar o acervo.
+  proj_dica: Título, tema ou palavra-chave
+  proj_status: Status do projeto
+  proj_temas: Temas e formatos
+  limpar: Limpar filtros
+  proj_lista: Lista de projetos
+  proj_vazio: Nenhum projeto corresponde aos filtros atuais.
+  prod_nome: Filtros de produções
+  prod_titulo: Filtrar produções
+  prod_ajuda: Use a busca e as opções abaixo para navegar pelo acervo.
+  prod_dica: Título, projeto ou palavra-chave
+  prod_tipo: Tipo
+  prod_lista: Lista de produções
+  prod_vazio: Nenhuma produção corresponde aos filtros atuais.
+  not_nome: Filtros de notícias
+  not_titulo: Filtrar notícias
+  not_ajuda: Use a busca e as opções abaixo para encontrar notícias.
+  not_dica: Título ou assunto
+  not_categoria: Categoria
+  not_mes: Mês
+  not_lista: Lista de notícias
+  not_vazio: Nenhuma notícia corresponde aos filtros atuais.
+contato:
+  nome: Nome
+  assunto: Assunto
+  escolha_assunto: Escolha um assunto
+  mensagem: Mensagem
+  enviar: Enviar
+busca:
+  nome: Buscar em todo o acervo
+  rotulo: Buscar projetos e produções

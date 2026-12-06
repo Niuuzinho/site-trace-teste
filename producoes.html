@@ -4,6 +4,7 @@ title: Produções
 tema: producoes
 permalink: /producoes/
 ---
+{%- assign ui = site.data.textos.interface -%}
 {%- assign t = site.data.textos.producoes -%}
 {%- assign producoes = site.producoes | sort: "ano" | reverse -%}
 {%- assign tipos = producoes | map: "tipo" | uniq | sort -%}
@@ -11,38 +12,38 @@ permalink: /producoes/
 {% include topo.html titulo=t.titulo lead=t.apresentacao %}
 <div class="container pagina-corpo">
   <div class="com-filtros" data-filtravel data-unidade="produção(ões) exibida(s).">
-    <aside class="filtros so-js" aria-label="Filtros de produções">
+    <aside class="filtros so-js" aria-label="{{ ui.filtros.prod_nome }}">
       <details class="filtros-det" open>
-        <summary>Filtrar produções</summary>
+        <summary>{{ ui.filtros.prod_titulo }}</summary>
         <div class="filtros-corpo">
-        <p>Use a busca e as opções abaixo para navegar pelo acervo.</p>
-        <label class="campo" for="busca-lista">Buscar</label>
-        <input id="busca-lista" type="search" data-busca placeholder="Título, projeto ou palavra-chave" autocomplete="off">
+        <p>{{ ui.filtros.prod_ajuda }}</p>
+        <label class="campo" for="busca-lista">{{ ui.geral.buscar }}</label>
+        <input id="busca-lista" type="search" data-busca placeholder="{{ ui.filtros.prod_dica }}" autocomplete="off">
         <fieldset>
-          <legend>Tipo</legend>
+          <legend>{{ ui.filtros.prod_tipo }}</legend>
           {%- for t in tipos %}
           <label class="opcao"><input type="checkbox" data-grupo="tipo" value="{{ t | slugify }}"><span>{{ t }} <span class="opcao-n">({{ producoes | where: "tipo", t | size }})</span></span></label>
           {%- endfor %}
         </fieldset>
         <fieldset>
-          <legend>Ano</legend>
+          <legend>{{ ui.geral.ano }}</legend>
           {%- for a in anos %}
           <label class="opcao"><input type="checkbox" data-grupo="ano" value="{{ a }}"><span>{{ a }} <span class="opcao-n">({{ producoes | where: "ano", a | size }})</span></span></label>
           {%- endfor %}
         </fieldset>
-        <button class="botao-peq" type="button" data-limpar>Limpar filtros</button>
+        <button class="botao-peq" type="button" data-limpar>{{ ui.filtros.limpar }}</button>
         </div>
       </details>
     </aside>
     <div class="principal">
       <p class="contagem" role="status" aria-live="polite" data-contagem></p>
-      <h2 class="so-leitor">Lista de produções</h2>
+      <h2 class="so-leitor">{{ ui.filtros.prod_lista }}</h2>
       <ul class="cartoes">
         {%- for r in producoes %}
         {% include producao-item.html producao=r filtravel=true %}
         {%- endfor %}
       </ul>
-      <p class="vazio" data-vazio hidden>Nenhuma produção corresponde aos filtros atuais.</p>
+      <p class="vazio" data-vazio hidden>{{ ui.filtros.prod_vazio }}</p>
     </div>
   </div>
 </div>

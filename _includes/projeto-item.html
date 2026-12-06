@@ -1,3 +1,4 @@
+{%- assign ui = site.data.textos.interface -%}
 {%- comment -%}
   Cartão de projeto usado na página inicial e na lista de projetos.
   Parâmetros: projeto (obrigatório), filtravel=true (só na lista com filtros).
@@ -15,9 +16,9 @@
     {%- if selo != "" %}<button class="selo-versao selo-{{ selo | downcase }}" type="button" popovertarget="info-versao">{{ selo }}<span class="so-leitor">, versão em {{ selo_nome }}. Abrir explicação das versões</span></button>{% endif %}</div>
   <div class="cartao-corpo">
     <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
-    <ul class="meta"><li class="meta-ano"><span class="so-leitor">Ano </span>{{ p.ano }}</li><li class="meta-sit">{{ p.situacao }}</li></ul>
+    <ul class="meta"><li class="meta-ano"><span class="so-leitor">{{ ui.geral.ano }} </span>{{ p.ano }}</li><li class="meta-sit">{{ p.situacao }}</li></ul>
     <p>{{ p.resumo }}</p>
     <ul class="temas">{% for t in p.temas limit: 3 %}<li>{{ t }}</li>{% endfor %}</ul>
-    <p class="cartao-mais" aria-hidden="true">Conhecer o projeto <svg class="icone" focusable="false"><use href="#i-seta-dir"></use></svg></p>
+    <p class="cartao-mais" aria-hidden="true">{{ ui.projetos.conhecer }} <svg class="icone" focusable="false"><use href="#i-seta-dir"></use></svg></p>
   </div>
 </li>

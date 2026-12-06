@@ -1,3 +1,4 @@
+{%- assign ui = site.data.textos.interface -%}
 {%- comment -%}
   Botões "Baixar BibTeX" e "Baixar RIS" da ficha da produção. Funcionam sem JavaScript:
   o arquivo vai dentro do próprio link (data:). Usa os campos da produção (page): title, tipo, ano, autoria,
@@ -41,7 +42,7 @@ PY  - {{ page.ano }}{{ nl -}}
 ER  - {{ nl -}}
 {%- endcapture -%}
 <div class="citacao-formatos">
-  <p class="citacao-ajuda">Para Zotero, Mendeley e EndNote:</p>
-  <a class="botao-peq" href="data:application/x-bibtex;charset=utf-8,{{ bib | cgi_escape | replace: '+', '%20' }}" download="{{ cf_chave }}.bib">Baixar BibTeX</a>
-  <a class="botao-peq" href="data:application/x-research-info-systems;charset=utf-8,{{ ris | cgi_escape | replace: '+', '%20' }}" download="{{ cf_chave }}.ris">Baixar RIS</a>
+  <p class="citacao-ajuda">{{ ui.producoes.formatos_ajuda }}</p>
+  <a class="botao-peq" href="data:application/x-bibtex;charset=utf-8,{{ bib | cgi_escape | replace: '+', '%20' }}" download="{{ cf_chave }}.bib">{{ ui.producoes.bibtex }}</a>
+  <a class="botao-peq" href="data:application/x-research-info-systems;charset=utf-8,{{ ris | cgi_escape | replace: '+', '%20' }}" download="{{ cf_chave }}.ris">{{ ui.producoes.ris }}</a>
 </div>

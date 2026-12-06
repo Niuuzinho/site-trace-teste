@@ -4,6 +4,7 @@ tema: contato
 title: Contato
 permalink: /contato/
 ---
+{%- assign ui = site.data.textos.interface -%}
 {%- assign t = site.data.textos.contato -%}
 {%- assign acao = site.data.geral.formulario_url | default: '' -%}
 {% include topo.html titulo=t.titulo %}
@@ -18,7 +19,7 @@ permalink: /contato/
       {%- if ig != '' or mail != '' or local != '' %}
       <ul class="contato-canais">
         {%- if ig != '' %}
-        <li><a class="canal" href="{{ ig }}" target="_blank" rel="noopener noreferrer"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-instagram"></use></svg><span>Instagram</span><span class="so-leitor"> (abre em outra guia)</span></a></li>
+        <li><a class="canal" href="{{ ig }}" target="_blank" rel="noopener noreferrer"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-instagram"></use></svg><span>Instagram</span><span class="so-leitor"> {{ ui.geral.outra_guia }}</span></a></li>
         {%- endif %}
         {%- if mail != '' %}
         <li><a class="canal" href="mailto:{{ mail }}"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-email"></use></svg><span>{{ mail }}</span></a></li>
@@ -34,20 +35,20 @@ permalink: /contato/
       <input type="hidden" name="_subject" value="[Contato pelo site] - Nova mensagem" data-assunto-email>
       <div class="form-linha">
         <div>
-          <label for="nome">Nome</label>
+          <label for="nome">{{ ui.contato.nome }}</label>
           <input class="campo-texto" id="nome" name="nome" type="text" autocomplete="name" required>
         </div>
         <div>
-          <label for="email">E-mail</label>
+          <label for="email">{{ ui.geral.email }}</label>
           <input class="campo-texto" id="email" name="email" type="email" autocomplete="email" required>
         </div>
       </div>
       {%- assign assuntos = site.data.geral.contato.assuntos -%}
       {%- if assuntos and assuntos.size > 0 %}
       <div>
-        <label for="assunto">Assunto</label>
+        <label for="assunto">{{ ui.contato.assunto }}</label>
         <select class="campo-texto campo-select" id="assunto" name="assunto" required>
-          <option value="" selected disabled>Escolha um assunto</option>
+          <option value="" selected disabled>{{ ui.contato.escolha_assunto }}</option>
           {%- for a in assuntos %}
           <option value="{{ a | escape }}">{{ a }}</option>
           {%- endfor %}
@@ -55,12 +56,12 @@ permalink: /contato/
       </div>
       {%- endif %}
       <div>
-        <label for="mensagem">Mensagem</label>
+        <label for="mensagem">{{ ui.contato.mensagem }}</label>
         <textarea class="campo-area" id="mensagem" name="mensagem" rows="6" required></textarea>
         <p class="ajuda">{{ t.form_ajuda | escape }}</p>
       </div>
       <div>
-        <button class="botao" type="submit">Enviar</button>
+        <button class="botao" type="submit">{{ ui.contato.enviar }}</button>
       </div>
       <p class="aviso-form" role="status" aria-live="polite" data-aviso></p>
     </form>

@@ -2,6 +2,7 @@
 layout: default
 tema: noticias
 ---
+{%- assign ui = site.data.textos.interface -%}
 {% include topo.html titulo=page.title pai="Notícias" pai_url="/noticias/" %}
 <div class="container pagina-corpo">
   <article class="noticia-pagina">
@@ -10,6 +11,6 @@ tema: noticias
     <figure class="noticia-figura">{% include img.html nome=page.imagem alt=page.imagem_alt sizes="(min-width: 56em) 46rem, 100vw" eager=true %}</figure>
     {%- endif %}
     <div class="noticia-texto">{{ content }}</div>
-    <p class="noticia-volta"><a href="{{ '/noticias/' | relative_url }}">Ver todas as notícias</a></p>
+    <p class="noticia-volta"><a href="{{ '/noticias/' | relative_url }}">{{ ui.noticias.ver_todas }}</a></p>
   </article>
 </div>

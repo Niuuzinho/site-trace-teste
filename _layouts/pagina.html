@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+{%- assign ui = site.data.textos.interface -%}
 {%- if page.url == '/quem-somos/' -%}
 {%- assign qs = site.data.textos.quem_somos -%}
 {%- assign imagem = qs.imagem -%}{%- assign imagem_alt = qs.imagem_alt -%}
@@ -23,7 +24,7 @@ layout: default
   <div class="texto pagina-simples caixa">
     {{ corpo }}
     {%- if page.url == '/acessibilidade/' %}
-    <p><a class="botao" href="{{ '/contato/' | relative_url }}">Ir para Contato</a></p>
+    <p><a class="botao" href="{{ '/contato/' | relative_url }}">{{ ui.geral.ir_contato }}</a></p>
     {%- endif %}
   </div>
   {%- endif %}
@@ -56,7 +57,7 @@ layout: default
     <h2 id="h-apoio-pg">{{ site.data.geral.rodape.apoio_titulo | escape }}</h2>
     <ul>
       {%- for a in site.data.apoio %}
-      <li>{% if a.url and a.url != '' %}<a href="{{ a.url }}" target="_blank" rel="noopener noreferrer">{% include img.html nome=a.imagem alt=a.nome sizes="10rem" %}<span class="so-leitor"> (abre em outra guia)</span></a>{% else %}{% include img.html nome=a.imagem alt=a.nome sizes="10rem" %}{% endif %}</li>
+      <li>{% if a.url and a.url != '' %}<a href="{{ a.url }}" target="_blank" rel="noopener noreferrer">{% include img.html nome=a.imagem alt=a.nome sizes="10rem" %}<span class="so-leitor"> {{ ui.geral.outra_guia }}</span></a>{% else %}{% include img.html nome=a.imagem alt=a.nome sizes="10rem" %}{% endif %}</li>
       {%- endfor %}
     </ul>
   </section>
@@ -70,11 +71,11 @@ layout: default
     <ul class="encontre-lista">
       <li><a href="{{ ig }}" target="_blank" rel="noopener noreferrer">
         <span class="encontre-icone" aria-hidden="true"><svg class="icone" focusable="false"><use href="#i-instagram"></use></svg></span>
-        <span class="encontre-texto"><strong>Instagram</strong><span>@{{ ig_nome }}</span><span class="so-leitor"> (abre em outra guia)</span></span>
+        <span class="encontre-texto"><strong>Instagram</strong><span>@{{ ig_nome }}</span><span class="so-leitor"> {{ ui.geral.outra_guia }}</span></span>
       </a></li>
       <li><a href="{{ '/contato/' | relative_url }}">
         <span class="encontre-icone" aria-hidden="true"><svg class="icone" focusable="false"><use href="#i-email"></use></svg></span>
-        <span class="encontre-texto"><strong>Fale com a gente</strong><span>Página de contato</span></span>
+        <span class="encontre-texto"><strong>{{ ui.sobre.fale }}</strong><span>{{ ui.sobre.pagina_contato }}</span></span>
       </a></li>
     </ul>
   </section>

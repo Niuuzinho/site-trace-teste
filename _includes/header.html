@@ -1,11 +1,12 @@
+{%- assign ui = site.data.textos.interface -%}
 <header class="cabecalho" id="topo">
   <div class="cabecalho-int">
     <a class="marca" href="{{ '/' | relative_url }}">
-      {% include img.html nome="logo/trace-logo" alt="TrAce, Tradução e Acessibilidade. Ir para a página inicial" sizes="160px" eager=true %}
+      {% include img.html nome="logo/trace-logo" alt=ui.geral.logo_alt sizes="160px" eager=true %}
     </a>
-    <button class="nav-botao" type="button" data-nav-botao aria-controls="menu-principal" aria-expanded="false">Menu</button>
+    <button class="nav-botao" type="button" data-nav-botao aria-controls="menu-principal" aria-expanded="false">{{ ui.geral.menu }}</button>
     <div class="menu-bloco" id="menu-principal" data-nav>
-    <nav aria-label="Navegação principal">
+    <nav aria-label="{{ ui.geral.nav_principal }}">
       <ul class="nav-lista">
         {%- for item in site.data.navegacao -%}
         {%- assign aqui = '' -%}
@@ -38,7 +39,7 @@
           {%- elsif item.auto == 'projetos' %}
           {%- assign sub_projetos = site.projetos | where_exp: "p", "p.par == nil" | sort_natural: "title" %}
           <ul class="submenu" id="sub-{{ forloop.index }}">
-            <li class="tema-projetos"><a href="{{ '/projetos/' | relative_url }}"{% if page.url == '/projetos/' %} aria-current="page"{% endif %}>Todos os projetos</a></li>
+            <li class="tema-projetos"><a href="{{ '/projetos/' | relative_url }}"{% if page.url == '/projetos/' %} aria-current="page"{% endif %}>{{ ui.geral.todos_projetos }}</a></li>
             {%- for p in sub_projetos %}
             <li class="tema-projetos"><a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.title }}</a></li>
             {%- endfor %}
@@ -48,31 +49,31 @@
         {%- endfor %}
       </ul>
     </nav>
-    <form class="busca-topo" role="search" aria-label="Busca rápida" action="{{ '/busca/' | relative_url }}" method="get">
-      <label class="so-leitor" for="busca-topo">Buscar no acervo</label>
-      <input id="busca-topo" name="q" type="search" placeholder="Buscar" enterkeyhint="search" autocomplete="off">
-      <button type="submit"><span class="so-leitor">Buscar</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.5 4.5a6 6 0 1 0 3.78 10.66l4.28 4.28 1.44-1.44-4.28-4.28A6 6 0 0 0 10.5 4.5Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg></button>
+    <form class="busca-topo" role="search" aria-label="{{ ui.geral.busca_rapida }}" action="{{ '/busca/' | relative_url }}" method="get">
+      <label class="so-leitor" for="busca-topo">{{ ui.geral.buscar_acervo }}</label>
+      <input id="busca-topo" name="q" type="search" placeholder="{{ ui.geral.buscar }}" enterkeyhint="search" autocomplete="off">
+      <button type="submit"><span class="so-leitor">{{ ui.geral.buscar }}</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.5 4.5a6 6 0 1 0 3.78 10.66l4.28 4.28 1.44-1.44-4.28-4.28A6 6 0 0 0 10.5 4.5Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg></button>
     </form>
     </div>
-    <button class="acess-botao so-js" type="button" data-acess-botao aria-expanded="false" aria-controls="painel-acess">Acessibilidade</button>
+    <button class="acess-botao so-js" type="button" data-acess-botao aria-expanded="false" aria-controls="painel-acess">{{ ui.geral.acessibilidade }}</button>
   </div>
   <div class="painel" id="painel-acess" role="region" aria-labelledby="painel-acess-titulo" hidden>
-    <button class="btn-x" type="button" data-acess-fechar aria-label="Fechar" title="Fechar"></button>
-    <h2 id="painel-acess-titulo">Leitura e acessibilidade</h2>
-    <p>Você pode ajustar o texto, o contraste e o movimento da interface conforme sua preferência.</p>
-    <div class="painel-linha" role="group" aria-label="Tamanho do texto">
-      <strong>Tamanho do texto</strong>
-      <button class="botao-peq" type="button" data-acess-menos aria-label="Diminuir o texto">A−</button>
+    <button class="btn-x" type="button" data-acess-fechar aria-label="{{ ui.geral.fechar }}" title="{{ ui.geral.fechar }}"></button>
+    <h2 id="painel-acess-titulo">{{ ui.painel.titulo }}</h2>
+    <p>{{ ui.painel.intro }}</p>
+    <div class="painel-linha" role="group" aria-label="{{ ui.painel.tamanho }}">
+      <strong>{{ ui.painel.tamanho }}</strong>
+      <button class="botao-peq" type="button" data-acess-menos aria-label="{{ ui.painel.diminuir }}">A−</button>
       <span class="painel-valor" data-acess-valor aria-live="polite">100%</span>
-      <button class="botao-peq" type="button" data-acess-mais aria-label="Aumentar o texto">A+</button>
+      <button class="botao-peq" type="button" data-acess-mais aria-label="{{ ui.painel.aumentar }}">A+</button>
     </div>
-    <label class="opcao"><input type="checkbox" data-opcao="escuro"><span><span class="opcao-nome">Tema escuro</span><span class="ajuda">Troca o fundo claro por um fundo escuro, mais confortável em ambientes com pouca luz.</span></span></label>
-    <label class="opcao"><input type="checkbox" data-opcao="fonte"><span><span class="opcao-nome">Fonte de leitura</span><span class="ajuda">Troca para uma fonte mais aberta e mais fácil de diferenciar letra por letra.</span></span></label>
-    <label class="opcao"><input type="checkbox" data-opcao="contraste"><span><span class="opcao-nome">Mais contraste</span><span class="ajuda">Aumenta o contraste entre fundo, texto e botões.</span></span></label>
-    <label class="opcao"><input type="checkbox" data-opcao="espaco"><span><span class="opcao-nome">Leitura confortável</span><span class="ajuda">Aumenta o espaçamento do texto e deixa a leitura mais respirada.</span></span></label>
-    <label class="opcao"><input type="checkbox" data-opcao="movimento"><span><span class="opcao-nome">Menos movimento</span><span class="ajuda">Reduz transições e pequenos movimentos visuais da interface.</span></span></label>
+    <label class="opcao"><input type="checkbox" data-opcao="escuro"><span><span class="opcao-nome">{{ ui.painel.escuro }}</span><span class="ajuda">{{ ui.painel.escuro_ajuda }}</span></span></label>
+    <label class="opcao"><input type="checkbox" data-opcao="fonte"><span><span class="opcao-nome">{{ ui.painel.fonte }}</span><span class="ajuda">{{ ui.painel.fonte_ajuda }}</span></span></label>
+    <label class="opcao"><input type="checkbox" data-opcao="contraste"><span><span class="opcao-nome">{{ ui.painel.contraste }}</span><span class="ajuda">{{ ui.painel.contraste_ajuda }}</span></span></label>
+    <label class="opcao"><input type="checkbox" data-opcao="espaco"><span><span class="opcao-nome">{{ ui.painel.espaco }}</span><span class="ajuda">{{ ui.painel.espaco_ajuda }}</span></span></label>
+    <label class="opcao"><input type="checkbox" data-opcao="movimento"><span><span class="opcao-nome">{{ ui.painel.movimento }}</span><span class="ajuda">{{ ui.painel.movimento_ajuda }}</span></span></label>
     <div class="painel-acoes">
-      <button class="botao-peq" type="button" data-acess-restaurar>Restaurar</button>
+      <button class="botao-peq" type="button" data-acess-restaurar>{{ ui.painel.restaurar }}</button>
     </div>
   </div>
 </header>
