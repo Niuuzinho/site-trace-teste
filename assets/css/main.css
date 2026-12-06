@@ -604,7 +604,7 @@ button[disabled] { opacity: 0.5; cursor: not-allowed; }
 
 /* Filtros */
 .com-filtros { display: grid; gap: var(--e4); }
-@media (min-width: 56em) { .com-filtros { grid-template-columns: 17rem minmax(0, 1fr); gap: var(--e5); align-items: start; } .com-filtros > .filtros { position: sticky; top: calc(var(--altura-cabecalho) + 1rem); } }
+@media (min-width: 56em) { .com-filtros { grid-template-columns: 17rem minmax(0, 1fr); gap: var(--e5); align-items: start; } }
 .filtros { padding: var(--e4) var(--e4) var(--e5); }
 .filtros-det > summary { cursor: pointer; font: 700 1.1rem/1.3 var(--fonte-titulo); color: var(--t-tinta); }
 .filtros-det[open] > summary { margin-bottom: var(--e3); }
@@ -1473,7 +1473,6 @@ html[data-contraste="alto"] .selo-versao::after { background: #000; color: #fff;
 /* Contraste: a forma clara atrás do texto branco dos topos coloridos fica bem suave (texto ≥ 4,5:1 em todos os temas) */
 .cartao-ref .cartao-topo::before, .ficha-topo::before { opacity: 0.06; }
 /* Filtros fixos: se forem mais altos que a tela, rolam por dentro (assim o foco do teclado sempre chega a todos os controles) */
-@media (min-width: 56em) { .com-filtros > .filtros { max-height: calc(100vh - var(--altura-cabecalho) - 2rem); overflow-y: auto; overscroll-behavior: contain; } }
 @media (min-width: 56em) { .ficha-card { max-height: calc(100vh - var(--altura-cabecalho) - 2rem); overflow-y: auto; } }
 
 /* ==========================================================================
@@ -3142,3 +3141,6 @@ html body [data-sorteio-cartoes="3"] > li:nth-child(n+4) { display: none !import
 .citacao-formatos { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e2); margin-top: var(--e3); }
 .citacao-formatos .citacao-ajuda { flex: 1 0 100%; margin: 0; font-size: 0.85rem; }
 .citacao .citacao-formatos .botao-peq { margin-top: 0; display: inline-block; }
+
+/* Filtros fixos na posição da página (não acompanham a rolagem, sem barra interna) */
+html .com-filtros > .filtros { position: static; max-height: none; overflow: visible; }
