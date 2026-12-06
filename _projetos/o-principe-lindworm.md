@@ -9,6 +9,7 @@ temas:
 - livro multiformato
 - audiodescrição
 - leitura fácil
+guarda_chuva: Projeto Era Uma Vez
 ordem: 1
 imagem: projetos/lindworm-capa
 capa: projetos/lindworm-banner

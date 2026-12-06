@@ -25,6 +25,8 @@ layout: default
         <dl class="ficha">
           <div><dt>Temas</dt><dd><ul class="temas">{% for t in page.temas %}<li>{{ t }}</li>{% endfor %}</ul></dd></div>
           {%- assign fx = page.ficha -%}
+          {%- assign gc = page.guarda_chuva | default: versao_pp.guarda_chuva -%}
+          {%- if gc and gc != '' %}{% assign gc_p = site.projetos | where: "title", gc | first %}<div><dt>Faz parte de</dt><dd>{% if gc_p %}<a href="{{ gc_p.url | relative_url }}">{{ gc }}</a>{% else %}{{ gc }}{% endif %}</dd></div>{% endif %}
           {%- if fx.coordenacao and fx.coordenacao != '' %}<div><dt>Coordenação</dt><dd>{{ fx.coordenacao }}</dd></div>{% endif %}
           {%- if fx.parceria and fx.parceria != '' %}<div><dt>Parceria</dt><dd>{{ fx.parceria }}</dd></div>{% endif %}
           {%- if fx.financiamento and fx.financiamento != '' %}<div><dt>Financiamento</dt><dd>{{ fx.financiamento }}</dd></div>{% endif %}
@@ -50,6 +52,17 @@ layout: default
       </section>
     </div>
     <div class="bloco-b">
+      {%- assign filhos_gc = site.projetos | where_exp: "p", "p.par == nil" | where: "guarda_chuva", page.title | sort: "ordem" -%}
+      {%- if filhos_gc.size > 0 %}
+      <section class="sec-larga sec-filhos" aria-labelledby="h-filhos">
+        <h2 id="h-filhos">{{ site.data.textos.projetos.filhos_titulo | default: "Projetos que fazem parte deste" | escape }}</h2>
+        <ul class="cartoes">
+          {%- for f in filhos_gc %}
+          {% include projeto-item.html projeto=f %}
+          {%- endfor %}
+        </ul>
+      </section>
+      {%- endif %}
       {%- if page.galeria and page.galeria.size > 0 %}
       <section class="sec-larga sec-galeria" aria-labelledby="h-galeria">
         <details class="sec-exp" open>

@@ -151,6 +151,18 @@
     });
   }
 
+  /* 2c. Submenus internos (guarda-chuva > livros > versões) */
+  function iniciarSubmenusInternos() {
+    todos('[data-sub-int-botao]').forEach(function (botao) {
+      var li = botao.parentNode;
+      botao.addEventListener('click', function () {
+        var abrir = !li.classList.contains('aberto');
+        li.classList.toggle('aberto', abrir);
+        botao.setAttribute('aria-expanded', String(abrir));
+      });
+    });
+  }
+
   /* 3. Busca e filtros nas listas ------------------------------------------- */
   function iniciarFiltros(bloco) {
     var itens = todos('[data-item]', bloco);
@@ -581,6 +593,7 @@
     iniciarPainelAcessibilidade();
     iniciarMenu();
     iniciarSubmenus();
+    iniciarSubmenusInternos();
     todos('[data-filtravel]').forEach(iniciarFiltros);
     todos('details.filtros-det').forEach(function (d) { if (window.matchMedia('(max-width: 55.99em)').matches) d.removeAttribute('open'); });
     todos('[data-galeria]').forEach(iniciarGaleria);

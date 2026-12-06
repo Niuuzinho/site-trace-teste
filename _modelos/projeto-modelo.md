@@ -40,6 +40,10 @@ ordem: 5
 
 # Na página inicial aparecem os primeiros projetos da lista (pela "ordem"). Não precisa marcar nada.
 
+# Faz parte de um projeto guarda-chuva (ex.: um livro do Projeto Era Uma Vez)? Escreva o nome EXATAMENTE
+# igual ao do projeto guarda-chuva. Se não for o caso, APAGUE a linha.
+# guarda_chuva: Projeto Era Uma Vez
+
 # Imagens: só o nome, SEM tamanho e SEM ".webp" (exemplo: projetos/meu-projeto-capa).
 # Elas precisam ter sido preparadas antes: peça ajuda para gerar os tamanhos.
 imagem: projetos/nome-da-imagem-do-cartao
