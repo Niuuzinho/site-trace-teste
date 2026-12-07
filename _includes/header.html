@@ -54,6 +54,10 @@
               <ul class="subsubmenu" id="subsub-{{ forloop.index }}">
                 {%- for f in filhos_menu %}
                 <li class="tema-projetos"><a href="{{ f.url | relative_url }}"{% if page.url == f.url %} aria-current="page"{% endif %}>{{ f.title }}</a></li>
+                {%- assign versoes = site.projetos | where: "par", f.title | sort_natural: "title" %}
+                {%- for v in versoes %}
+                <li class="tema-projetos"><a href="{{ v.url | relative_url }}"{% if page.url == v.url %} aria-current="page"{% endif %}>{{ v.title }}</a></li>
+                {%- endfor %}
                 {%- endfor %}
               </ul>
             </li>
