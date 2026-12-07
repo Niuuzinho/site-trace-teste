@@ -1,17 +1,19 @@
 ---
 layout: projeto
 title: Site do TrAce
-subtitulo: Desenvolvimento e acessibilidade do portal
-resumo: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum vitae nisi non justo gravida placerat at sed orci.
 ano: 2026
 situacao: Em andamento
 temas:
 - site
 - acessibilidade
 - web
-imagem: banners/trace-site
-capa: banners/trace-site
-capa_alt: Banner do site do TrAce.
+cartao:
+  resumo: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum vitae nisi non justo gravida placerat at sed orci.
+  imagem: banners/trace-site
+topo:
+  subtitulo: Desenvolvimento e acessibilidade do portal
+  capa: banners/trace-site
+  capa_alt: Banner do site do TrAce.
 ficha:
   coordenacao: ''
   parceria: ''
@@ -32,7 +34,8 @@ galeria:
 - imagem: banners/conheca-projetos
   alt: Banner alternativo usado na homepage do projeto.
   legenda: Legenda placeholder 3
-pdf: /assets/docs/placeholder-projeto.pdf
+midia:
+  pdf: /assets/docs/placeholder-projeto.pdf
 equipe:
 - nome: Elaine Alves Soares
   texto: Texto placeholder sobre a participação desta pessoa no projeto.

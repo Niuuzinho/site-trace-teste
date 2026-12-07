@@ -17,12 +17,6 @@ layout: projeto
 # exatamente, no campo "projeto:")
 title: Nome do projeto
 
-# Frase que aparece embaixo do título na página
-subtitulo: Uma frase curta sobre o projeto
-
-# Resumo curto, usado no cartão da lista
-resumo: Resumo curto do projeto.
-
 # Ano (número) ou texto, como "Em breve"
 ano: 2026
 
@@ -41,11 +35,18 @@ temas:
 # igual ao do projeto guarda-chuva. Se não for o caso, APAGUE a linha.
 # guarda_chuva: Projeto Era Uma Vez
 
+# Cartão do projeto (lista, página inicial e busca): resumo curto e imagem.
 # Imagens: só o nome, SEM tamanho e SEM ".webp" (exemplo: projetos/meu-projeto-capa).
 # Elas precisam ter sido preparadas antes: peça ajuda para gerar os tamanhos.
-imagem: projetos/nome-da-imagem-do-cartao
-capa: projetos/nome-da-imagem-do-banner
-capa_alt: Descreva em uma frase o que aparece na imagem do banner.
+cartao:
+  resumo: Resumo curto do projeto.
+  imagem: projetos/nome-da-imagem-do-cartao
+
+# Topo da página do projeto: frase embaixo do título e imagem do banner.
+topo:
+  subtitulo: Uma frase curta sobre o projeto
+  capa: projetos/nome-da-imagem-do-banner
+  capa_alt: Descreva em uma frase o que aparece na imagem do banner.
 
 # Ficha do projeto: os campos são sempre os mesmos. O que ficar vazio ("") some da página.
 ficha:
@@ -65,12 +66,12 @@ galeria:
   alt: Descreva a foto para quem não consegue ver.
   legenda: Legenda da foto 1
 
-# Vídeo do YouTube: só o código (o que vem depois de "v=" no endereço).
-# Se não tiver vídeo, APAGUE esta linha (a seção some sozinha).
-video: codigoDoVideo
-
-# PDF do projeto. Se não tiver, APAGUE esta linha.
-pdf: /assets/docs/nome-do-arquivo.pdf
+# Vídeo e PDF. Vídeo: só o código do YouTube (o que vem depois de "v=" no endereço).
+# Se não tiver vídeo, APAGUE a linha "video" (a seção some sozinha). Se não tiver PDF, APAGUE a linha "pdf".
+# Se não tiver nenhum dos dois, APAGUE todo este bloco "midia:".
+midia:
+  video: codigoDoVideo
+  pdf: /assets/docs/nome-do-arquivo.pdf
 
 # Equipe do projeto. Se não tiver, APAGUE todo este bloco "equipe:".
 equipe:

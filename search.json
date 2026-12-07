@@ -10,7 +10,7 @@ permalink: /search.json
     "url": {{ d.url | relative_url | jsonify }},
     "tipo": {% if d.collection == 'projetos' %}"Projeto"{% elsif d.collection == 'noticias' %}"Notícia"{% else %}{{ d.tipo | jsonify }}{% endif %},
     "ano": {% if d.collection == 'noticias' %}{{ d.date | date: '%Y' | jsonify }}{% else %}{{ d.ano | jsonify }}{% endif %},
-    "resumo": {{ d.resumo | jsonify }},
+    "resumo": {% if d.collection == 'projetos' %}{{ d.cartao.resumo | jsonify }}{% else %}{{ d.resumo | jsonify }}{% endif %},
     "projeto": {{ d.projeto | jsonify }},
     "temas": {% if d.collection == 'projetos' %}{{ d.temas | jsonify }}{% elsif d.collection == 'noticias' %}[]{% else %}{{ d.palavras_chave | jsonify }}{% endif %}
   }{% unless forloop.last %},{% endunless %}

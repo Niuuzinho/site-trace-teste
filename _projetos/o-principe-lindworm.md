@@ -1,18 +1,19 @@
 ---
 layout: projeto
 title: O Príncipe Lindworm (versão PP)
-subtitulo: Era uma vez numa terra muito distante
-resumo: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. yeeeeeeeeeeeeeehaw
 ano: '2026'
 situacao: Em andamento
 temas:
 - livro multiformato
 - audiodescrição
 - leitura fácil
-guarda_chuva: Projeto Era Uma Vez
-imagem: projetos/lindworm-capa
-capa: projetos/lindworm-banner
-capa_alt: Banner ilustrado do projeto O Príncipe Lindworm, com céu em tons de azul, vitral central e serpente verde enrolada ao redor do título.
+cartao:
+  resumo: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. yeeeeeeeeeeeeeehaw
+  imagem: projetos/lindworm-capa
+topo:
+  subtitulo: Era uma vez numa terra muito distante
+  capa: projetos/lindworm-banner
+  capa_alt: Banner ilustrado do projeto O Príncipe Lindworm, com céu em tons de azul, vitral central e serpente verde enrolada ao redor do título.
 ficha:
   coordenacao: ''
   parceria: Grupo PRO.SOM
@@ -49,5 +50,6 @@ equipe:
   texto: Texto placeholder sobre a participação desta pessoa no projeto.
   foto: placeholders/c
   alt: Foto placeholder de integrante da equipe do projeto.
+guarda_chuva: Projeto Era Uma Vez
 ---
 Neste projeto desenvolvido em conjunto com o grupo PRO.SOM (Tradução, Processo de Criação e Mídias Sonoras) nós visamos publicar, gratuitamente, um livro multiformato impresso. Dentro desse livro haverá um QR code que vai levar a um videolivro com recursos como narração, AD, legendas LSE e janela de Libras, de modo a atender o vasto grupo de pessoas com dificuldade para acessar material impresso tradicional, como, por exemplo, pessoas com dislexia ou com algum tipo de deficiência. O Prince Lindworm é um conto do século XIX é originalmente norueguês e não possui direitos autorais. O conto foi traduzido para o inglês por Svend Grundtvig e nós traduzimos para o português. Porém, a história conta com duas versões: enquanto uma tradução está mais próxima do texto-fonte, a outra tradução foi adaptada para o formato de Leitura Fácil (Easy Read).

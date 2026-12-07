@@ -1,17 +1,19 @@
 ---
 layout: projeto
 title: AD de Libras
-subtitulo: Pesquisa aplicada em acessibilidade linguística
-resumo: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
 ano: 2024
 situacao: Em andamento
 temas:
 - Libras
 - audiodescrição
 - pesquisa
-imagem: projetos/ad-libras-capa
-capa: projetos/ad-libras-banner
-capa_alt: Imagem ilustrativa do projeto AD de Libras.
+cartao:
+  resumo: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+  imagem: projetos/ad-libras-capa
+topo:
+  subtitulo: Pesquisa aplicada em acessibilidade linguística
+  capa: projetos/ad-libras-banner
+  capa_alt: Imagem ilustrativa do projeto AD de Libras.
 ficha:
   coordenacao: ''
   parceria: ''
@@ -35,8 +37,9 @@ galeria:
 - imagem: projetos/ad-libras-capa
   alt: Banner do projeto AD de Libras na listagem institucional.
   legenda: Legenda placeholder 4
-video: tgbNymZ7vqY
-pdf: /assets/docs/placeholder-projeto.pdf
+midia:
+  video: tgbNymZ7vqY
+  pdf: /assets/docs/placeholder-projeto.pdf
 equipe:
 - nome: Elaine Alves Soares
   texto: Texto placeholder sobre a participação desta pessoa no projeto.

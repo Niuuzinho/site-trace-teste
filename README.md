@@ -57,7 +57,7 @@ O passo a passo completo, para o repositório `site-trace-teste`, está em **TUT
 
 **Contato dos membros:** os ícones de e-mail, Lattes e LinkedIn aparecem só quando o campo está preenchido em `_data/membros.yml`. O ícone de e-mail abre uma janelinha com o endereço, o botão "Copiar e-mail" e o botão "Escrever e-mail" (que abre o programa de e-mail); sem JavaScript, ele abre o programa de e-mail direto.
 
-**Vídeo do projeto:** o campo `video` recebe só o código do YouTube (o que vem depois de `v=`). Apague a linha para esconder a seção.
+**Vídeo do projeto:** o campo `video` (dentro do bloco `midia`) recebe só o código do YouTube (o que vem depois de `v=`). Apague a linha para esconder a seção.
 
 ## Editar por um painel visual (sem mexer em código)
 
@@ -108,7 +108,7 @@ Para mostrar logos de instituições que apoiam o grupo, edite `_data/apoio.yml`
 
 
 ### Download dos livros (duas versões)
-Cada versão do livro tem a sua própria página. No arquivo de cada uma, use `pdf: /assets/docs/nome-do-arquivo.pdf` (o PDF em português padrão no arquivo normal, e o PDF em linguagem literária acessível no arquivo da versão LLA). O botão "Baixar PDF" aparece sozinho na ficha de cada versão.
+Cada versão do livro tem a sua própria página. No arquivo de cada uma, use `pdf: /assets/docs/nome-do-arquivo.pdf` dentro do bloco `midia:` (o PDF em português padrão no arquivo normal, e o PDF em linguagem literária acessível no arquivo da versão LLA). O botão "Baixar PDF" aparece sozinho na ficha de cada versão.
 
 ### Versão "Linguagem literária acessível" de um projeto
 Para um projeto ter as duas versões (Português padrão e Linguagem literária acessível), copie o arquivo do projeto em `_projetos/`, dê outro nome (por exemplo `nome-lla.md`) e, no começo do arquivo copiado: troque o `title` para "Nome do projeto (versão LLA)", acrescente `par: Nome do projeto` (exatamente o título da versão em português padrão) e `permalink: /projetos/nome-do-projeto/lla/`. Na lista de Projetos as duas versões aparecem como dois cartões, com um selinho PP ou LLA. Depois troque os textos pelos da versão LLA. Os dois botões "Português padrão | Linguagem literária acessível" aparecem sozinhos nas duas páginas.

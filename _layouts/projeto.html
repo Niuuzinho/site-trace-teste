@@ -8,14 +8,14 @@ layout: default
 {%- assign versao_lla = site.projetos | where: "par", page.title | first -%}
 {%- if page.par %}{% assign url_pp = versao_pp.url %}{% assign url_lla = page.url %}{% else %}{% assign url_pp = page.url %}{% assign url_lla = versao_lla.url %}{% endif -%}
 {%- capture chips -%}<li class="chip-forte">{{ page.ano }}</li><li>{{ page.situacao }}</li>{%- endcapture -%}
-{% include topo.html titulo=page.title subtitulo=page.subtitulo pai="Projetos" pai_url="/projetos/" chips=chips %}
+{% include topo.html titulo=page.title subtitulo=page.topo.subtitulo pai="Projetos" pai_url="/projetos/" chips=chips %}
 <div class="container pagina-corpo">
   {%- if versao_pp or versao_lla %}
   <nav class="versao-troca" aria-label="{{ ui.projetos.versao_texto }}"><a href="{{ url_pp | relative_url }}"{% unless page.par %} aria-current="page"{% endunless %}>{{ ui.projetos.pp }}</a><a href="{{ url_lla | relative_url }}"{% if page.par %} aria-current="page"{% endif %}>{{ ui.projetos.lla }}</a></nav>
   {%- endif %}
   <div class="com-ficha prod-pagina proj-pagina">
     <figure class="projeto-capa">
-      {% include img.html nome=page.capa alt=page.capa_alt sizes="(min-width: 74rem) 70rem, 100vw" eager=true %}
+      {% include img.html nome=page.topo.capa alt=page.topo.capa_alt sizes="(min-width: 74rem) 70rem, 100vw" eager=true %}
     </figure>
     <div class="proj-lateral">
       <aside class="ficha-card ficha-prod" aria-labelledby="h-ficha">
@@ -38,9 +38,9 @@ layout: default
           {%- if fx.aplicacao and fx.aplicacao != '' %}<div><dt>{{ ui.projetos.aplicacao }}</dt><dd>{{ fx.aplicacao }}</dd></div>{% endif %}
           {%- if fx.outras and fx.outras != '' %}<div><dt>{{ ui.projetos.outras }}</dt><dd>{{ fx.outras | newline_to_br }}</dd></div>{% endif %}
         </dl>
-        {%- if page.pdf and page.pdf != '' %}
+        {%- if page.midia.pdf and page.midia.pdf != '' %}
         {%- if page.par %}{% assign nome_pdf = ui.projetos.lla %}{% elsif versao_lla %}{% assign nome_pdf = ui.projetos.pp %}{% else %}{% assign nome_pdf = "" %}{% endif %}
-        <div class="ficha-rodape"><a class="botao" href="{{ page.pdf | relative_url }}" target="_blank" rel="noopener" data-pdf>{{ ui.geral.baixar_pdf }}{% if nome_pdf != "" %}<span class="so-leitor"> ({{ nome_pdf }})</span>{% endif %}<span class="so-leitor" data-pdf-dica> {{ ui.geral.outra_guia }}</span></a></div>
+        <div class="ficha-rodape"><a class="botao" href="{{ page.midia.pdf | relative_url }}" target="_blank" rel="noopener" data-pdf>{{ ui.geral.baixar_pdf }}{% if nome_pdf != "" %}<span class="so-leitor"> ({{ nome_pdf }})</span>{% endif %}<span class="so-leitor" data-pdf-dica> {{ ui.geral.outra_guia }}</span></a></div>
         {%- endif %}
       </aside>
     </div>
@@ -72,11 +72,11 @@ layout: default
         </details>
       </section>
       {%- endif %}
-      {%- if page.video and page.video != '' %}
+      {%- if page.midia.video and page.midia.video != '' %}
       <section class="sec-larga sec-video" aria-labelledby="h-video">
         <details class="sec-exp" open>
           <summary><h2 id="h-video">{{ ui.projetos.video }}</h2></summary>
-          {% include video.html id=page.video titulo=page.title %}
+          {% include video.html id=page.midia.video titulo=page.title %}
         </details>
       </section>
       {%- endif %}

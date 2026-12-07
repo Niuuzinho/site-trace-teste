@@ -1,17 +1,19 @@
 ---
 layout: projeto
 title: O Príncipe Lindworm (versão LLA)
-subtitulo: Era uma vez numa terra muito distante
-resumo: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
 ano: 2024
 situacao: Em andamento
 temas:
 - livro multiformato
 - audiodescrição
 - leitura fácil
-imagem: projetos/lindworm-capa
-capa: projetos/lindworm-banner
-capa_alt: Banner ilustrado do projeto O Príncipe Lindworm, com céu em tons de azul, vitral central e serpente verde enrolada ao redor do título.
+cartao:
+  resumo: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+  imagem: projetos/lindworm-capa
+topo:
+  subtitulo: Era uma vez numa terra muito distante
+  capa: projetos/lindworm-banner
+  capa_alt: Banner ilustrado do projeto O Príncipe Lindworm, com céu em tons de azul, vitral central e serpente verde enrolada ao redor do título.
 ficha:
   coordenacao: ''
   parceria: Grupo PRO.SOM
@@ -35,8 +37,9 @@ galeria:
 - imagem: banners/conheca-projetos
   alt: Banner institucional do TrAce convidando visitantes a conhecer os projetos.
   legenda: Legenda placeholder 4
-video: tgbNymZ7vqY
-pdf: /assets/docs/placeholder-projeto.pdf
+midia:
+  video: tgbNymZ7vqY
+  pdf: /assets/docs/placeholder-projeto.pdf
 equipe:
 - nome: Integrante placeholder 1
   texto: Texto placeholder sobre a participação desta pessoa no projeto.

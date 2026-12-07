@@ -1,17 +1,18 @@
 ---
 layout: projeto
 title: Livro 2
-subtitulo: Projeto em preparação
-resumo: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
 ano: Em breve
 situacao: Em andamento
 temas:
 - livro
 - acervo
-guarda_chuva: Projeto Era Uma Vez
-imagem: placeholders/livro2
-capa: placeholders/livro2
-capa_alt: Imagem placeholder de livro para projeto futuro.
+cartao:
+  resumo: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+  imagem: placeholders/livro2
+topo:
+  subtitulo: Projeto em preparação
+  capa: placeholders/livro2
+  capa_alt: Imagem placeholder de livro para projeto futuro.
 ficha:
   coordenacao: ''
   parceria: ''
@@ -34,7 +35,8 @@ galeria:
 - imagem: placeholders/livro
   alt: Imagem placeholder adicional para materiais do projeto.
   legenda: Legenda placeholder 3
-pdf: /assets/docs/placeholder-projeto.pdf
+midia:
+  pdf: /assets/docs/placeholder-projeto.pdf
 equipe:
 - nome: Elaine Alves Soares
   texto: Texto placeholder sobre a participação desta pessoa no projeto.
@@ -48,5 +50,6 @@ equipe:
   texto: Texto placeholder sobre a participação desta pessoa no projeto.
   foto: placeholders/c
   alt: Foto placeholder de integrante da equipe do projeto.
+guarda_chuva: Projeto Era Uma Vez
 ---
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed laoreet fermentum est, eget aliquam dolor varius ac. Maecenas finibus sem et massa efficitur, ut condimentum lorem interdum.
