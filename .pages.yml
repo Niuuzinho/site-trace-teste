@@ -150,6 +150,7 @@ content:
               - { name: subtitulo, label: "Frase de apoio (abaixo do nome)", type: string, description: "Aparece em amarelo, abaixo do nome, na faixa do topo da página do projeto." }
               - { name: capa, label: "Imagem do topo da página do projeto", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] }, description: "Aparece como banner largo (cortado em formato panorâmico) no alto da página do projeto, abaixo da faixa colorida." }
               - { name: capa_alt, label: "Descrição da imagem do topo (para quem não enxerga)", type: text, description: "Não aparece na tela: é lida por leitores de tela." }
+          - { name: body, label: "Texto da seção 'Sobre o projeto'", type: rich-text, description: "Aparece na página do projeto, abaixo do banner, na caixa à esquerda da ficha." }
           - name: ficha
             label: "Ficha do projeto (o que ficar vazio some)"
             description: "É o quadro azul ao lado do texto, na página do projeto. Cada campo vazio some da ficha."
@@ -190,7 +191,6 @@ content:
               - { name: texto, label: "O que a pessoa fez no projeto", type: text, description: "Aparece no cartão da pessoa, na seção Equipe." }
               - { name: foto, label: "Foto da pessoa", type: image, options: { media: imagens, path: imagens-novas/membros, extensions: [jpg, jpeg, png, webp] } }
               - { name: alt, label: "Descrição da foto (para quem não enxerga)", type: text }
-          - { name: body, label: "Texto da seção 'Sobre o projeto'", type: rich-text, description: "Aparece na página do projeto, abaixo do banner, na caixa à esquerda da ficha." }
           - { name: par, label: "Avançado: versão LLA, de qual projeto? (só se esta página for a versão LLA)", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title }, description: "Escolha o projeto original. Nos outros projetos, deixe vazio." }
           - { name: guarda_chuva, label: "Avançado: faz parte de qual projeto guarda-chuva? (opcional)", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title }, description: "Ex.: um livro que faz parte do Projeto Era Uma Vez. A página do guarda-chuva mostra os livros dele. Nas versões LLA, deixe vazio." }
           - { name: permalink, label: "Avançado: endereço da página (só versões LLA)", type: string, hidden: true }
