@@ -3331,3 +3331,36 @@ html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .sec-eq
 html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .sec-equipe .equipe .equipe-texto { align-items: center; justify-items: center; gap: 0.35rem; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .sec-equipe .equipe h3 { font-size: 1.05rem; }
 html[data-contraste="alto"] .sec-equipe .equipe .eq-funcao { background: var(--tinta); color: var(--papel); border: 2px solid var(--tinta); }
+
+/* Navbar: busca vira lupa que abre ao clicar (só no computador, com JavaScript) */
+.idioma { display: none; }
+@media (min-width: 64em) {
+  .cabecalho-int { position: relative; }
+  .js .busca-topo { position: static; flex: none; min-width: 0; }
+  .js .busca-topo button { border-radius: 999px; min-width: 2.75rem; width: 2.75rem; }
+  .js .busca-topo input { display: none; }
+  .js .busca-topo.aberta input {
+    display: block; position: absolute; z-index: 30;
+    top: calc(100% - 0.4rem); right: var(--e3, 1rem); width: min(22rem, 60vw);
+    border: 2px solid var(--borda); border-radius: 999px;
+    box-shadow: 0 0.6rem 1.6rem rgba(0, 0, 0, 0.18);
+  }
+  .idioma {
+    display: inline-flex; order: 4; flex: none; margin-left: 0.5rem;
+    border: 2px solid var(--borda); border-radius: 999px; overflow: hidden;
+    font-weight: 700; font-size: 0.9rem;
+  }
+  .idioma a {
+    display: flex; align-items: center; justify-content: center;
+    min-width: 2.5rem; min-height: 2.5rem; padding: 0 0.4rem;
+    color: var(--tinta); text-decoration: none;
+  }
+  .idioma a:hover { background: var(--papel-2); text-decoration: underline; }
+  .idioma a[aria-current="true"] { background: var(--tinta); color: var(--papel); }
+}
+@media (max-width: 63.99em) {
+  .idioma { display: inline-flex; order: 3; border: 2px solid var(--borda); border-radius: 999px; overflow: hidden; font-weight: 700; }
+  .idioma a { min-width: 2.5rem; min-height: 2.5rem; display: flex; align-items: center; justify-content: center; color: var(--tinta); text-decoration: none; }
+  .idioma a[aria-current="true"] { background: var(--tinta); color: var(--papel); }
+}
+html[data-contraste="alto"] .idioma a[aria-current="true"] { outline: 2px solid var(--papel); outline-offset: -4px; }

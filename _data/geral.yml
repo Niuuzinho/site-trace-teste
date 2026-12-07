@@ -22,3 +22,6 @@ rodape:
   apoio_titulo: Apoio
 
 # Conferido em 07/12 (10)
+
+# Seletor PT | EN no cabeçalho. Deixe false até as páginas em inglês existirem.
+seletor_idioma: false

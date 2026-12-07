@@ -626,11 +626,31 @@
     doc.body.appendChild(b);
   }
 
+  function iniciarBuscaTopo() {
+    var form = doc.querySelector('.busca-topo');
+    if (!form) return;
+    var campo = form.querySelector('input');
+    var botao = form.querySelector('button');
+    var mq = window.matchMedia('(min-width: 64em)');
+    function abrir() { form.classList.add('aberta'); botao.setAttribute('aria-expanded', 'true'); campo.focus(); }
+    function fechar(devolverFoco) { form.classList.remove('aberta'); botao.setAttribute('aria-expanded', 'false'); if (devolverFoco) botao.focus(); }
+    botao.setAttribute('aria-expanded', 'false');
+    botao.addEventListener('click', function (e) {
+      if (!mq.matches) return;
+      if (!form.classList.contains('aberta')) { e.preventDefault(); abrir(); }
+      else if (campo.value.trim() === '') { e.preventDefault(); fechar(true); }
+    });
+    form.addEventListener('keydown', function (e) { if (e.key === 'Escape' && form.classList.contains('aberta')) { e.preventDefault(); fechar(true); } });
+    doc.addEventListener('click', function (e) { if (form.classList.contains('aberta') && !form.contains(e.target)) fechar(false); });
+    form.addEventListener('focusout', function (e) { if (form.classList.contains('aberta') && e.relatedTarget && !form.contains(e.relatedTarget)) fechar(false); });
+  }
+
   function iniciar() {
     iniciarPaleta();
     iniciarPainelAcessibilidade();
     iniciarMenu();
     iniciarSubmenus();
+    iniciarBuscaTopo();
     todos('[data-filtravel]').forEach(iniciarFiltros);
     todos('details.filtros-det').forEach(function (d) { if (window.matchMedia('(max-width: 55.99em)').matches) d.removeAttribute('open'); });
     todos('[data-galeria]').forEach(iniciarGaleria);

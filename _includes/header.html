@@ -78,6 +78,12 @@
     </form>
     </div>
     <button class="acess-botao so-js" type="button" data-acess-botao aria-expanded="false" aria-controls="painel-acess">{{ ui.geral.acessibilidade }}</button>
+    {%- if site.data.geral.seletor_idioma %}
+    <div class="idioma" role="group" aria-label="Idioma / Language">
+      <a href="{{ page.url | relative_url }}" lang="pt-BR" aria-current="true">PT</a>
+      <a href="{{ '/en/' | relative_url }}" lang="en" hreflang="en">EN</a>
+    </div>
+    {%- endif %}
   </div>
   <div class="painel" id="painel-acess" role="region" aria-labelledby="painel-acess-titulo" hidden>
     <button class="btn-x" type="button" data-acess-fechar aria-label="{{ ui.geral.fechar }}" title="{{ ui.geral.fechar }}"></button>
