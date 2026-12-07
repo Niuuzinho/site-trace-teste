@@ -38,7 +38,7 @@
 
   /* cores de cada página: f = botões e bordas · i = texto e links · s = fundo suave · b = faixa do topo */
   --f-inicio: #0b7b78; --i-inicio: #05403f; --s-inicio: #e7f2f2; --b-inicio: #7fbab9;
-  --f-sobre: #b0356f; --i-sobre: #6b1b43; --s-sobre: #fbeef4; --b-sobre: #df9dbc;
+  --f-sobre: #2d7d4c; --i-sobre: #1a4b2e; --s-sobre: #ecf7f0; --b-sobre: #95c6a8;
   --f-membros: #2d7d4c; --i-membros: #1a4b2e; --s-membros: #ecf7f0; --b-membros: #95c6a8;
   --f-projetos: #1f63c7; --i-projetos: #0f2f6b; --s-projetos: #eaf2fd; --b-projetos: #bcd5f7;
   --f-producoes: #7f5bb6; --i-producoes: #462f69; --s-producoes: #f2eff8; --b-producoes: #bba9d9;
@@ -72,7 +72,7 @@ html[data-escuro] {
   --fundo: #121f20; --fundo-2: #0f1a1b;
   --tinta: #eef4f3; --tinta-2: #c4d3d1; --linha: #33494b; --borda: #8fa7a5;
   --f-inicio: #1f7a78; --i-inicio: #a1f7f5; --s-inicio: #23393a; --b-inicio: #324f4f;
-  --f-sobre: #8a2a58; --i-sobre: #f5c2db; --s-sobre: #3a2630; --b-sobre: #5a3446;
+  --f-sobre: #297044; --i-sobre: #b4e4c7; --s-sobre: #263633; --b-sobre: #374a44;
   --f-membros: #297044; --i-membros: #b4e4c7; --s-membros: #263633; --b-membros: #374a44;
   --f-projetos: #1f63c7; --i-projetos: #bcd5ff; --s-projetos: #1f2d45; --b-projetos: #26416b;
   --f-producoes: #462f6a; --i-producoes: #c8b8e0; --s-producoes: #293037; --b-producoes: #3b404a;
@@ -84,8 +84,8 @@ html[data-escuro] {
 html[data-contraste="alto"] {
   --papel: #ffffff; --papel-2: #ffffff; --cartao: #ffffff; --cabecalho: #ffffff; --fundo: #ffffff; --fundo-2: #ffffff;
   --tinta: #000000; --tinta-2: #000000; --linha: #000000; --borda: #000000;
-  --f-inicio: #003f3d; --f-sobre: #6e1a40; --f-membros: #0f4a26; --f-projetos: #134a9e; --f-producoes: #42227f; --f-contato: #6b2c05;
-  --i-inicio: #002b2a; --i-sobre: #55102f; --i-membros: #0a3a1c; --i-projetos: #0a2a63; --i-producoes: #35106f; --i-contato: #5a2403;
+  --f-inicio: #003f3d; --f-sobre: #0f4a26; --f-membros: #0f4a26; --f-projetos: #134a9e; --f-producoes: #42227f; --f-contato: #6b2c05;
+  --i-inicio: #002b2a; --i-sobre: #0a3a1c; --i-membros: #0a3a1c; --i-projetos: #0a2a63; --i-producoes: #35106f; --i-contato: #5a2403;
   --s-inicio: #ffffff; --s-sobre: #ffffff; --s-membros: #ffffff; --s-projetos: #ffffff; --s-producoes: #ffffff; --s-contato: #ffffff;
   --b-inicio: #ffffff; --b-sobre: #ffffff; --b-membros: #ffffff; --b-projetos: #ffffff; --b-producoes: #ffffff; --b-contato: #ffffff;
   --f-noticias: #6e1a40; --i-noticias: #55102f; --s-noticias: #ffffff; --b-noticias: #ffffff;
@@ -93,8 +93,8 @@ html[data-contraste="alto"] {
 html[data-escuro][data-contraste="alto"] {
   --papel: #000000; --papel-2: #000000; --cartao: #000000; --cabecalho: #000000; --fundo: #000000; --fundo-2: #000000;
   --tinta: #ffffff; --tinta-2: #ffffff; --linha: #ffffff; --borda: #ffffff;
-  --f-inicio: #00403d; --f-sobre: #6e1a40; --f-membros: #0f4a26; --f-projetos: #134a9e; --f-producoes: #42227f; --f-contato: #6b2c05;
-  --i-inicio: #9ffcf8; --i-sobre: #ffd0e4; --i-membros: #b8f5cf; --i-projetos: #cfe0ff; --i-producoes: #dccbff; --i-contato: #ffd9bd;
+  --f-inicio: #00403d; --f-sobre: #0f4a26; --f-membros: #0f4a26; --f-projetos: #134a9e; --f-producoes: #42227f; --f-contato: #6b2c05;
+  --i-inicio: #9ffcf8; --i-sobre: #b8f5cf; --i-membros: #b8f5cf; --i-projetos: #cfe0ff; --i-producoes: #dccbff; --i-contato: #ffd9bd;
   --s-inicio: #000000; --s-sobre: #000000; --s-membros: #000000; --s-projetos: #000000; --s-producoes: #000000; --s-contato: #000000;
   --b-inicio: #000000; --b-sobre: #000000; --b-membros: #000000; --b-projetos: #000000; --b-producoes: #000000; --b-contato: #000000;
   --f-noticias: #6e1a40; --i-noticias: #ffd0e4; --s-noticias: #000000; --b-noticias: #000000;
@@ -106,7 +106,7 @@ html[data-escuro] .cabecalho {
   --papel: #ffffff; --papel-2: #f3f6f6; --cartao: #ffffff; --cabecalho: #ffffff;
   --tinta: #0d1b1c; --tinta-2: #2a3d3e; --linha: #b4c6c3; --borda: #5b6f6d;
   --f-inicio: #0b7b78; --i-inicio: #05403f; --s-inicio: #e7f2f2; --b-inicio: #7fbab9;
-  --f-sobre: #b0356f; --i-sobre: #6b1b43; --s-sobre: #fbeef4; --b-sobre: #df9dbc;
+  --f-sobre: #2d7d4c; --i-sobre: #1a4b2e; --s-sobre: #ecf7f0; --b-sobre: #95c6a8;
   --f-membros: #2d7d4c; --i-membros: #1a4b2e; --s-membros: #ecf7f0; --b-membros: #95c6a8;
   --f-projetos: #1f63c7; --i-projetos: #0f2f6b; --s-projetos: #eaf2fd; --b-projetos: #bcd5f7;
   --f-producoes: #7f5bb6; --i-producoes: #462f69; --s-producoes: #f2eff8; --b-producoes: #bba9d9;
@@ -124,8 +124,8 @@ html[data-escuro] body[data-tema="contato"] .cabecalho { --t-forte: var(--f-cont
 html[data-escuro][data-contraste="alto"] .cabecalho {
   --papel-2: #ffffff;
   --tinta-2: #000000; --tinta: #000000; --linha: #000000; --borda: #000000;
-  --f-inicio: #003f3d; --f-sobre: #6e1a40; --f-membros: #0f4a26; --f-projetos: #134a9e; --f-producoes: #42227f; --f-contato: #6b2c05;
-  --i-inicio: #002b2a; --i-sobre: #55102f; --i-membros: #0a3a1c; --i-projetos: #0a2a63; --i-producoes: #35106f; --i-contato: #5a2403;
+  --f-inicio: #003f3d; --f-sobre: #0f4a26; --f-membros: #0f4a26; --f-projetos: #134a9e; --f-producoes: #42227f; --f-contato: #6b2c05;
+  --i-inicio: #002b2a; --i-sobre: #0a3a1c; --i-membros: #0a3a1c; --i-projetos: #0a2a63; --i-producoes: #35106f; --i-contato: #5a2403;
   --s-inicio: #ffffff; --s-sobre: #ffffff; --s-membros: #ffffff; --s-projetos: #ffffff; --s-producoes: #ffffff; --s-contato: #ffffff;
   --b-inicio: #ffffff; --b-sobre: #ffffff; --b-membros: #ffffff; --b-projetos: #ffffff; --b-producoes: #ffffff; --b-contato: #ffffff;
   --f-noticias: #6e1a40; --i-noticias: #55102f; --s-noticias: #ffffff; --b-noticias: #ffffff;
@@ -2633,14 +2633,14 @@ html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-
 html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-icone { background: var(--banda); color: #fff; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-texto strong { color: #3b0f27; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-texto span { color: #5b2a42; }
-html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista a:hover { background: #efc4d8; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista a:hover { background: var(--b-sobre); }
 /* O símbolo do topo não pode herdar o recorte diagonal da faixa antiga */
 html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo::after,
 html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .faixa-titulo::after { clip-path: none; }
 /* Onde nos encontrar: botões na cor rosa suave da página (#fbeef4), ícone em vinho */
 html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista a { background: var(--s-sobre); border: 1px solid color-mix(in srgb, var(--f-sobre) 28%, #fff); }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-icone { background: transparent; color: var(--i-sobre); border-right: 1px solid color-mix(in srgb, var(--f-sobre) 22%, #fff); }
-html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista a:hover { background: #f4dce8; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista a:hover { background: var(--s-sobre); }
 
 /* ==========================================================================
    Membros, rodada 2
@@ -2680,8 +2680,8 @@ html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .destaqu
    ========================================================================== */
 /* Onde nos encontrar: quadrado do ícone rosa claro, resto branco */
 html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista a { background: #fff; border: 1px solid color-mix(in srgb, var(--f-sobre) 22%, #fff); }
-html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-icone { background: #faeef4; border-right: 0; }
-html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista a:hover { background: #faeef4; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-icone { background: var(--s-sobre); border-right: 0; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-lista a:hover { background: var(--s-sobre); }
 
 /* cor própria de cada seção (como na inicial) */
 html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] section.bloco:has(> #h-orientacao) { --sec: #1a4b2e; --sec-s: #e3f1e8; }
