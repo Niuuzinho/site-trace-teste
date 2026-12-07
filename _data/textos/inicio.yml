@@ -1,12 +1,12 @@
-# Página inicial. Editável pelo painel (Pages CMS).
 portal: Portal
 nome: TrAce
 subtitulo: Tradução, acessibilidade e pesquisa
-apresentacao: Reunimos projetos, pesquisas e produções voltados à ampliação do acesso à informação, à cultura e à leitura em formatos mais inclusivos.
+apresentacao: >-
+  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+  incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+  nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
 avisos_titulo: Avisos e novidades
 destaques_titulo: Projetos em destaque
 recentes_titulo: Produções recentes
 projetos_inicio: []
 producoes_inicio: []
-
-# Conferido em 07/12 (2)
