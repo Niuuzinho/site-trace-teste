@@ -3297,3 +3297,18 @@ html[data-escuro]:not([data-contraste]) .sec-filhos .cartao-proj, html[data-escu
 html[data-escuro]:not([data-contraste]) .sec-filhos .cartao-proj .cartao-corpo, html[data-escuro]:not([data-contraste]) .sec-filhos .cartao-proj .cartao-corpo p { background: transparent; color: var(--tinta); }
 html[data-escuro]:not([data-contraste]) .sec-filhos .cartao-proj h3 a { color: #fff; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .sec-filhos .cartoes { padding: 0; gap: var(--e5); }
+
+/* Notícias (lista): célula da seta igual à das outras listas (Produções e inicial): altura toda, divisória à esquerda, enche ao passar o mouse */
+body[data-tema="noticias"] .noticia-item { padding: 0; }
+body[data-tema="noticias"] .noticia-item .noticia-data { margin: var(--e4) 0 var(--e4) var(--e4); }
+body[data-tema="noticias"] .noticia-item .noticia-info { padding: var(--e4) 0; }
+body[data-tema="noticias"] .noticia-item .noticia-seta { align-self: stretch; justify-self: stretch; width: auto; height: auto; border: 0; border-left: 1px solid color-mix(in srgb, var(--f-noticias) 25%, #fff); background-size: 1.9rem auto; background-color: transparent; transition: background-color 0.15s ease; }
+body[data-tema="noticias"] .noticia-item { grid-template-columns: 4.75rem minmax(0, 1fr) 6rem; }
+@media (max-width: 39.99em) {
+  body[data-tema="noticias"] .noticia-item { grid-template-columns: 4rem minmax(0, 1fr); padding: var(--e3); }
+  body[data-tema="noticias"] .noticia-item .noticia-data { margin: 0; }
+  body[data-tema="noticias"] .noticia-item .noticia-info { padding: 0; }
+}
+html[data-escuro] body[data-tema="noticias"] .noticia-item .noticia-seta { filter: none; border-left-color: #3a4f52; background-color: transparent; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cpath d='M3 12h25M19 3l9 9-9 9' fill='none' stroke='%23f1b4c9' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+html[data-contraste] body[data-tema="noticias"] .noticia-item .noticia-seta { border-left: 2px solid var(--tinta); background-color: transparent; }
+@media (prefers-reduced-motion: reduce) { body[data-tema="noticias"] .noticia-item .noticia-seta { transition: none; } }
