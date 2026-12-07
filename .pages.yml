@@ -188,7 +188,7 @@ content:
             list: true
             fields:
               - { name: nome, label: "Nome da pessoa", type: string, description: "Aparece no cartão da equipe. Escreva igual ao nome em Membros, para o projeto aparecer no perfil dela." }
-              - { name: texto, label: "O que a pessoa fez no projeto", type: text, description: "Aparece no cartão da pessoa, na seção Equipe." }
+              - { name: funcao, label: "Função no projeto (etiqueta)", type: string, description: "Aparece como etiqueta colorida embaixo do nome, na seção Equipe. Palavra ou duas, por exemplo: Coordenação, Tradução, Audiodescrição. Vazio = a etiqueta some." }
               - { name: foto, label: "Foto da pessoa", type: image, options: { media: imagens, path: imagens-novas/membros, extensions: [jpg, jpeg, png, webp] } }
               - { name: alt, label: "Descrição da foto [para leitores de tela]", type: text }
           - { name: par, label: "Avançado: versão LLA, de qual projeto? (só se esta página for a versão LLA)", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title }, description: "Escolha o projeto original. Nos outros projetos, deixe vazio." }

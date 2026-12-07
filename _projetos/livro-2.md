@@ -39,15 +39,15 @@ midia:
   pdf: /assets/docs/placeholder-projeto.pdf
 equipe:
 - nome: Elaine Alves Soares
-  texto: Texto placeholder sobre a participação desta pessoa no projeto.
+  funcao: Função no projeto
   foto: placeholders/a
   alt: Foto placeholder de integrante da equipe do projeto.
 - nome: Integrante placeholder 2
-  texto: Texto placeholder sobre a participação desta pessoa no projeto.
+  funcao: Função no projeto
   foto: placeholders/b
   alt: Foto placeholder de integrante da equipe do projeto.
 - nome: Integrante placeholder 3
-  texto: Texto placeholder sobre a participação desta pessoa no projeto.
+  funcao: Função no projeto
   foto: placeholders/c
   alt: Foto placeholder de integrante da equipe do projeto.
 guarda_chuva: Projeto Era Uma Vez

@@ -87,7 +87,7 @@ layout: default
           {%- for e in page.equipe %}
           <li>
             <div class="equipe-foto">{% include img.html nome=e.foto alt=e.alt sizes="(min-width: 48em) 16rem, 90vw" %}</div>
-            <div class="equipe-texto"><h3>{{ e.nome }}</h3><p>{{ e.texto }}</p></div>
+            <div class="equipe-texto"><h3>{{ e.nome }}</h3>{%- if e.funcao and e.funcao != '' %}<p class="eq-funcao">{{ e.funcao }}</p>{%- endif %}</div>
           </li>
           {%- endfor %}
         </ul>

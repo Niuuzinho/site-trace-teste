@@ -76,7 +76,7 @@ midia:
 # Equipe do projeto. Se não tiver, APAGUE todo este bloco "equipe:".
 equipe:
 - nome: Nome da pessoa
-  texto: O que a pessoa fez no projeto.
+  funcao: Função da pessoa no projeto (palavra ou duas, vira uma etiqueta; pode apagar esta linha).
   foto: membros/nome-da-foto
   alt: Foto de Nome da pessoa.
 

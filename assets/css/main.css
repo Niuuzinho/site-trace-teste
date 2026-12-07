@@ -3323,3 +3323,11 @@ body[data-tema="noticias"] .noticia-item .noticia-data { margin: 0; border-radiu
 /* Janela de perfil no tema escuro: fundo escuro e cores de verde em versao escura (antes o texto claro ficava sobre fundo branco) */
 html[data-escuro] .dialogo-perfil { background: var(--cartao); --t-forte: #0b7a43; --t-tinta: #a8e6c4; --t-suave: #173a2a; --t-banda: #1f4a35; }
 html[data-escuro] .dialogo-perfil[data-cat="consultoria"] { --t-forte: #0f766e; --t-tinta: #a6e6df; --t-suave: #153a37; --t-banda: #1d4a46; }
+
+/* Equipe do projeto: cartão na pegada do cartão de Membros (cantos arredondados, nome e etiqueta de função centralizados) */
+.sec-equipe .equipe .eq-funcao { display: inline-block; margin: 0; background: var(--t-forte); color: #fff; font-weight: 700; font-size: 0.8rem; line-height: 1.3; padding: 0.2rem 0.75rem; border-radius: 0.25rem 1rem 0.25rem 1rem; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .sec-equipe .equipe .eq-funcao { background: var(--sec); color: #fff; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .sec-equipe .equipe li { border-radius: 1rem; border-color: #d6daf0; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .sec-equipe .equipe .equipe-texto { align-items: center; justify-items: center; gap: 0.35rem; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="projetos"] .sec-equipe .equipe h3 { font-size: 1.05rem; }
+html[data-contraste="alto"] .sec-equipe .equipe .eq-funcao { background: var(--tinta); color: var(--papel); border: 2px solid var(--tinta); }

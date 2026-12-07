@@ -39,15 +39,15 @@ galeria:
   legenda: Legenda placeholder 4
 equipe:
 - nome: Integrante placeholder 1
-  texto: Texto placeholder sobre a participação desta pessoa no projeto.
+  funcao: Função no projeto
   foto: placeholders/a
   alt: Foto placeholder de integrante da equipe do projeto.
 - nome: Integrante placeholder 2
-  texto: Texto placeholder sobre a participação desta pessoa no projeto.
+  funcao: Função no projeto
   foto: placeholders/b
   alt: Foto placeholder de integrante da equipe do projeto.
 - nome: Integrante placeholder 3
-  texto: Texto placeholder sobre a participação desta pessoa no projeto.
+  funcao: Função no projeto
   foto: placeholders/c
   alt: Foto placeholder de integrante da equipe do projeto.
 guarda_chuva: Projeto Era Uma Vez
