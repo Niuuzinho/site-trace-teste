@@ -42,7 +42,7 @@
           <ul class="submenu" id="sub-{{ forloop.index }}">
             <li class="tema-projetos"><a href="{{ '/projetos/' | relative_url }}"{% if page.url == '/projetos/' %} aria-current="page"{% endif %}>{{ ui.geral.todos_projetos }}</a></li>
             {%- for p in sub_projetos %}
-            {%- assign filhos_menu = site.projetos | where_exp: "f", "f.par == nil" | where: "guarda_chuva", p.title | sort_natural: "title" -%}
+            {%- assign filhos_menu = site.projetos | where: "guarda_chuva", p.title | sort_natural: "title" -%}
             {%- if filhos_menu.size > 0 %}
             {%- assign aqui_gc = '' -%}
             {%- if page.url == p.url or page.guarda_chuva == p.title -%}{%- assign aqui_gc = 'true' -%}{%- endif %}
