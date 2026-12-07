@@ -80,7 +80,7 @@
     </form>
     </div>
     <button class="acess-botao so-js" type="button" data-acess-botao aria-expanded="false" aria-controls="painel-acess">{{ ui.geral.acessibilidade }}</button>
-    {%- if D.geral.seletor_idioma and page.url != '/404.html' %}
+    {%- if D.geral.seletor_idioma and page.url != '/404.html' and page.url != '/en/erro/' %}
     {%- if idi == 'en' %}{% assign url_pt = page.url | remove_first: '/en' %}{% assign url_en = page.url %}{% else %}{% assign url_pt = page.url %}{% assign url_en = '/en' | append: page.url %}{% endif %}
     <div class="idioma" role="group" aria-label="{{ ui.geral.idioma_rotulo }}">
       <a href="{{ url_pt | relative_url }}" lang="pt-BR" hreflang="pt-BR"{% if idi != 'en' %} aria-current="true"{% endif %} title="{{ D.textos.interface.geral.pt_nome }}">PT</a>

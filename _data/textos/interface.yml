@@ -182,6 +182,7 @@ paginas:
   contato: Contato
   busca: Busca
   acessibilidade: Declaração de acessibilidade
+  erro: Página não encontrada
 datas:
   formato: '%d/%m/%Y'
   meses_curtos:

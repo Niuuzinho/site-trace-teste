@@ -278,7 +278,7 @@ UI_EN = mesclar(ler_yaml("_data/textos/interface.yml", {}), ler_yaml("_data/ingl
 PAGINAS = [  # arquivo, permalink em inglês, chave do título
     ("index.html", "/en/", "inicio"), ("projetos.html", "/en/projetos/", "projetos"), ("producoes.html", "/en/producoes/", "producoes"),
     ("noticias.html", "/en/noticias/", "noticias"), ("membros.html", "/en/membros/", "membros"), ("contato.html", "/en/contato/", "contato"),
-    ("busca.html", "/en/busca/", "busca"), ("quem-somos.md", "/en/quem-somos/", "quem_somos"), ("acessibilidade.md", "/en/acessibilidade/", "acessibilidade"),
+    ("busca.html", "/en/busca/", "busca"), ("quem-somos.md", "/en/quem-somos/", "quem_somos"), ("acessibilidade.md", "/en/acessibilidade/", "acessibilidade"), ("404.html", "/en/erro/", "erro"),
 ]
 for arq, perm, chave in PAGINAS:
     fm, corpo = ler_doc(arq)

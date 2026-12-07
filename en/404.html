@@ -1,0 +1,19 @@
+---
+# GERADO AUTOMATICAMENTE por ferramentas/gerar-ingles.py. Não edite aqui: mude o texto original ou o campo em inglês.
+layout: pagina
+title: Page not found
+permalink: /en/erro/
+lang: en
+---
+{%- include idioma.html -%}
+<p class="lead">{{ D.textos.erro.texto | escape }}</p>
+<p><a class="botao" href="{{ '/' | prepend: pre | relative_url }}">{{ D.textos.erro.botao | escape }}</a></p>
+<script>
+/* Quem estava em /en/ e caiu numa página que não existe continua em inglês: o texto da versão em inglês é carregado aqui (o endereço não muda). */
+(function () {
+  var b = '{{ site.baseurl }}', p = location.pathname;
+  if (p.indexOf(b + '/en/') === 0 && p.indexOf(b + '/en/erro') !== 0) {
+    fetch(b + '/en/erro/').then(function (r) { return r.text(); }).then(function (h) { document.open(); document.write(h); document.close(); });
+  }
+})();
+</script>

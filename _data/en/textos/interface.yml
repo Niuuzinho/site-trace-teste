@@ -182,6 +182,7 @@ paginas:
   contato: Contact
   busca: Search
   acessibilidade: Accessibility statement
+  erro: Page not found
 datas:
   formato: '%B %-d, %Y'
   meses_curtos:

@@ -669,6 +669,7 @@ content:
               - { name: contato, label: "Nome da página Contato", type: string }
               - { name: busca, label: "Nome da página Busca", type: string }
               - { name: acessibilidade, label: "Nome da página Declaração de acessibilidade", type: string }
+              - { name: erro, label: "Nome da página Página não encontrada", type: string }
           - name: datas
             label: "Datas (nomes dos meses e formato)"
             type: object
@@ -1003,6 +1004,7 @@ content:
         - {name: contato, label: Nome da página Contato, type: string, description: Vazio = aparece o texto em português.}
         - {name: busca, label: Nome da página Busca, type: string, description: Vazio = aparece o texto em português.}
         - {name: acessibilidade, label: Nome da página Declaração de acessibilidade, type: string, description: Vazio = aparece o texto em português.}
+        - {name: erro, label: Nome da página Página não encontrada, type: string, description: Vazio = aparece o texto em português.}
       - name: datas
         label: Datas (nomes dos meses e formato)
         type: object
