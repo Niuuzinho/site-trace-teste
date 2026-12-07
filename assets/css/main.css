@@ -3213,3 +3213,14 @@ html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-
 @media print { .prod-pagina .citacao .citacao-formatos { display: none; } }
 html[data-escuro] .prod-pagina .citacao .citacao-formatos .botao-peq { border-color: var(--t-tinta); }
 html[data-escuro] .prod-pagina .citacao .citacao-formatos .botao-peq:hover { background: var(--t-tinta); color: #121f20; }
+
+/* Paleta clássica (TESTE): Produções = faixa AMARELA com título marrom, como no site antigo; filtros com corpo amarelo claro */
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo { background: #ffc95f !important; }
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo h1, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo p { color: #9b461f !important; }
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo a, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo [aria-current] { color: #6e2d0f !important; }
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo::after { filter: brightness(0); opacity: 0.16 !important; }
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .filtros, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .filtros .filtros-corpo { background: #ffe4a3 !important; }
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .filtros .filtros-corpo { color: #3b1a08; }
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .filtros .filtros-corpo legend { color: #6e2d0f; }
+/* Sobre nós e Membros: migalha "TrAce" como etiqueta amarela com texto marrom */
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo .migalhas li:last-child [aria-current] { background: #ffc95f; color: #9b461f !important; padding: 0.15rem 0.7rem; border-radius: 0.2rem 0.7rem 0.2rem 0.7rem; }
