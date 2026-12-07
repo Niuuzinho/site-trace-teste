@@ -1188,10 +1188,10 @@ html[data-contraste="alto"] .destaque-pessoa { background: #000; background-imag
 html[data-contraste="alto"] .egressos li { background: var(--papel); border: 2px solid var(--tinta); color: var(--tinta); }
 
 /* ===== Membros v4: cartões verticais coloridos (membros em violeta, consultores em azul) ===== */
-.pessoa { --t-forte: #6a4bb8; --t-tinta: #3a2480; --t-banda: #ddd5f4; --t-suave: #f3effc; }
-html[data-escuro] .pessoa { --t-tinta: #d6cbfa; --t-banda: #3a3360; --t-suave: #2a2546; }
-.pessoa[data-cat="consultoria"] { --t-forte: #0f7f93; --t-banda: #c9eef3; --t-suave: #e8f8fa; --t-tinta: #0a4652; }
-html[data-escuro] .pessoa[data-cat="consultoria"] { --t-tinta: #bdeaf1; --t-banda: #1f4a52; --t-suave: #1a3a40; }
+.pessoa { --t-forte: #1c1c1c; --t-tinta: #1c1c1c; --t-banda: #e6e1d3; --t-suave: #f6f4ee; }
+html[data-escuro] .pessoa { --t-forte: #4a4a4a; --t-tinta: #e6e1d3; --t-banda: #3a382f; --t-suave: #2a2924; }
+.pessoa[data-cat="consultoria"] { --t-forte: #8a6200; --t-banda: #f5e6b8; --t-suave: #fcf6e0; --t-tinta: #5c4200; }
+html[data-escuro] .pessoa[data-cat="consultoria"] { --t-forte: #8a6200; --t-tinta: #f0d98a; --t-banda: #4a3a10; --t-suave: #3a3010; }
 .membros-topo { margin-bottom: var(--e6); }
 .membros-topo .membros-intro { margin-bottom: var(--e6); }
 .pessoas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e4); }
@@ -2702,8 +2702,8 @@ html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .pessoas
 html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .egressos { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--e3); padding: 0; margin: 0; list-style: none; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .egressos li { margin: 0; padding: 0.9rem var(--e4); background: var(--sec-s); border-left: 5px solid var(--sec); font-weight: 600; color: var(--tinta); border-radius: 0 0.9rem 0.9rem 0; }
 /* cores dos cartões mais claras (roxo e azul) */
-html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .pessoa { --t-forte: #7a5bd0; --t-tinta: #43299a; }
-html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .pessoa[data-cat="consultoria"] { --t-forte: #1a78aa; --t-tinta: #0b4766; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .pessoa { --t-forte: #1c1c1c; --t-tinta: #1c1c1c; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .pessoa[data-cat="consultoria"] { --t-forte: #8a6200; --t-tinta: #5c4200; }
 
 /* Versão B (para escolher): foto retangular ocupando todo o topo do cartão, com linha colorida embaixo */
 html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .pessoa .cartao-img { display: block; padding: 0; background: none; border-bottom: 0.5rem solid var(--t-forte); }
@@ -2736,8 +2736,8 @@ html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.
 html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa .pessoa-links { position: relative; z-index: 2; }
 html:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .cartao.pessoa .pessoa-links:not(:has(a, button:not([hidden]))) { display: none; }
 .perfil-dados[hidden] { display: none; }
-.dialogo-perfil { --t-forte: #7a5bd0; --t-tinta: #43299a; --t-suave: #f3effc; --t-banda: #ddd5f4; width: calc(100% - 2rem); max-width: 46rem; max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: 0; overflow: auto; background: #fff; color: var(--tinta); }
-.dialogo-perfil[data-cat="consultoria"] { --t-forte: #1a78aa; --t-tinta: #0b4766; --t-suave: #e6f3fa; --t-banda: #cfe6f3; }
+.dialogo-perfil { --t-forte: #1c1c1c; --t-tinta: #1c1c1c; --t-suave: #f6f4ee; --t-banda: #e6e1d3; width: calc(100% - 2rem); max-width: 46rem; max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: 0; overflow: auto; background: #fff; color: var(--tinta); }
+.dialogo-perfil[data-cat="consultoria"] { --t-forte: #8a6200; --t-tinta: #5c4200; --t-suave: #fcf6e0; --t-banda: #f5e6b8; }
 .perfil-topo { display: grid; grid-template-columns: 1fr; }
 .perfil-foto { border-bottom: 0.5rem solid var(--t-forte); line-height: 0; }
 .perfil-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 20%; display: block; }
@@ -3319,3 +3319,7 @@ body[data-tema="noticias"] .noticia-item .noticia-data { margin: 0; border-radiu
   body[data-tema="noticias"] .noticia-item { padding: 0; }
   body[data-tema="noticias"] .noticia-item .noticia-info { padding: var(--e3) var(--e3) var(--e3) 0; }
 }
+
+/* Janela de perfil no tema escuro: fundo escuro e cores de preto e dourado em versao escura (antes o texto claro ficava sobre fundo branco) */
+html[data-escuro] .dialogo-perfil { background: var(--cartao); --t-forte: #4a4a4a; --t-tinta: #e6e1d3; --t-suave: #2a2924; --t-banda: #3a382f; }
+html[data-escuro] .dialogo-perfil[data-cat="consultoria"] { --t-forte: #8a6200; --t-tinta: #f0d98a; --t-suave: #3a3010; --t-banda: #4a3a10; }
