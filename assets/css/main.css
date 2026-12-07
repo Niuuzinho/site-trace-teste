@@ -902,22 +902,6 @@ html[data-movimento="reduzido"] .gal-legenda { transition: none; }
 html[data-contraste="alto"] .car-trilho { border: 2px solid var(--tinta); }
 html[data-contraste="alto"] .car-ponto[aria-current="true"]::before { background: var(--tinta); border-color: var(--tinta); }
 
-/* A faixa de abertura vem primeiro (logo abaixo do menu); o banner vem depois dela */
-.abertura { padding: var(--e4) 0 var(--e5); }   /* faixa baixa: o carrossel aparece mais cedo na tela */
-.abertura h1 { max-width: none; font-size: clamp(2.4rem, 1.4rem + 4vw, 4rem); font-weight: 700; margin-bottom: var(--e1); }
-
-/* A faixa de abertura tem sempre o visual escuro, mesmo no tema claro (decisão da pessoa: acha mais bonito).
-   Repete os valores do tema escuro só aqui dentro; no alto contraste ela segue as regras de alto contraste. */
-html:not([data-escuro]):not([data-contraste="alto"]) .abertura {
-  color-scheme: dark;
-  --papel: #0f1a1b; --papel-2: #172527; --cartao: #172527;
-  --tinta: #eef4f3; --tinta-2: #c4d3d1; --linha: #33494b; --borda: #8fa7a5;
-  --f-inicio: #1f7a78; --i-inicio: #a1f7f5; --s-inicio: #23393a; --b-inicio: #324f4f;
-  --t-forte: #1f7a78; --t-tinta: #a1f7f5; --t-suave: #23393a; --t-banda: #324f4f;
-  background-color: #16292a;
-  background-image: linear-gradient(115deg, #142425 0%, #1d3a3b 100%);
-}
-
 /* Frase de apresentação, centralizada logo abaixo da faixa do topo (antes do carrossel) */
 .apresentacao { padding-top: var(--e6); }
 .apresentacao .lead { max-width: 44rem; margin: 0 auto; text-align: center; color: var(--tinta); }
@@ -1397,14 +1381,9 @@ html[data-contraste="alto"] .cartao-mais { border-top-color: var(--tinta); color
 
 /* Selinho maior e clicável (abre explicação); PP em verde */
 .selo-versao { top: 0.8rem; left: 0.8rem; z-index: 5; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.3rem 1rem 0.3rem 1.1rem; font-family: inherit; font-size: 1.05rem; line-height: 1; border: 0; cursor: pointer; }
-.selo-i { display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; font-size: 0.8rem; font-style: italic; font-weight: 700; background: currentColor; }
-.selo-i { color: inherit; }
 .selo-pp { background: #1f7a4a; color: #fff; }
-.selo-pp .selo-i { background: #fff; color: #1f7a4a; }
-.selo-lla .selo-i { background: #3a2b00; color: #ffe08a; }
 .selo-versao:hover { filter: brightness(1.08); }
 html[data-contraste="alto"] .selo-pp { background: #000; color: #fff; }
-html[data-contraste="alto"] .selo-pp .selo-i, html[data-contraste="alto"] .selo-lla .selo-i { background: #000; color: #fff; }
 .selo-versao:focus-visible { outline: 3px solid #000; outline-offset: 2px; box-shadow: 0 0 0 6px #fff; }
 .pop-versao { max-width: min(26rem, calc(100vw - 2rem)); padding: var(--e5); border: 0; border-radius: 1.4rem; background: var(--cartao); color: var(--tinta); box-shadow: 0 2rem 4rem -1rem rgb(0 0 0 / 0.5); }
 .pop-versao::backdrop { background: rgb(10 20 30 / 0.55); }
@@ -2571,12 +2550,10 @@ html:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre-
 .lightbox .lightbox-info { margin: 0; max-width: none; font-size: 1.05rem; }
 .lightbox .lb-pos { margin: 0; white-space: nowrap; color: rgb(255 255 255 / 0.8); }
 .lightbox .lb-pos strong { display: inline; font-size: 1rem; }
-.lightbox button.lb-fechar, .lightbox button.lb-nav { position: absolute; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 0; background: #fff; color: #0d1b1c; cursor: pointer; display: grid; place-items: center; transition: background-color 0.15s ease, color 0.15s ease; }
-.lightbox button.lb-fechar { top: 1rem; right: 1rem; width: 3.25rem; height: 3.25rem; font: 400 2.1rem/1 var(--texto); }
+.lightbox button.lb-nav { position: absolute; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 0; background: #fff; color: #0d1b1c; cursor: pointer; display: grid; place-items: center; transition: background-color 0.15s ease, color 0.15s ease; }
 .lightbox button.lb-nav { top: 50%; width: 3.5rem; height: 5rem; margin-top: -2.5rem; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cpath d='M3 12h25M19 3l9 9-9 9' fill='none' stroke='%230d1b1c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 1.7rem auto no-repeat; }
 .lightbox button.lb-ant { left: 1rem; transform: scaleX(-1); }
 .lightbox button.lb-prox { right: 1rem; }
-.lightbox button.lb-fechar:hover { background: var(--caju, #ffd45c); color: #0d1b1c; }
 .lightbox button.lb-nav:hover { background-color: var(--caju, #ffd45c); }
 @media (max-width: 47.99em) {
   .lightbox .lightbox-int { padding: 4.5rem 1rem 5.5rem; }
