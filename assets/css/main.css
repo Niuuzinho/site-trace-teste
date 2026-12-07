@@ -3190,3 +3190,26 @@ html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-
 html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] main .botao, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] main .botao-peq { background:#ffc95f !important; color:#3b1a08 !important; }
 html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .egressos > h2, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] section.egressos h2 { background:#ffc95f !important; color:#3b1a08 !important; }
 html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="membros"] .egressos li { color:#6e2d0f !important; border-color:#9b461f !important; }
+
+/* Bloco "Como citar" reorganizado (opção A, 07/12): citação em caixa com barra, "Copiar" largo, BibTeX e RIS lado a lado */
+.prod-pagina .citacao { padding: 1.1rem; }
+.prod-pagina .citacao > strong { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.6rem; }
+.prod-pagina .citacao .citacao-texto { margin: 0 0 1rem; padding: 0.8rem 0.9rem; border-left: 4px solid var(--t-forte); border-radius: 0 0.4rem 0.4rem 0; background: var(--t-suave); font-size: 0.95rem; line-height: 1.55; }
+.prod-pagina .citacao .botao-peq { margin: 0; width: 100%; min-height: 2.75rem; box-sizing: border-box; justify-content: center; text-align: center; white-space: nowrap; padding-left: 0.5rem; padding-right: 0.5rem; font-size: 0.85rem; }
+.prod-pagina .citacao .citacao-formatos { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--linha); display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; align-items: stretch; }
+.prod-pagina .citacao .citacao-formatos .citacao-ajuda { grid-column: 1 / -1; font-size: 0.8rem; margin: 0; }
+.prod-pagina .citacao .citacao-formatos .botao-peq { display: flex; align-items: center; justify-content: center; background: transparent; color: var(--t-tinta); border: 2px solid var(--t-forte); }
+.prod-pagina .citacao .citacao-formatos .botao-peq:hover { background: var(--t-forte); color: var(--papel); }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao { border-radius: 0.6rem; border: 1px solid #d8d2e8; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao > strong { color: #42227f; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao .citacao-texto { background: #f3effb; border-left-color: #5b3fb0; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao .citacao-formatos { border-top-color: #e3def0; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao .citacao-formatos .citacao-ajuda { color: #4a4660; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao .citacao-formatos .botao-peq { background: #fff; color: #42227f; border: 2px solid #5b3fb0; }
+html:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao .citacao-formatos .botao-peq:hover { background: #5b3fb0; color: #fff; }
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao .citacao-formatos .botao-peq, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao .citacao-formatos a { background: #fff !important; color: #6e2d0f !important; border: 2px solid #9b461f !important; }
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao .citacao-formatos .botao-peq:hover { background: #9b461f !important; color: #fff !important; }
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao .citacao-texto { background: #f8ebe2; border-left-color: #9b461f; }
+@media print { .prod-pagina .citacao .citacao-formatos { display: none; } }
+html[data-escuro] .prod-pagina .citacao .citacao-formatos .botao-peq { border-color: var(--t-tinta); }
+html[data-escuro] .prod-pagina .citacao .citacao-formatos .botao-peq:hover { background: var(--t-tinta); color: #121f20; }
