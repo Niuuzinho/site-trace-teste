@@ -1,4 +1,4 @@
-{%- assign ui = site.data.textos.interface -%}
+{%- include idioma.html -%}
 {%- assign p = include.pessoa -%}
 {%- assign mail = p.email | default: '' -%}
 {%- assign lat = p.lattes | default: '' -%}
@@ -6,13 +6,13 @@
 {%- if mail != '' or lat != '' or lin != '' or include.mais -%}
 <ul class="pessoa-links">
   {%- if mail != '' %}
-  <li><a class="icone-link{% if include.rotulos %} icone-rotulo{% endif %}" href="mailto:{{ mail }}" data-email="{{ mail }}" data-nome="{{ p.nome | escape }}" aria-label="E-mail de {{ p.nome | escape }}" title="E-mail"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-email"></use></svg>{% if include.rotulos %}<span>E-mail</span>{% endif %}</a></li>
+  <li><a class="icone-link{% if include.rotulos %} icone-rotulo{% endif %}" href="mailto:{{ mail }}" data-email="{{ mail }}" data-nome="{{ p.nome | escape }}" aria-label="{{ ui.membros.email_de }} {{ p.nome | escape }}" title="{{ ui.membros.email }}"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-email"></use></svg>{% if include.rotulos %}<span>{{ ui.membros.email }}</span>{% endif %}</a></li>
   {%- endif %}
   {%- if lat != '' %}
-  <li><a class="icone-link{% if include.rotulos %} icone-rotulo{% endif %}" href="{{ lat }}" target="_blank" rel="noopener noreferrer" aria-label="Currículo Lattes de {{ p.nome | escape }} (abre em outra guia)" title="Lattes"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-lattes"></use></svg>{% if include.rotulos %}<span>Lattes</span>{% endif %}</a></li>
+  <li><a class="icone-link{% if include.rotulos %} icone-rotulo{% endif %}" href="{{ lat }}" target="_blank" rel="noopener noreferrer" aria-label="{{ ui.membros.lattes_de }} {{ p.nome | escape }} {{ ui.geral.outra_guia }}" title="Lattes"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-lattes"></use></svg>{% if include.rotulos %}<span>Lattes</span>{% endif %}</a></li>
   {%- endif %}
   {%- if lin != '' %}
-  <li><a class="icone-link{% if include.rotulos %} icone-rotulo{% endif %}" href="{{ lin }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de {{ p.nome | escape }} (abre em outra guia)" title="LinkedIn"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-linkedin"></use></svg>{% if include.rotulos %}<span>LinkedIn</span>{% endif %}</a></li>
+  <li><a class="icone-link{% if include.rotulos %} icone-rotulo{% endif %}" href="{{ lin }}" target="_blank" rel="noopener noreferrer" aria-label="{{ ui.membros.linkedin_de }} {{ p.nome | escape }} {{ ui.geral.outra_guia }}" title="LinkedIn"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-linkedin"></use></svg>{% if include.rotulos %}<span>LinkedIn</span>{% endif %}</a></li>
   {%- endif %}
   {%- if include.mais %}
   <li><button class="icone-link perfil-mais" type="button" data-perfil-abrir aria-haspopup="dialog" aria-label="{{ ui.membros.ver_perfil }} de {{ p.nome | escape }}" title="{{ ui.membros.ver_perfil }}" hidden></button></li>

@@ -2,15 +2,15 @@
 layout: default
 tema: noticias
 ---
-{%- assign ui = site.data.textos.interface -%}
-{% include topo.html titulo=page.title pai="Notícias" pai_url="/noticias/" %}
+{%- include idioma.html -%}
+{% include topo.html titulo=page.title pai=ui.paginas.noticias pai_url="/noticias/" %}
 <div class="container pagina-corpo">
   <article class="noticia-pagina">
-    <p class="noticia-meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%d/%m/%Y" }}</time>{% if page.categoria %} <span class="noticia-cat">{{ page.categoria }}</span>{% endif %}</p>
+    <p class="noticia-meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: ui.datas.formato }}</time>{% if page.categoria %} <span class="noticia-cat">{{ page.categoria }}</span>{% endif %}</p>
     {%- if page.imagem %}
     <figure class="noticia-figura">{% include img.html nome=page.imagem alt=page.imagem_alt sizes="(min-width: 56em) 46rem, 100vw" eager=true %}</figure>
     {%- endif %}
     <div class="noticia-texto">{{ content }}</div>
-    <p class="noticia-volta"><a href="{{ '/noticias/' | relative_url }}">{{ ui.noticias.ver_todas }}</a></p>
+    <p class="noticia-volta"><a href="{{ '/noticias/' | prepend: pre | relative_url }}">{{ ui.noticias.ver_todas }}</a></p>
   </article>
 </div>

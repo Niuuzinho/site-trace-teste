@@ -1,10 +1,11 @@
+{%- include idioma.html -%}
 {%- comment -%}
   Faixa "Quem faz o TrAce" (a MESMA em todas as páginas): foto da orientadora fixa em 1º e outras 8 sorteadas por JavaScript.
   Parâmetro: envolver=true quando a faixa for usada fora da página inicial (adiciona os invólucros .mod/.mod-folha que dão o visual).
 {%- endcomment -%}
-{%- assign tq = site.data.textos.quem_faz -%}
-{%- assign orient = site.data.membros | where: "categoria", "orientacao" -%}
-{%- assign equipe_p = site.data.membros | where: "categoria", "membros" -%}
+{%- assign tq = D.textos.quem_faz -%}
+{%- assign orient = D.membros | where: "categoria", "orientacao" -%}
+{%- assign equipe_p = D.membros | where: "categoria", "membros" -%}
 {%- assign com_foto = "" | split: "" -%}
 {%- for m in orient -%}{%- unless m.foto contains "placeholders" -%}{%- assign com_foto = com_foto | push: m -%}{%- endunless -%}{%- endfor -%}
 {%- assign n_fixos = com_foto.size -%}
@@ -15,7 +16,7 @@
   <div class="mod-cta">
     <div class="mod-cta-texto">
       <h2 id="h-quem">{{ tq.titulo | escape }}</h2>
-      <a class="mod-btn mod-btn-claro" href="{{ '/membros/' | relative_url }}">{{ tq.botao | escape }}</a>
+      <a class="mod-btn mod-btn-claro" href="{{ '/membros/' | prepend: pre | relative_url }}">{{ tq.botao | escape }}</a>
     </div>
     <ul class="mod-avatares" data-sorteio data-fixos="{{ n_fixos }}" data-mostrar="9">
       {%- for m in com_foto %}

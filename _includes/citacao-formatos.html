@@ -1,4 +1,4 @@
-{%- assign ui = site.data.textos.interface -%}
+{%- include idioma.html -%}
 {%- comment -%}
   Botões "Baixar BibTeX" e "Baixar RIS" da ficha da produção. Funcionam sem JavaScript:
   o arquivo vai dentro do próprio link (data:). Usa os campos da produção (page): title, tipo, ano, autoria,
@@ -12,7 +12,8 @@
 {%- assign cf_autores = '' -%}
 {%- assign lista_aut = page.autoria | split: ';' -%}
 {%- for a in lista_aut %}{% assign a1 = a | strip %}{% if a1 != '' %}{% if cf_autores == '' %}{% assign cf_autores = a1 %}{% else %}{% assign cf_autores = cf_autores | append: ' and ' | append: a1 %}{% endif %}{% endif %}{% endfor -%}
-{%- case page.tipo -%}
+{%- assign tipo_pt = page.tipo_chave | default: page.tipo -%}
+{%- case tipo_pt -%}
   {%- when 'Artigo' -%}{%- assign tipo_bib = 'article' -%}{%- assign tipo_ris = 'JOUR' -%}
   {%- when 'Capítulo' -%}{%- assign tipo_bib = 'incollection' -%}{%- assign tipo_ris = 'CHAP' -%}
   {%- when 'Dissertação' -%}{%- assign tipo_bib = 'mastersthesis' -%}{%- assign tipo_ris = 'THES' -%}
@@ -26,7 +27,7 @@
 {%- if cf_autores != '' %}{{ ind }}author = {{ lb }}{{ cf_autores }}{{ rb }},{{ nl }}{% endif -%}
 {{ ind }}title = {{ lb }}{{ lb }}{{ cf_titulo }}{{ rb }}{{ rb }},{{ nl -}}
 {{ ind }}year = {{ lb }}{{ page.ano }}{{ rb }},{{ nl -}}
-{%- if page.tipo == 'TCC' %}{{ ind }}howpublished = {{ lb }}Trabalho de Conclusão de Curso{{ rb }},{{ nl }}{% endif -%}
+{%- if tipo_pt == 'TCC' %}{{ ind }}howpublished = {{ lb }}{{ ui.producoes.tcc_nome }}{{ rb }},{{ nl }}{% endif -%}
 {%- if page.palavras_chave and page.palavras_chave.size > 0 %}{{ ind }}keywords = {{ lb }}{{ page.palavras_chave | join: ', ' }}{{ rb }},{{ nl }}{% endif -%}
 {%- if cf_url != '' %}{{ ind }}url = {{ lb }}{{ cf_url }}{{ rb }},{{ nl }}{% endif -%}
 {{ rb }}{{ nl -}}

@@ -1,4 +1,4 @@
-{%- assign ui = site.data.textos.interface -%}
+{%- include idioma.html -%}
 {%- comment -%}
   Carrossel de imagens acessível, sem biblioteca.
   Parâmetros: itens (lista com imagem e alt), rotulo (nome do carrossel para leitores de tela).
@@ -7,7 +7,7 @@
 {%- endcomment -%}
 {%- if include.itens and include.itens.size > 0 -%}
 {%- assign total = include.itens.size -%}
-<section class="carrossel" aria-roledescription="carrossel" aria-label="{{ ui.carrossel.nome }}: {{ include.rotulo | default: 'Destaques' | escape }}" data-carrossel>
+<section class="carrossel" aria-roledescription="carrossel" aria-label="{{ ui.carrossel.nome }}: {{ include.rotulo | default: ui.carrossel.padrao | escape }}" data-carrossel>
   <div class="car-trilho" data-car-trilho tabindex="0" role="group" aria-label="{{ ui.carrossel.slides }}">
     {%- for g in include.itens %}
     <figure class="car-slide" data-car-slide role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} {{ ui.carrossel.de }} {{ total }}">

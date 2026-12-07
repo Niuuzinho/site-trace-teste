@@ -11,6 +11,15 @@
   var root = doc.documentElement;
   var CHAVE = 'trace-a11y';
 
+  /* Textos falados/escritos pelo JavaScript: vêm de <script id="textos-js"> (idioma da página); o português é o padrão. */
+  var TXT = {};
+  try { TXT = JSON.parse((doc.getElementById('textos-js') || {}).textContent || '{}') || {}; } catch (e) { TXT = {}; }
+  function T(chave, padrao, valores) {
+    var t = TXT[chave] || padrao;
+    Object.keys(valores || {}).forEach(function (k) { t = t.replace('{' + k + '}', valores[k]); });
+    return t;
+  }
+
   function normalizar(texto) {
     return String(texto || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
@@ -275,7 +284,7 @@
     botao.addEventListener('click', function () {
       var quadro = doc.createElement('iframe');
       quadro.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(caixa.getAttribute('data-video')) + '?autoplay=1&rel=0';
-      quadro.title = caixa.getAttribute('data-titulo') || 'Vídeo';
+      quadro.title = caixa.getAttribute('data-titulo') || T('video_padrao', 'Vídeo');
       quadro.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
       quadro.setAttribute('allowfullscreen', '');
       caixa.textContent = '';
@@ -328,7 +337,7 @@
       fetch(form.getAttribute('data-indice'))
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (dados) { indice = dados; depois(); })
-        .catch(function () { status.textContent = 'Não foi possível carregar o índice de busca.'; });
+        .catch(function () { status.textContent = T('busca_falha', 'Não foi possível carregar o índice de busca.'); });
     }
 
     function buscar() {
@@ -353,8 +362,8 @@
         saida.appendChild(li);
       });
       status.textContent = achados.length
-        ? achados.length + ' resultado(s) encontrado(s).'
-        : 'Nenhum resultado para essa busca.';
+        ? T('busca_achados', '{n} resultado(s) encontrado(s).', { n: achados.length })
+        : T('busca_nenhum', 'Nenhum resultado para essa busca.');
     }
 
     form.addEventListener('submit', function (e) {
@@ -393,8 +402,8 @@
 
     dlg.querySelector('[data-dlg-copiar]').addEventListener('click', function () {
       var texto = email.textContent;
-      function deu() { aviso.textContent = 'E-mail copiado.'; }
-      function falhou() { aviso.textContent = 'Não foi possível copiar sozinho. Selecione o e-mail acima e copie.'; }
+      function deu() { aviso.textContent = T('email_copiado', 'E-mail copiado.'); }
+      function falhou() { aviso.textContent = T('email_falha', 'Não foi possível copiar sozinho. Selecione o e-mail acima e copie.'); }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(texto).then(deu, falhou);
       } else {
@@ -450,7 +459,7 @@
     var aviso = form.querySelector('[data-aviso]');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (aviso) aviso.textContent = 'Formulário demonstrativo. Os dados não são enviados nesta versão do site.';
+      if (aviso) aviso.textContent = T('form_demo', 'Formulário demonstrativo. Os dados não são enviados nesta versão do site.');
     });
   }
 
@@ -475,15 +484,15 @@
       }
       var botao = form.querySelector('button[type="submit"]');
       if (botao) botao.disabled = true;
-      if (aviso) aviso.textContent = 'Enviando...';
+      if (aviso) aviso.textContent = T('form_enviando', 'Enviando...');
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
         .then(function (r) {
           if (!r.ok) throw new Error('falha');
           form.reset();
-          if (aviso) aviso.textContent = 'Mensagem enviada. Obrigado pelo contato!';
+          if (aviso) aviso.textContent = T('form_enviado', 'Mensagem enviada. Obrigado pelo contato!');
         })
         .catch(function () {
-          if (aviso) aviso.textContent = 'Não foi possível enviar agora. Tente novamente em instantes.';
+          if (aviso) aviso.textContent = T('form_falha', 'Não foi possível enviar agora. Tente novamente em instantes.');
         })
         .then(function () { if (botao) botao.disabled = false; });
     });
@@ -547,7 +556,7 @@
       slides.forEach(function (s, i) { s.setAttribute('aria-hidden', i === n ? 'false' : 'true'); });
       pontos.forEach(function (p, i) { if (i === n) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current'); });
       // o aviso "Slide X de Y" só é falado depois que a pessoa troca de slide (não ao abrir a página)
-      if (avisar) info.textContent = 'Slide ' + (n + 1) + ' de ' + slides.length;
+      if (avisar) info.textContent = T('slide_x_de_y', 'Slide {n} de {total}', { n: n + 1, total: slides.length });
     }
     function ir(n) {
       n = (n + slides.length) % slides.length;
@@ -585,14 +594,14 @@
     var volta = null;
     function avisar(msg, ok) {
       aviso.textContent = msg;
-      botao.textContent = ok ? 'Citação copiada' : rotulo;
+      botao.textContent = ok ? T('citacao_rotulo_ok', 'Citação copiada') : rotulo;
       window.clearTimeout(volta);
       volta = window.setTimeout(function () { botao.textContent = rotulo; aviso.textContent = ''; }, 2500);
     }
     botao.addEventListener('click', function () {
       var t = texto.textContent.trim();
-      function deu() { avisar('Citação copiada.', true); }
-      function falhou() { avisar('Não foi possível copiar sozinho. Selecione a citação e copie.', false); }
+      function deu() { avisar(T('citacao_aviso_ok', 'Citação copiada.'), true); }
+      function falhou() { avisar(T('citacao_falha', 'Não foi possível copiar sozinho. Selecione a citação e copie.'), false); }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(t).then(deu, falhou);
       } else {

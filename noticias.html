@@ -4,9 +4,9 @@ title: Notícias
 tema: noticias
 permalink: /noticias/
 ---
-{%- assign ui = site.data.textos.interface -%}
-{%- assign t = site.data.textos.noticias -%}
-{%- assign todas = site.noticias | sort: "date" | reverse -%}
+{%- include idioma.html -%}
+{%- assign t = D.textos.noticias -%}
+{%- assign todas = NOTI | sort: "date" | reverse -%}
 {%- assign categorias = todas | map: "categoria" | uniq | sort -%}
 {%- assign anos_txt = "" -%}
 {%- for n in todas %}{% assign a = n.date | date: "%Y" %}{% assign anos_txt = anos_txt | append: a | append: "," %}{% endfor -%}
@@ -14,10 +14,10 @@ permalink: /noticias/
 {%- assign meses_txt = "" -%}
 {%- for n in todas %}{% assign m = n.date | date: "%m" %}{% assign meses_txt = meses_txt | append: m | append: "," %}{% endfor -%}
 {%- assign meses_usados = meses_txt | split: "," | uniq | sort -%}
-{%- assign nomes_meses = "janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro" | split: "," -%}
+{%- assign nomes_meses = ui.datas.meses -%}
 {% include topo.html titulo=t.titulo lead=t.apresentacao %}
 <div class="container pagina-corpo">
-  <div class="com-filtros" data-filtravel data-unidade="notícia(s) exibida(s).">
+  <div class="com-filtros" data-filtravel data-unidade="{{ ui.filtros.not_unidade }}">
     <aside class="filtros so-js" aria-label="{{ ui.filtros.not_nome }}">
       <details class="filtros-det" open>
         <summary>{{ ui.filtros.not_titulo }}</summary>

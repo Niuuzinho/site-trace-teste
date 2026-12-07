@@ -1,10 +1,10 @@
-{%- assign ui = site.data.textos.interface -%}
+{%- include idioma.html -%}
 {%- comment -%}
   Galeria de miniaturas com imagem ampliada.
   Parâmetros: itens (lista com imagem, alt e legenda), rotulo (nome da galeria para leitores de tela).
 {%- endcomment -%}
 {%- if include.itens and include.itens.size > 0 -%}
-<ul class="galeria" data-galeria aria-label="{{ include.rotulo | default: 'Galeria de imagens' | escape }}">
+<ul class="galeria" data-galeria aria-label="{{ include.rotulo | default: ui.galeria.rotulo_padrao | escape }}">
   {%- for g in include.itens -%}
   {%- assign meta = site.data.imagens[g.imagem] -%}
   {%- assign maior = meta.ws | last %}

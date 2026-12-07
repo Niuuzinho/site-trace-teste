@@ -4,11 +4,11 @@ title: Membros
 tema: membros
 permalink: /membros/
 ---
-{%- assign ui = site.data.textos.interface -%}
-{%- assign t = site.data.textos.membros -%}
-{%- assign orientacao = site.data.membros | where: "categoria", "orientacao" -%}
-{%- assign equipe = site.data.membros | where: "categoria", "membros" -%}
-{%- assign consultoria = site.data.membros | where: "categoria", "consultoria" -%}
+{%- include idioma.html -%}
+{%- assign t = D.textos.membros -%}
+{%- assign orientacao = D.membros | where: "categoria", "orientacao" -%}
+{%- assign equipe = D.membros | where: "categoria", "membros" -%}
+{%- assign consultoria = D.membros | where: "categoria", "consultoria" -%}
 {% include topo.html titulo=t.titulo %}
 <div class="container pagina-corpo">
   <div class="membros-topo">

@@ -1,4 +1,5 @@
-# Prepara automaticamente as imagens enviadas para a pasta imagens-novas/ (por exemplo, pelo Pages CMS).
+# Prepara automaticamente as imagens enviadas para a pasta imagens-novas/ (por exemplo, pelo Pages CMS)
+# e atualiza a versão em inglês do site (ferramentas/gerar-ingles.py).
 name: Preparar imagens novas
 
 on:
@@ -10,6 +11,17 @@ on:
       - "_producoes/**"
       - "_noticias/**"
       - "_data/**"
+      - "index.html"
+      - "projetos.html"
+      - "producoes.html"
+      - "noticias.html"
+      - "membros.html"
+      - "contato.html"
+      - "busca.html"
+      - "quem-somos.md"
+      - "acessibilidade.md"
+      - "search.json"
+      - "ferramentas/gerar-ingles.py"
   workflow_dispatch:
 
 permissions:
@@ -29,6 +41,7 @@ jobs:
           python-version: "3.12"
       - run: pip install pillow pyyaml
       - run: python3 ferramentas/processar-imagens-novas.py
+      - run: python3 ferramentas/gerar-ingles.py
       - name: Salvar o que mudou
         run: |
           git config user.name "Preparador de imagens"

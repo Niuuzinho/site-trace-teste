@@ -1,0 +1,67 @@
+---
+# GERADO AUTOMATICAMENTE por ferramentas/gerar-ingles.py. Não edite aqui: mude o texto original ou o campo em inglês.
+layout: default
+tema: contato
+title: Contact
+permalink: /en/contato/
+lang: en
+---
+{%- include idioma.html -%}
+{%- assign t = D.textos.contato -%}
+{%- assign acao = D.geral.formulario_url | default: '' -%}
+{% include topo.html titulo=t.titulo %}
+<div class="container pagina-corpo">
+  <div class="contato-grade">
+    <div class="contato-info">
+      <h2 class="form-titulo" id="h-canais">{{ t.canais_titulo | escape }}</h2>
+      <p class="lead">{{ t.apresentacao | escape }}</p>
+      {%- assign ig = D.geral.redes.instagram | default: '' -%}
+      {%- assign local = D.geral.contato.endereco | default: '' -%}
+      {%- if ig != '' or local != '' %}
+      <ul class="contato-canais">
+        {%- if ig != '' %}
+        <li><a class="canal" href="{{ ig }}" target="_blank" rel="noopener noreferrer"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-instagram"></use></svg><span>Instagram</span><span class="so-leitor"> {{ ui.geral.outra_guia }}</span></a></li>
+        {%- endif %}
+        {%- if local != '' %}
+        <li><p class="canal canal-texto"><svg class="icone" aria-hidden="true" focusable="false"><use href="#i-local"></use></svg><span>{{ local }}</span></p></li>
+        {%- endif %}
+      </ul>
+      {%- endif %}
+    </div>
+    <form class="formulario contato-form" aria-labelledby="h-form"{% if acao != '' %} action="{{ acao }}" method="post"{% else %} data-demo{% endif %}>
+      <h2 class="form-titulo" id="h-form">{{ t.form_titulo | escape }}</h2>
+      <input type="hidden" name="_subject" value="[Contato pelo site] - Nova mensagem" data-assunto-email>
+      <div class="form-linha">
+        <div>
+          <label for="nome">{{ ui.contato.nome }}</label>
+          <input class="campo-texto" id="nome" name="nome" type="text" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="email">{{ ui.geral.email }}</label>
+          <input class="campo-texto" id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+      </div>
+      {%- assign assuntos = D.geral.contato.assuntos -%}
+      {%- if assuntos and assuntos.size > 0 %}
+      <div>
+        <label for="assunto">{{ ui.contato.assunto }}</label>
+        <select class="campo-texto campo-select" id="assunto" name="assunto" required>
+          <option value="" selected disabled>{{ ui.contato.escolha_assunto }}</option>
+          {%- for a in assuntos %}
+          <option value="{{ a | escape }}">{{ a }}</option>
+          {%- endfor %}
+        </select>
+      </div>
+      {%- endif %}
+      <div>
+        <label for="mensagem">{{ ui.contato.mensagem }}</label>
+        <textarea class="campo-area" id="mensagem" name="mensagem" rows="6" required></textarea>
+        <p class="ajuda">{{ t.form_ajuda | escape }}</p>
+      </div>
+      <div>
+        <button class="botao" type="submit">{{ ui.contato.enviar }}</button>
+      </div>
+      <p class="aviso-form" role="status" aria-live="polite" data-aviso></p>
+    </form>
+  </div>
+</div>

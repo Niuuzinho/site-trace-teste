@@ -1,0 +1,92 @@
+---
+# GERADO AUTOMATICAMENTE por ferramentas/gerar-ingles.py. Não edite aqui: mude o texto original ou o campo em inglês.
+layout: default
+title: Members
+tema: membros
+permalink: /en/membros/
+lang: en
+---
+{%- include idioma.html -%}
+{%- assign t = D.textos.membros -%}
+{%- assign orientacao = D.membros | where: "categoria", "orientacao" -%}
+{%- assign equipe = D.membros | where: "categoria", "membros" -%}
+{%- assign consultoria = D.membros | where: "categoria", "consultoria" -%}
+{% include topo.html titulo=t.titulo %}
+<div class="container pagina-corpo">
+  <div class="membros-topo">
+    <div class="membros-intro">
+      <p>{{ t.intro_1 | escape }}</p>
+      <p>{{ t.intro_2 | escape }}</p>
+    </div>
+    <section class="bloco" aria-labelledby="h-orientacao">
+      <h2 id="h-orientacao">{{ t.orientadora_titulo | escape }}</h2>
+      {%- for pessoa in orientacao %}
+      <div class="destaque-pessoa">
+        <div class="destaque-foto">
+          {% include img.html nome=pessoa.foto alt=pessoa.nome sizes="13rem" %}
+        </div>
+        <div class="destaque-texto">
+          <h3>{{ pessoa.nome }}</h3>
+          <p class="funcao"><span class="etiqueta-funcao">{{ pessoa.funcao }}</span></p>
+          <p class="areas"><span class="areas-rotulo">{{ ui.membros.areas }}</span>{{ pessoa.areas }}</p>
+          {%- if pessoa.bio %}<p class="bio">{{ pessoa.bio }}</p>{% endif %}
+          {% include contatos-pessoa.html pessoa=pessoa rotulos=true %}
+        </div>
+      </div>
+      {%- endfor %}
+    </section>
+  </div>
+
+  <section class="bloco" aria-labelledby="h-membros">
+    <h2 id="h-membros">{{ t.membros_titulo | escape }}</h2>
+    <ul class="cartoes pessoas">
+      {%- for pessoa in equipe %}
+      {% include pessoa.html pessoa=pessoa %}
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="bloco" aria-labelledby="h-consultores">
+    <h2 id="h-consultores">{{ t.consultores_titulo | escape }}</h2>
+    <ul class="cartoes pessoas">
+      {%- for pessoa in consultoria %}
+      {% include pessoa.html pessoa=pessoa %}
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="bloco" aria-labelledby="h-egressos">
+    <h2 id="h-egressos">{{ t.egressos_titulo | escape }}</h2>
+    <div><ul class="egressos">
+      {%- for nome in site.data.egressos %}
+      <li>{{ nome }}</li>
+      {%- endfor %}
+    </ul></div>
+  </section>
+</div>
+<dialog class="dialogo dialogo-perfil" data-dialogo-perfil aria-labelledby="perfil-nome">
+  <div class="perfil-topo">
+    <div class="perfil-foto" data-perfil-foto></div>
+    <div class="perfil-info">
+      <h2 id="perfil-nome" data-perfil-nome></h2>
+      <p class="funcao" data-perfil-funcao></p>
+      <p class="areas" data-perfil-areas></p>
+      <div data-perfil-contatos></div>
+    </div>
+  </div>
+  <div class="perfil-corpo" data-perfil-listas></div>
+  <button class="btn-x" type="button" data-perfil-fechar aria-label="{{ ui.geral.fechar }}" title="{{ ui.geral.fechar }}"></button>
+</dialog>
+<dialog class="dialogo" data-dialogo-email aria-labelledby="dlg-email-titulo">
+  <div class="dialogo-int">
+    <button class="btn-x" type="button" data-dlg-fechar autofocus aria-label="{{ ui.geral.fechar }}" title="{{ ui.geral.fechar }}"></button>
+    <h2 id="dlg-email-titulo">{{ ui.geral.email }}</h2>
+    <p class="dialogo-nome" data-dlg-nome></p>
+    <p class="dialogo-email" data-dlg-email></p>
+    <p class="aviso-form" role="status" aria-live="polite" data-dlg-aviso></p>
+    <div class="acoes">
+      <button class="botao" type="button" data-dlg-copiar>{{ ui.membros.copiar_email }}</button>
+      <a class="botao-sec" href="#" data-dlg-abrir>{{ ui.membros.escrever_email }}</a>
+    </div>
+  </div>
+</dialog>

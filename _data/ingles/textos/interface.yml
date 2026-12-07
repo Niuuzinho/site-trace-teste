@@ -1,0 +1,227 @@
+# Versão em inglês dos textos fixos. Campo vazio = aparece o texto em português. Editável pelo painel (Pages CMS).
+geral:
+  pular: Skip to main content
+  logo_alt: TrAce, Translation and Accessibility. Go to the home page
+  menu: Menu
+  nav_principal: Main navigation
+  todos_projetos: All projects
+  projetos_relacionados: Related projects
+  busca_rapida: Quick search
+  buscar_acervo: Search the archive
+  buscar: Search
+  acessibilidade: Accessibility
+  fechar: Close
+  outra_guia: (opens in a new tab)
+  voltar_topo: Back to top
+  ano: Year
+  voce_esta_em: You are here
+  inicio: Home
+  ir_contato: Go to Contact
+  baixar_pdf: Download PDF
+  ver_todas: See all
+  ver_todos: See all
+  email: Email
+  as_noticias: news
+  idioma_rotulo: Idioma / Language
+  trocar_idioma: Ver esta página em português
+  pt_nome: Português
+  en_nome: English
+painel:
+  titulo: Reading and accessibility
+  intro: You can adjust the text, the contrast and the movement of the interface to your preference.
+  tamanho: Text size
+  diminuir: Decrease text size
+  aumentar: Increase text size
+  escuro: Dark theme
+  escuro_ajuda: Swaps the light background for a dark one, more comfortable in low light.
+  fonte: Reading font
+  fonte_ajuda: Switches to a more open font that is easier to tell apart letter by letter.
+  contraste: Higher contrast
+  contraste_ajuda: Increases the contrast between background, text and buttons.
+  espaco: Comfortable reading
+  espaco_ajuda: Increases the spacing of the text and makes reading airier.
+  movimento: Less motion
+  movimento_ajuda: Reduces transitions and small visual movements of the interface.
+  restaurar: Reset
+rodape:
+  redes: The group's social media
+  arquivo_projetos: All projects
+  producoes: Publications
+  noticias: News
+  equipe: Team
+  contato: Contact
+carrossel:
+  nome: Carousel
+  slides: Slides (use the keyboard arrows to switch)
+  de: of
+  anterior: Previous
+  proximo: Next
+  ir_slide: Go to slide
+  padrao: Highlights
+membros:
+  ver_perfil: See projects and publications
+  areas: Areas of expertise
+  copiar_email: Copy email
+  escrever_email: Write email
+  projetos_lista: Projects
+  producoes_lista: Publications
+  perfil_vazio: There are no projects or publications linked to this person yet.
+  email_de: Email of
+  lattes_de: Lattes CV of
+  linkedin_de: LinkedIn of
+  email: Email
+galeria:
+  ampliar: Enlarge image
+  ampliada: Enlarged image
+  anterior: Previous
+  proxima: Next
+  rotulo_padrao: Image gallery
+producoes:
+  ler: Read publication
+  resumo: Abstract
+  palavras: Keywords
+  ficha: Bibliographic record
+  projeto: Related project
+  autoria: Authors
+  como_citar: How to cite
+  copiar: Copy citation
+  formatos_ajuda: 'For Zotero, Mendeley and EndNote:'
+  bibtex: Download BibTeX
+  ris: Download RIS
+  tcc_nome: Undergraduate thesis
+projetos:
+  conhecer: Explore the project
+  versao_texto: Text version of this page
+  pp: Standard Portuguese
+  lla: Accessible literary language
+  ficha: Project record
+  situacao: Status
+  faz_parte: Part of
+  coordenacao: Coordination
+  parceria: Partnership
+  financiamento: Funding
+  formato: Format
+  publico: Target audience
+  objetivo: Goal
+  recorte: Scope
+  aplicacao: Application
+  outras: Other information
+  temas: Themes
+  sobre: About the project
+  galeria: Gallery
+  video: Video
+  equipe: Team and maintenance
+  versoes: Project versions
+  e_versao: is the version in
+  galeria_rotulo: Project image gallery
+  video_de: Project video
+  versao_em: version in
+  abrir_versoes: Open the explanation of the versions
+video:
+  carregar: Load video
+  assistir: Watch on YouTube
+  aviso: The video is only loaded from YouTube after you click the button.
+noticias:
+  ver_todas: See all news
+sobre:
+  fale: Get in touch
+  pagina_contato: Contact page
+  galeria_rotulo: Group photo gallery
+inicio:
+  ultimas: Latest news
+filtros:
+  proj_nome: Project filters
+  proj_titulo: Filter projects
+  proj_ajuda: Use the search and the filters below to explore the archive.
+  proj_dica: Title, theme or keyword
+  proj_status: Project status
+  proj_temas: Themes and formats
+  limpar: Clear filters
+  proj_lista: List of projects
+  proj_vazio: No project matches the current filters.
+  prod_nome: Publication filters
+  prod_titulo: Filter publications
+  prod_ajuda: Use the search and the options below to browse the archive.
+  prod_dica: Title, project or keyword
+  prod_tipo: Type
+  prod_lista: List of publications
+  prod_vazio: No publication matches the current filters.
+  not_nome: News filters
+  not_titulo: Filter news
+  not_ajuda: Use the search and the options below to find news.
+  not_dica: Title or subject
+  not_categoria: Category
+  not_mes: Month
+  not_lista: List of news
+  not_vazio: No news item matches the current filters.
+  proj_unidade: project(s) shown.
+  prod_unidade: publication(s) shown.
+  not_unidade: news item(s) shown.
+contato:
+  nome: Name
+  assunto: Subject
+  escolha_assunto: Choose a subject
+  mensagem: Message
+  enviar: Send
+busca:
+  nome: Search the whole archive
+  rotulo: Search projects and publications
+  sem_js_a: Search needs JavaScript. You can browse the lists of
+  sem_js_b: and
+  projetos: projects
+  producoes: publications
+  tipo_projeto: Project
+  tipo_noticia: News
+paginas:
+  inicio: Home
+  quem_somos: About us
+  membros: Members
+  projetos: Projects
+  producoes: Publications
+  noticias: News
+  contato: Contact
+  busca: Search
+  acessibilidade: Accessibility statement
+datas:
+  formato: '%B %-d, %Y'
+  meses_curtos:
+  - Jan
+  - Feb
+  - Mar
+  - Apr
+  - May
+  - Jun
+  - Jul
+  - Aug
+  - Sep
+  - Oct
+  - Nov
+  - Dec
+  meses:
+  - January
+  - February
+  - March
+  - April
+  - May
+  - June
+  - July
+  - August
+  - September
+  - October
+  - November
+  - December
+js:
+  video_padrao: Video
+  busca_falha: Could not load the search index.
+  busca_achados: '{n} result(s) found.'
+  busca_nenhum: No results for this search.
+  email_copiado: Email copied.
+  email_falha: Could not copy automatically. Select the email above and copy it.
+  form_demo: Demo form. The data is not sent in this version of the site.
+  form_enviando: Sending...
+  form_enviado: Message sent. Thank you for getting in touch!
+  form_falha: Could not send right now. Please try again in a moment.
+  citacao_rotulo_ok: Citation copied
+  citacao_aviso_ok: Citation copied.
+  citacao_falha: Could not copy automatically. Select the citation and copy it.
+  slide_x_de_y: Slide {n} of {total}

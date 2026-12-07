@@ -1,0 +1,22 @@
+---
+# GERADO AUTOMATICAMENTE por ferramentas/gerar-ingles.py. Não edite aqui: mude o texto original ou o campo em inglês.
+layout: pagina
+title: Search
+permalink: /en/busca/
+lang: en
+---
+{%- include idioma.html -%}
+<form class="formulario" role="search" aria-label="{{ ui.busca.nome }}" data-busca-pagina data-indice="{{ '/search.json' | prepend: pre | relative_url }}">
+  <div>
+    <label for="busca-geral">{{ ui.busca.rotulo }}</label>
+    <input class="campo-texto" id="busca-geral" name="q" type="search" autocomplete="off">
+  </div>
+  <div>
+    <button class="botao" type="submit">{{ ui.geral.buscar }}</button>
+  </div>
+</form>
+<p class="contagem" role="status" aria-live="polite" data-status-busca></p>
+<ol class="resultados" data-resultados></ol>
+<noscript>
+  <p>{{ ui.busca.sem_js_a }} <a href="{{ '/projetos/' | prepend: pre | relative_url }}">{{ ui.busca.projetos }}</a> {{ ui.busca.sem_js_b }} <a href="{{ '/producoes/' | prepend: pre | relative_url }}">{{ ui.busca.producoes }}</a>.</p>
+</noscript>

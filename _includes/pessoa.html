@@ -1,6 +1,7 @@
+{%- include idioma.html -%}
 {%- assign p = include.pessoa -%}
-{%- assign projs = site.projetos | where_exp: "x", "x.par == nil" | sort_natural: "title" -%}
-{%- assign prods = site.producoes | sort: "ano" | reverse -%}
+{%- assign projs = PROJ | where_exp: "x", "x.par == nil" | sort_natural: "title" -%}
+{%- assign prods = PROD | sort: "ano" | reverse -%}
 <li class="cartao pessoa" data-cat="{{ p.categoria }}" data-nome="{{ p.nome | escape }}">
   <div class="cartao-img">{% include img.html nome=p.foto alt=p.nome sizes="(min-width: 64em) 17rem, (min-width: 40em) 30vw, 45vw" %}</div>
   <div class="cartao-corpo">
@@ -18,9 +19,9 @@
       {%- capture lista_prod -%}
         {%- for pd in prods -%}{%- if pd.autoria contains p.nome -%}<li><a href="{{ pd.url | relative_url }}">{{ pd.title }}</a><span>{{ pd.tipo }} · {{ pd.ano }}</span></li>{%- endif -%}{%- endfor -%}
       {%- endcapture -%}
-      {%- if lista_proj != '' %}<section><h3>Projetos</h3><ul>{{ lista_proj }}</ul></section>{% endif %}
-      {%- if lista_prod != '' %}<section><h3>Produções</h3><ul>{{ lista_prod }}</ul></section>{% endif %}
-      {%- if lista_proj == '' and lista_prod == '' %}<p class="perfil-vazio">Ainda não há projetos ou produções ligados a esta pessoa.</p>{% endif %}
+      {%- if lista_proj != '' %}<section><h3>{{ ui.membros.projetos_lista }}</h3><ul>{{ lista_proj }}</ul></section>{% endif %}
+      {%- if lista_prod != '' %}<section><h3>{{ ui.membros.producoes_lista }}</h3><ul>{{ lista_prod }}</ul></section>{% endif %}
+      {%- if lista_proj == '' and lista_prod == '' %}<p class="perfil-vazio">{{ ui.membros.perfil_vazio }}</p>{% endif %}
     </div>
   </div>
 </li>

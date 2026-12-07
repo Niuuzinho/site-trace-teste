@@ -1,4 +1,4 @@
-{%- assign ui = site.data.textos.interface -%}
+{%- include idioma.html -%}
 {%- comment -%}
   Cartão de projeto usado na página inicial e na lista de projetos.
   Parâmetros: projeto (obrigatório), filtravel=true (só na lista com filtros).
@@ -6,14 +6,14 @@
 {%- assign p = include.projeto -%}
 {%- assign selo = "" -%}
 {%- if include.filtravel -%}
-  {%- if p.par -%}{%- assign selo = "LLA" -%}{%- assign selo_nome = "Linguagem literária acessível" -%}
-  {%- else -%}{%- assign tem_par = site.projetos | where: "par", p.title | first -%}{%- if tem_par -%}{%- assign selo = "PP" -%}{%- assign selo_nome = "Português padrão" -%}{%- endif -%}{%- endif -%}
+  {%- if p.par -%}{%- assign selo = "LLA" -%}{%- assign selo_nome = ui.projetos.lla -%}
+  {%- else -%}{%- assign tem_par = PROJ | where: "par", p.title | first -%}{%- if tem_par -%}{%- assign selo = "PP" -%}{%- assign selo_nome = ui.projetos.pp -%}{%- endif -%}{%- endif -%}
 {%- endif -%}
 {%- capture busca -%}{{ p.title }} {{ p.topo.subtitulo }} {{ p.cartao.resumo }} {{ p.temas | join: ' ' }}{%- endcapture -%}
 {%- capture temas_slug -%}{% for t in p.temas %}{{ t | slugify }}{% unless forloop.last %}|{% endunless %}{% endfor %}{%- endcapture -%}
 <li class="cartao cartao-proj"{% if include.filtravel %} data-item data-texto="{{ busca | strip | escape }}" data-situacao="{{ p.situacao | slugify }}" data-temas="{{ temas_slug }}"{% endif %}>
   <div class="cartao-img">{% include img.html nome=p.cartao.imagem alt="" sizes="(min-width: 40em) 18rem, 100vw" %}
-    {%- if selo != "" %}<button class="selo-versao selo-{{ selo | downcase }}" type="button" popovertarget="info-versao">{{ selo }}<span class="so-leitor">, versão em {{ selo_nome }}. Abrir explicação das versões</span></button>{% endif %}</div>
+    {%- if selo != "" %}<button class="selo-versao selo-{{ selo | downcase }}" type="button" popovertarget="info-versao">{{ selo }}<span class="so-leitor">, {{ ui.projetos.versao_em }} {{ selo_nome }}. {{ ui.projetos.abrir_versoes }}</span></button>{% endif %}</div>
   <div class="cartao-corpo">
     <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
     <ul class="meta"><li class="meta-ano"><span class="so-leitor">{{ ui.geral.ano }} </span>{{ p.ano }}</li><li class="meta-sit">{{ p.situacao }}</li></ul>

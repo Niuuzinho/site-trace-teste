@@ -3,8 +3,8 @@ layout: pagina
 title: Busca
 permalink: /busca/
 ---
-{%- assign ui = site.data.textos.interface -%}
-<form class="formulario" role="search" aria-label="{{ ui.busca.nome }}" data-busca-pagina data-indice="{{ '/search.json' | relative_url }}">
+{%- include idioma.html -%}
+<form class="formulario" role="search" aria-label="{{ ui.busca.nome }}" data-busca-pagina data-indice="{{ '/search.json' | prepend: pre | relative_url }}">
   <div>
     <label for="busca-geral">{{ ui.busca.rotulo }}</label>
     <input class="campo-texto" id="busca-geral" name="q" type="search" autocomplete="off">
@@ -16,5 +16,5 @@ permalink: /busca/
 <p class="contagem" role="status" aria-live="polite" data-status-busca></p>
 <ol class="resultados" data-resultados></ol>
 <noscript>
-  <p>A busca precisa de JavaScript. Você pode navegar pelas listas de <a href="{{ '/projetos/' | relative_url }}">projetos</a> e de <a href="{{ '/producoes/' | relative_url }}">produções</a>.</p>
+  <p>{{ ui.busca.sem_js_a }} <a href="{{ '/projetos/' | prepend: pre | relative_url }}">{{ ui.busca.projetos }}</a> {{ ui.busca.sem_js_b }} <a href="{{ '/producoes/' | prepend: pre | relative_url }}">{{ ui.busca.producoes }}</a>.</p>
 </noscript>

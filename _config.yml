@@ -25,6 +25,13 @@ defaults:
     values: { layout: producao }
   - scope: { path: "", type: noticias }
     values: { layout: noticia }
+  # Versão em inglês (gerada por ferramentas/gerar-ingles.py)
+  - scope: { path: "", type: projetos_en }
+    values: { layout: projeto, lang: en }
+  - scope: { path: "", type: producoes_en }
+    values: { layout: producao, lang: en }
+  - scope: { path: "", type: noticias_en }
+    values: { layout: noticia, lang: en }
 
 collections:
   projetos:
@@ -36,6 +43,15 @@ collections:
   noticias:
     output: true
     permalink: /noticias/:name/
+  projetos_en:
+    output: true
+    permalink: /en/projetos/:name/
+  producoes_en:
+    output: true
+    permalink: /en/producoes/:name/
+  noticias_en:
+    output: true
+    permalink: /en/noticias/:name/
 
 markdown: kramdown
 

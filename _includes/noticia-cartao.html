@@ -2,11 +2,12 @@
   Linha de notícia da página Notícias (lista com filtros). Parâmetro: noticia (obrigatório).
 {%- endcomment -%}
 {%- assign n = include.noticia -%}
-{%- assign meses = "jan,fev,mar,abr,mai,jun,jul,ago,set,out,nov,dez" | split: "," -%}
+{%- include idioma.html -%}
+{%- assign meses = ui.datas.meses_curtos -%}
 {%- assign mes_i = n.date | date: "%-m" | minus: 1 -%}
 {%- capture busca -%}{{ n.title }} {{ n.resumo }} {{ n.categoria }}{%- endcapture -%}
 <li class="noticia-item" data-item data-texto="{{ busca | strip | escape }}" data-categoria="{{ n.categoria | slugify }}" data-ano="{{ n.date | date: '%Y' }}" data-mes="{{ n.date | date: '%m' }}">
-  <time class="noticia-data" datetime="{{ n.date | date: '%Y-%m-%d' }}"><span class="so-leitor">{{ n.date | date: "%d/%m/%Y" }}</span><span class="noticia-dia" aria-hidden="true">{{ n.date | date: "%d" }}</span><span class="noticia-mes" aria-hidden="true">{{ meses[mes_i] }}<span class="noticia-ano"> {{ n.date | date: "%Y" }}</span></span></time>
+  <time class="noticia-data" datetime="{{ n.date | date: '%Y-%m-%d' }}"><span class="so-leitor">{{ n.date | date: ui.datas.formato }}</span><span class="noticia-dia" aria-hidden="true">{{ n.date | date: "%d" }}</span><span class="noticia-mes" aria-hidden="true">{{ meses[mes_i] }}<span class="noticia-ano"> {{ n.date | date: "%Y" }}</span></span></time>
   <div class="noticia-info">
     {%- if n.categoria %}<p class="noticia-cat">{{ n.categoria }}</p>{% endif %}
     <h3><a href="{{ n.url | relative_url }}">{{ n.title }}</a></h3>

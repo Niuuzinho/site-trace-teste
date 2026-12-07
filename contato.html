@@ -4,17 +4,17 @@ tema: contato
 title: Contato
 permalink: /contato/
 ---
-{%- assign ui = site.data.textos.interface -%}
-{%- assign t = site.data.textos.contato -%}
-{%- assign acao = site.data.geral.formulario_url | default: '' -%}
+{%- include idioma.html -%}
+{%- assign t = D.textos.contato -%}
+{%- assign acao = D.geral.formulario_url | default: '' -%}
 {% include topo.html titulo=t.titulo %}
 <div class="container pagina-corpo">
   <div class="contato-grade">
     <div class="contato-info">
       <h2 class="form-titulo" id="h-canais">{{ t.canais_titulo | escape }}</h2>
       <p class="lead">{{ t.apresentacao | escape }}</p>
-      {%- assign ig = site.data.geral.redes.instagram | default: '' -%}
-      {%- assign local = site.data.geral.contato.endereco | default: '' -%}
+      {%- assign ig = D.geral.redes.instagram | default: '' -%}
+      {%- assign local = D.geral.contato.endereco | default: '' -%}
       {%- if ig != '' or local != '' %}
       <ul class="contato-canais">
         {%- if ig != '' %}
@@ -39,7 +39,7 @@ permalink: /contato/
           <input class="campo-texto" id="email" name="email" type="email" autocomplete="email" required>
         </div>
       </div>
-      {%- assign assuntos = site.data.geral.contato.assuntos -%}
+      {%- assign assuntos = D.geral.contato.assuntos -%}
       {%- if assuntos and assuntos.size > 0 %}
       <div>
         <label for="assunto">{{ ui.contato.assunto }}</label>

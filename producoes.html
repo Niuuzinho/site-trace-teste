@@ -4,14 +4,14 @@ title: Produções
 tema: producoes
 permalink: /producoes/
 ---
-{%- assign ui = site.data.textos.interface -%}
-{%- assign t = site.data.textos.producoes -%}
-{%- assign producoes = site.producoes | sort: "ano" | reverse -%}
+{%- include idioma.html -%}
+{%- assign t = D.textos.producoes -%}
+{%- assign producoes = PROD | sort: "ano" | reverse -%}
 {%- assign tipos = producoes | map: "tipo" | uniq | sort -%}
 {%- assign anos = producoes | map: "ano" | uniq | sort | reverse -%}
 {% include topo.html titulo=t.titulo lead=t.apresentacao %}
 <div class="container pagina-corpo">
-  <div class="com-filtros" data-filtravel data-unidade="produção(ões) exibida(s).">
+  <div class="com-filtros" data-filtravel data-unidade="{{ ui.filtros.prod_unidade }}">
     <aside class="filtros so-js" aria-label="{{ ui.filtros.prod_nome }}">
       <details class="filtros-det" open>
         <summary>{{ ui.filtros.prod_titulo }}</summary>

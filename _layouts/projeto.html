@@ -1,14 +1,14 @@
 ---
 layout: default
 ---
-{%- assign ui = site.data.textos.interface -%}
+{%- include idioma.html -%}
 {%- assign titulo_base = page.par | default: page.title -%}
 {%- assign versao_pp = nil -%}
-{%- if page.par %}{% assign versao_pp = site.projetos | where: "title", page.par | first %}{% endif -%}
-{%- assign versao_lla = site.projetos | where: "par", page.title | first -%}
+{%- if page.par %}{% assign versao_pp = PROJ | where: "title", page.par | first %}{% endif -%}
+{%- assign versao_lla = PROJ | where: "par", page.title | first -%}
 {%- if page.par %}{% assign url_pp = versao_pp.url %}{% assign url_lla = page.url %}{% else %}{% assign url_pp = page.url %}{% assign url_lla = versao_lla.url %}{% endif -%}
 {%- capture chips -%}<li class="chip-forte">{{ page.ano }}</li><li>{{ page.situacao }}</li>{%- endcapture -%}
-{% include topo.html titulo=page.title subtitulo=page.topo.subtitulo pai="Projetos" pai_url="/projetos/" chips=chips %}
+{% include topo.html titulo=page.title subtitulo=page.topo.subtitulo pai=ui.paginas.projetos pai_url="/projetos/" chips=chips %}
 <div class="container pagina-corpo">
   {%- if versao_pp or versao_lla %}
   <nav class="versao-troca" aria-label="{{ ui.projetos.versao_texto }}"><a href="{{ url_pp | relative_url }}"{% unless page.par %} aria-current="page"{% endunless %}>{{ ui.projetos.pp }}</a><a href="{{ url_lla | relative_url }}"{% if page.par %} aria-current="page"{% endif %}>{{ ui.projetos.lla }}</a></nav>
@@ -27,7 +27,7 @@ layout: default
           <div><dt>{{ ui.projetos.temas }}</dt><dd><ul class="temas">{% for t in page.temas %}<li>{{ t }}</li>{% endfor %}</ul></dd></div>
           {%- assign fx = page.ficha -%}
           {%- assign gc = page.guarda_chuva | default: versao_pp.guarda_chuva -%}
-          {%- if gc and gc != '' %}{% assign gc_p = site.projetos | where: "title", gc | first %}<div><dt>{{ ui.projetos.faz_parte }}</dt><dd>{% if gc_p %}<a href="{{ gc_p.url | relative_url }}">{{ gc }}</a>{% else %}{{ gc }}{% endif %}</dd></div>{% endif %}
+          {%- if gc and gc != '' %}{% assign gc_p = PROJ | where: "title", gc | first %}<div><dt>{{ ui.projetos.faz_parte }}</dt><dd>{% if gc_p %}<a href="{{ gc_p.url | relative_url }}">{{ gc }}</a>{% else %}{{ gc }}{% endif %}</dd></div>{% endif %}
           {%- if fx.coordenacao and fx.coordenacao != '' %}<div><dt>{{ ui.projetos.coordenacao }}</dt><dd>{{ fx.coordenacao }}</dd></div>{% endif %}
           {%- if fx.parceria and fx.parceria != '' %}<div><dt>{{ ui.projetos.parceria }}</dt><dd>{{ fx.parceria }}</dd></div>{% endif %}
           {%- if fx.financiamento and fx.financiamento != '' %}<div><dt>{{ ui.projetos.financiamento }}</dt><dd>{{ fx.financiamento }}</dd></div>{% endif %}
@@ -53,10 +53,10 @@ layout: default
       </section>
     </div>
     <div class="bloco-b">
-      {%- assign filhos_gc = site.projetos | where_exp: "p", "p.par == nil" | where: "guarda_chuva", page.title | sort_natural: "title" -%}
+      {%- assign filhos_gc = PROJ | where_exp: "p", "p.par == nil" | where: "guarda_chuva", page.title | sort_natural: "title" -%}
       {%- if filhos_gc.size > 0 %}
       <section class="sec-larga sec-filhos" aria-labelledby="h-filhos">
-        <h2 id="h-filhos">{{ site.data.textos.projetos.filhos_titulo | default: "Projetos que fazem parte deste" | escape }}</h2>
+        <h2 id="h-filhos">{{ D.textos.projetos.filhos_titulo | default: "Projetos que fazem parte deste" | escape }}</h2>
         <ul class="cartoes">
           {%- for f in filhos_gc %}
           {% include projeto-item.html projeto=f %}
@@ -68,7 +68,7 @@ layout: default
       <section class="sec-larga sec-galeria" aria-labelledby="h-galeria">
         <details class="sec-exp" open>
           <summary><h2 id="h-galeria">{{ ui.projetos.galeria }}</h2></summary>
-          {% include galeria.html itens=page.galeria rotulo="Galeria de imagens do projeto" %}
+          {% include galeria.html itens=page.galeria rotulo=ui.projetos.galeria_rotulo %}
         </details>
       </section>
       {%- endif %}

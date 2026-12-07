@@ -1,0 +1,20 @@
+{%- comment -%}
+  Escolhe o idioma da página (page.lang: 'en' = inglês; vazio = português) e prepara as variáveis usadas nos modelos:
+  idi (idioma), pre (prefixo dos endereços: '' ou '/en'), D (dados do site no idioma), ui (textos fixos),
+  PROJ, PROD, NOTI (coleções no idioma). Os arquivos de _data/en e as coleções *_en são gerados por ferramentas/gerar-ingles.py.
+{%- endcomment -%}
+{%- assign idi = page.lang | default: 'pt' -%}
+{%- if idi == 'en' -%}
+  {%- assign pre = '/en' -%}
+  {%- assign D = site.data.en -%}
+  {%- assign PROJ = site.projetos_en -%}
+  {%- assign PROD = site.producoes_en -%}
+  {%- assign NOTI = site.noticias_en -%}
+{%- else -%}
+  {%- assign pre = '' -%}
+  {%- assign D = site.data -%}
+  {%- assign PROJ = site.projetos -%}
+  {%- assign PROD = site.producoes -%}
+  {%- assign NOTI = site.noticias -%}
+{%- endif -%}
+{%- assign ui = D.textos.interface -%}

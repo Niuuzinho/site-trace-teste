@@ -1,0 +1,94 @@
+---
+# GERADO AUTOMATICAMENTE por ferramentas/gerar-ingles.py. Não edite aqui: mude o texto original ou o campo em inglês.
+layout: default
+title: Home
+tema: inicio
+permalink: /en/
+lang: en
+---
+{%- include idioma.html -%}
+{%- assign t = D.textos.inicio -%}
+{%- comment -%}
+  Projetos da inicial (3 lugares): os escolhidos no painel (projetos_inicio) ocupam os primeiros lugares;
+  os lugares que sobram são SORTEADOS a cada visita entre os demais projetos PP.
+  Produções (5 lugares): as escolhidas (producoes_inicio) vêm primeiro; o resto completa com as mais recentes.
+{%- endcomment -%}
+{%- assign destaques = "" | split: "" -%}
+{%- for ti in t.projetos_inicio %}{% assign pp = PROJ | where: "title", ti | first %}{% if pp %}{% assign destaques = destaques | push: pp %}{% endif %}{% endfor -%}
+{%- assign fixos_proj = destaques.size -%}
+{%- assign todos_pp = PROJ | where_exp: "p", "p.par == nil" | sort_natural: "title" -%}
+{%- for p in todos_pp %}{% unless t.projetos_inicio contains p.title %}{% assign destaques = destaques | push: p %}{% endunless %}{% endfor -%}
+{%- assign qtd_proj = destaques.size -%}
+{%- assign recentes = "" | split: "" -%}
+{%- for ti in t.producoes_inicio %}{% assign pr = PROD | where: "title", ti | first %}{% if pr %}{% assign recentes = recentes | push: pr %}{% endif %}{% endfor -%}
+{%- assign todas_prod = PROD | sort: "ano" | reverse -%}
+{%- for r in todas_prod %}{% unless t.producoes_inicio contains r.title %}{% assign recentes = recentes | push: r %}{% endunless %}{% endfor -%}
+{%- assign qtd_prod = 5 -%}
+<div class="mod">
+
+<div class="mod-faixa mod-faixa-hero">
+<section class="container mod-topo" aria-labelledby="h-mod-titulo">
+  <div class="mod-hero">
+    <div class="mod-hero-texto">
+      <h1 id="h-mod-titulo"><span class="mod-h1-portal">{{ t.portal | escape }}</span> <span class="mod-h1-trace">{{ t.nome | escape }}</span></h1>
+      <p class="mod-sub">{{ t.subtitulo | escape }}</p>
+      <p class="mod-lead">{{ t.apresentacao | escape }}</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="mod-folha">
+
+{%- assign noticias_todas = NOTI | sort: "date" | reverse -%}
+<div class="mod-faixa mod-faixa-areia mod-faixa-abre">
+<section class="container mod-secao mod-noticias" aria-labelledby="h-novidades">
+  <div class="mod-secao-topo">
+    <h2 id="h-novidades">{{ t.avisos_titulo | escape }}</h2>
+    <a class="botao-peq" href="{{ '/noticias/' | prepend: pre | relative_url }}">{{ ui.geral.ver_todas }}<span class="so-leitor"> {{ ui.geral.as_noticias }}</span></a>
+  </div>
+  <div class="mod-hero-card mod-car-dentro">
+    {% include carrossel.html itens=D.carrossel rotulo=t.avisos_titulo %}
+  </div>
+  <h3 class="so-leitor">{{ ui.inicio.ultimas }}</h3>
+  <ul class="noticias-lista noticias-tres">
+    {%- for n in noticias_todas limit: 3 %}
+    {% include noticia-item.html noticia=n %}
+    {%- endfor %}
+  </ul>
+</section>
+</div>
+
+{% include quem-faz.html %}
+
+<div class="mod-faixa mod-faixa-areia">
+<section class="container mod-secao" aria-labelledby="h-destaques">
+  <div class="mod-secao-topo">
+    <h2 id="h-destaques">{{ t.destaques_titulo | escape }}</h2>
+    <a class="botao-peq" href="{{ '/projetos/' | prepend: pre | relative_url }}">{{ ui.geral.ver_todos }}</a>
+  </div>
+  <ul class="cartoes" data-sorteio-cartoes="3" data-fixos="{{ fixos_proj }}">
+    {%- for p in destaques limit: qtd_proj %}
+    {% include projeto-item.html projeto=p %}
+    {%- endfor %}
+  </ul>
+</section>
+</div>
+
+<div class="mod-faixa mod-faixa-clara">
+<section class="container mod-secao mod-lista" aria-labelledby="h-recentes">
+  <div class="mod-secao-topo">
+    <h2 id="h-recentes" class="mod-h-roxo">{{ t.recentes_titulo | escape }}</h2>
+    <a class="botao-peq" href="{{ '/producoes/' | prepend: pre | relative_url }}">{{ ui.geral.ver_todas }}</a>
+  </div>
+  <ul class="cartoes">
+    {%- for r in recentes limit: qtd_prod %}
+    {% include producao-item.html producao=r %}
+    {%- endfor %}
+  </ul>
+</section>
+</div>
+
+</div><!-- /mod-folha -->
+
+</div>

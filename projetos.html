@@ -4,15 +4,15 @@ title: Projetos
 tema: projetos
 permalink: /projetos/
 ---
-{%- assign ui = site.data.textos.interface -%}
-{%- assign t = site.data.textos.projetos -%}
-{%- assign projetos = site.projetos | sort_natural: "title" -%}
+{%- include idioma.html -%}
+{%- assign t = D.textos.projetos -%}
+{%- assign projetos = PROJ | sort_natural: "title" -%}
 {%- assign situacoes = projetos | map: "situacao" | uniq | sort -%}
 {%- assign temas_txt = projetos | map: "temas" | join: "|" -%}
 {%- assign temas = temas_txt | split: "|" | uniq | sort_natural -%}
 {% include topo.html titulo=t.titulo lead=t.apresentacao %}
 <div class="container pagina-corpo">
-  <div class="com-filtros" data-filtravel data-unidade="projeto(s) exibido(s).">
+  <div class="com-filtros" data-filtravel data-unidade="{{ ui.filtros.proj_unidade }}">
     <aside class="filtros so-js" aria-label="{{ ui.filtros.proj_nome }}">
       <details class="filtros-det" open>
         <summary>{{ ui.filtros.proj_titulo }}</summary>

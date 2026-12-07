@@ -1,0 +1,16 @@
+# Versão em inglês dos textos gerais (rodapé, contato, descrição). Campo vazio = aparece o português.
+descricao: ''
+contato:
+  endereco: ''
+  assuntos:
+  - Question
+  - Suggestion
+  - Partnership
+  - Other subject
+rodape:
+  sobre: ''
+  complemento: ''
+  assinatura: TrAce · Translation and Accessibility · Salvador, Bahia, Brazil
+  projetos_titulo: Projects
+  acesso_titulo: Quick access
+  apoio_titulo: Support

@@ -1,0 +1,64 @@
+---
+# GERADO AUTOMATICAMENTE por ferramentas/gerar-ingles.py. Não edite aqui: mude o texto original ou o campo em inglês.
+layout: default
+title: News
+tema: noticias
+permalink: /en/noticias/
+lang: en
+---
+{%- include idioma.html -%}
+{%- assign t = D.textos.noticias -%}
+{%- assign todas = NOTI | sort: "date" | reverse -%}
+{%- assign categorias = todas | map: "categoria" | uniq | sort -%}
+{%- assign anos_txt = "" -%}
+{%- for n in todas %}{% assign a = n.date | date: "%Y" %}{% assign anos_txt = anos_txt | append: a | append: "," %}{% endfor -%}
+{%- assign anos = anos_txt | split: "," | uniq | sort | reverse -%}
+{%- assign meses_txt = "" -%}
+{%- for n in todas %}{% assign m = n.date | date: "%m" %}{% assign meses_txt = meses_txt | append: m | append: "," %}{% endfor -%}
+{%- assign meses_usados = meses_txt | split: "," | uniq | sort -%}
+{%- assign nomes_meses = ui.datas.meses -%}
+{% include topo.html titulo=t.titulo lead=t.apresentacao %}
+<div class="container pagina-corpo">
+  <div class="com-filtros" data-filtravel data-unidade="{{ ui.filtros.not_unidade }}">
+    <aside class="filtros so-js" aria-label="{{ ui.filtros.not_nome }}">
+      <details class="filtros-det" open>
+        <summary>{{ ui.filtros.not_titulo }}</summary>
+        <div class="filtros-corpo">
+        <p>{{ ui.filtros.not_ajuda }}</p>
+        <label class="campo" for="busca-lista">{{ ui.geral.buscar }}</label>
+        <input id="busca-lista" type="search" data-busca placeholder="{{ ui.filtros.not_dica }}" autocomplete="off">
+        <fieldset>
+          <legend>{{ ui.filtros.not_categoria }}</legend>
+          {%- for c in categorias %}
+          <label class="opcao"><input type="checkbox" data-grupo="categoria" value="{{ c | slugify }}"><span>{{ c }} <span class="opcao-n">({{ todas | where: "categoria", c | size }})</span></span></label>
+          {%- endfor %}
+        </fieldset>
+        <fieldset>
+          <legend>{{ ui.geral.ano }}</legend>
+          {%- for a in anos %}
+          <label class="opcao"><input type="checkbox" data-grupo="ano" value="{{ a }}"><span>{{ a }}</span></label>
+          {%- endfor %}
+        </fieldset>
+        <fieldset>
+          <legend>{{ ui.filtros.not_mes }}</legend>
+          {%- for m in meses_usados %}
+          {%- assign mi = m | plus: 0 | minus: 1 %}
+          <label class="opcao"><input type="checkbox" data-grupo="mes" value="{{ m }}"><span>{{ nomes_meses[mi] | capitalize }}</span></label>
+          {%- endfor %}
+        </fieldset>
+        <button class="botao-peq" type="button" data-limpar>{{ ui.filtros.limpar }}</button>
+        </div>
+      </details>
+    </aside>
+    <div class="principal">
+      <p class="contagem" role="status" aria-live="polite" data-contagem></p>
+      <h2 class="so-leitor">{{ ui.filtros.not_lista }}</h2>
+      <ul class="noticias-lista">
+        {%- for n in todas %}
+        {% include noticia-cartao.html noticia=n %}
+        {%- endfor %}
+      </ul>
+      <p class="vazio" data-vazio hidden>{{ ui.filtros.not_vazio }}</p>
+    </div>
+  </div>
+</div>

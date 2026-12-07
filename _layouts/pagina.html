@@ -1,9 +1,10 @@
 ---
 layout: default
 ---
-{%- assign ui = site.data.textos.interface -%}
-{%- if page.url == '/quem-somos/' -%}
-{%- assign qs = site.data.textos.quem_somos -%}
+{%- include idioma.html -%}
+{%- assign qs_url = pre | append: '/quem-somos/' -%}{%- assign acess_url = pre | append: '/acessibilidade/' -%}
+{%- if page.url == qs_url -%}
+{%- assign qs = D.textos.quem_somos -%}
 {%- assign imagem = qs.imagem -%}{%- assign imagem_alt = qs.imagem_alt -%}
 {%- capture corpo -%}{{ qs.texto | markdownify }}{%- endcapture -%}
 {%- else -%}
@@ -23,8 +24,8 @@ layout: default
   {%- else %}
   <div class="texto pagina-simples caixa">
     {{ corpo }}
-    {%- if page.url == '/acessibilidade/' %}
-    <p><a class="botao" href="{{ '/contato/' | relative_url }}">{{ ui.geral.ir_contato }}</a></p>
+    {%- if page.url == acess_url %}
+    <p><a class="botao" href="{{ '/contato/' | prepend: pre | relative_url }}">{{ ui.geral.ir_contato }}</a></p>
     {%- endif %}
   </div>
   {%- endif %}
@@ -46,15 +47,15 @@ layout: default
 
   {%- if page.galeria == 'grupo' %}
   <section class="galeria-sec" aria-labelledby="h-galeria">
-    <h2 id="h-galeria">{{ site.data.textos.quem_somos.galeria_titulo | escape }}</h2>
-    {% include galeria.html itens=site.data.galeria_grupo rotulo="Galeria de fotos do grupo" %}
+    <h2 id="h-galeria">{{ D.textos.quem_somos.galeria_titulo | escape }}</h2>
+    {% include galeria.html itens=D.galeria_grupo rotulo=ui.sobre.galeria_rotulo %}
   </section>
   {%- endif %}
 
 
   {%- if site.data.apoio and site.data.apoio.size > 0 %}
   <section class="apoio-faixa" aria-labelledby="h-apoio-pg">
-    <h2 id="h-apoio-pg">{{ site.data.geral.rodape.apoio_titulo | escape }}</h2>
+    <h2 id="h-apoio-pg">{{ D.geral.rodape.apoio_titulo | escape }}</h2>
     <ul>
       {%- for a in site.data.apoio %}
       <li>{% if a.url and a.url != '' %}<a href="{{ a.url }}" target="_blank" rel="noopener noreferrer">{% include img.html nome=a.imagem alt=a.nome sizes="10rem" %}<span class="so-leitor"> {{ ui.geral.outra_guia }}</span></a>{% else %}{% include img.html nome=a.imagem alt=a.nome sizes="10rem" %}{% endif %}</li>
@@ -63,17 +64,17 @@ layout: default
   </section>
   {%- endif %}
 
-  {%- assign ig = site.data.geral.redes.instagram | default: '' -%}
+  {%- assign ig = D.geral.redes.instagram | default: '' -%}
   {%- if page.redes and ig != '' %}
   {%- assign ig_nome = ig | split: '/' | where_exp: "x", "x != ''" | last -%}
   <section class="encontre" aria-labelledby="h-encontre">
-    <h2 id="h-encontre">{{ site.data.textos.quem_somos.encontre_titulo | escape }}</h2>
+    <h2 id="h-encontre">{{ D.textos.quem_somos.encontre_titulo | escape }}</h2>
     <ul class="encontre-lista">
       <li><a href="{{ ig }}" target="_blank" rel="noopener noreferrer">
         <span class="encontre-icone" aria-hidden="true"><svg class="icone" focusable="false"><use href="#i-instagram"></use></svg></span>
         <span class="encontre-texto"><strong>Instagram</strong><span>@{{ ig_nome }}</span><span class="so-leitor"> {{ ui.geral.outra_guia }}</span></span>
       </a></li>
-      <li><a href="{{ '/contato/' | relative_url }}">
+      <li><a href="{{ '/contato/' | prepend: pre | relative_url }}">
         <span class="encontre-icone" aria-hidden="true"><svg class="icone" focusable="false"><use href="#i-email"></use></svg></span>
         <span class="encontre-texto"><strong>{{ ui.sobre.fale }}</strong><span>{{ ui.sobre.pagina_contato }}</span></span>
       </a></li>

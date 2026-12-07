@@ -1,17 +1,18 @@
-{%- assign ui = site.data.textos.interface -%}
+{%- include idioma.html -%}
 <header class="cabecalho" id="topo">
   <div class="cabecalho-int">
-    <a class="marca" href="{{ '/' | relative_url }}">
+    <a class="marca" href="{{ '/' | prepend: pre | relative_url }}">
       {% include img.html nome="logo/trace-logo" alt=ui.geral.logo_alt sizes="160px" eager=true %}
     </a>
     <button class="nav-botao" type="button" data-nav-botao aria-controls="menu-principal" aria-expanded="false">{{ ui.geral.menu }}</button>
     <div class="menu-bloco" id="menu-principal" data-nav>
     <nav aria-label="{{ ui.geral.nav_principal }}">
       <ul class="nav-lista">
-        {%- for item in site.data.navegacao -%}
+        {%- for item in D.navegacao -%}
         {%- assign aqui = '' -%}
-        {%- if item.url == '/' -%}
-          {%- if page.url == '/' -%}{%- assign aqui = 'page' -%}{%- endif -%}
+        {%- assign home_url = pre | append: '/' -%}
+        {%- if item.url == home_url -%}
+          {%- if page.url == home_url -%}{%- assign aqui = 'page' -%}{%- endif -%}
         {%- elsif page.url == item.url -%}
           {%- assign aqui = 'page' -%}
         {%- else -%}
@@ -37,12 +38,13 @@
             {%- endfor %}
           </ul>
           {%- elsif item.auto == 'projetos' %}
-          {%- assign sub_projetos = site.projetos | where_exp: "p", "p.par == nil" | where_exp: "p", "p.guarda_chuva == nil" | sort_natural: "title" -%}
+          {%- assign sub_projetos = PROJ | where_exp: "p", "p.par == nil" | where_exp: "p", "p.guarda_chuva == nil" | sort_natural: "title" -%}
           {%- assign menu_n = forloop.index -%}
+          {%- assign projetos_url = pre | append: '/projetos/' -%}
           <ul class="submenu" id="sub-{{ forloop.index }}">
-            <li class="tema-projetos"><a href="{{ '/projetos/' | relative_url }}"{% if page.url == '/projetos/' %} aria-current="page"{% endif %}>{{ ui.geral.todos_projetos }}</a></li>
+            <li class="tema-projetos"><a href="{{ '/projetos/' | prepend: pre | relative_url }}"{% if page.url == projetos_url %} aria-current="page"{% endif %}>{{ ui.geral.todos_projetos }}</a></li>
             {%- for p in sub_projetos %}
-            {%- assign filhos_menu = site.projetos | where: "guarda_chuva", p.title | sort_natural: "title" -%}
+            {%- assign filhos_menu = PROJ | where: "guarda_chuva", p.title | sort_natural: "title" -%}
             {%- if filhos_menu.size > 0 %}
             {%- assign aqui_gc = '' -%}
             {%- if page.url == p.url or page.guarda_chuva == p.title -%}{%- assign aqui_gc = 'true' -%}{%- endif %}
@@ -54,7 +56,7 @@
               <ul class="subsubmenu" id="subsub-{{ forloop.index }}">
                 {%- for f in filhos_menu %}
                 <li class="tema-projetos"><a href="{{ f.url | relative_url }}"{% if page.url == f.url %} aria-current="page"{% endif %}>{{ f.title }}</a></li>
-                {%- assign versoes = site.projetos | where: "par", f.title | sort_natural: "title" %}
+                {%- assign versoes = PROJ | where: "par", f.title | sort_natural: "title" %}
                 {%- for v in versoes %}
                 <li class="tema-projetos"><a href="{{ v.url | relative_url }}"{% if page.url == v.url %} aria-current="page"{% endif %}>{{ v.title }}</a></li>
                 {%- endfor %}
@@ -71,17 +73,18 @@
         {%- endfor %}
       </ul>
     </nav>
-    <form class="busca-topo" role="search" aria-label="{{ ui.geral.busca_rapida }}" action="{{ '/busca/' | relative_url }}" method="get">
+    <form class="busca-topo" role="search" aria-label="{{ ui.geral.busca_rapida }}" action="{{ '/busca/' | prepend: pre | relative_url }}" method="get">
       <label class="so-leitor" for="busca-topo">{{ ui.geral.buscar_acervo }}</label>
       <input id="busca-topo" name="q" type="search" placeholder="{{ ui.geral.buscar }}" enterkeyhint="search" autocomplete="off">
       <button type="submit"><span class="so-leitor">{{ ui.geral.buscar }}</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.5 4.5a6 6 0 1 0 3.78 10.66l4.28 4.28 1.44-1.44-4.28-4.28A6 6 0 0 0 10.5 4.5Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg></button>
     </form>
     </div>
     <button class="acess-botao so-js" type="button" data-acess-botao aria-expanded="false" aria-controls="painel-acess">{{ ui.geral.acessibilidade }}</button>
-    {%- if site.data.geral.seletor_idioma %}
-    <div class="idioma" role="group" aria-label="Idioma / Language">
-      <a href="{{ page.url | relative_url }}" lang="pt-BR" aria-current="true">PT</a>
-      <a href="{{ '/en/' | relative_url }}" lang="en" hreflang="en">EN</a>
+    {%- if D.geral.seletor_idioma and page.url != '/404.html' %}
+    {%- if idi == 'en' %}{% assign url_pt = page.url | remove_first: '/en' %}{% assign url_en = page.url %}{% else %}{% assign url_pt = page.url %}{% assign url_en = '/en' | append: page.url %}{% endif %}
+    <div class="idioma" role="group" aria-label="{{ ui.geral.idioma_rotulo }}">
+      <a href="{{ url_pt | relative_url }}" lang="pt-BR" hreflang="pt-BR"{% if idi != 'en' %} aria-current="true"{% endif %} title="{{ D.textos.interface.geral.pt_nome }}">PT</a>
+      <a href="{{ url_en | relative_url }}" lang="en" hreflang="en"{% if idi == 'en' %} aria-current="true"{% endif %} title="English">EN</a>
     </div>
     {%- endif %}
   </div>

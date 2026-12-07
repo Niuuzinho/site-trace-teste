@@ -1,11 +1,11 @@
-{%- assign ui = site.data.textos.interface -%}
+{%- include idioma.html -%}
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: 'pt-BR' }}">
+<html lang="{% if idi == 'en' %}en{% else %}{{ site.lang | default: 'pt-BR' }}{% endif %}">
 <head>
 {% include head.html %}
 </head>
 {%- assign tema = page.tema | default: 'inicio' -%}
-{%- if page.collection == 'projetos' -%}{%- assign tema = 'projetos' -%}{%- elsif page.collection == 'producoes' -%}{%- assign tema = 'producoes' -%}{%- elsif page.collection == 'noticias' -%}{%- assign tema = 'noticias' -%}{%- endif -%}
+{%- if page.collection contains 'projetos' -%}{%- assign tema = 'projetos' -%}{%- elsif page.collection contains 'producoes' -%}{%- assign tema = 'producoes' -%}{%- elsif page.collection contains 'noticias' -%}{%- assign tema = 'noticias' -%}{%- endif -%}
 <body data-tema="{{ tema }}">
 {% include icones.html %}
 <a class="pular" href="#conteudo">{{ ui.geral.pular }}</a>
@@ -14,6 +14,7 @@
 {{ content }}
 </main>
 {% include footer.html %}
+<script type="application/json" id="textos-js">{{ ui.js | jsonify }}</script>
 <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
 </body>
 </html>

@@ -1,0 +1,62 @@
+---
+# GERADO AUTOMATICAMENTE por ferramentas/gerar-ingles.py. Não edite aqui: mude o texto original ou o campo em inglês.
+layout: default
+title: Projects
+tema: projetos
+permalink: /en/projetos/
+lang: en
+---
+{%- include idioma.html -%}
+{%- assign t = D.textos.projetos -%}
+{%- assign projetos = PROJ | sort_natural: "title" -%}
+{%- assign situacoes = projetos | map: "situacao" | uniq | sort -%}
+{%- assign temas_txt = projetos | map: "temas" | join: "|" -%}
+{%- assign temas = temas_txt | split: "|" | uniq | sort_natural -%}
+{% include topo.html titulo=t.titulo lead=t.apresentacao %}
+<div class="container pagina-corpo">
+  <div class="com-filtros" data-filtravel data-unidade="{{ ui.filtros.proj_unidade }}">
+    <aside class="filtros so-js" aria-label="{{ ui.filtros.proj_nome }}">
+      <details class="filtros-det" open>
+        <summary>{{ ui.filtros.proj_titulo }}</summary>
+        <div class="filtros-corpo">
+        <p>{{ ui.filtros.proj_ajuda }}</p>
+        <label class="campo" for="busca-lista">{{ ui.geral.buscar }}</label>
+        <input id="busca-lista" type="search" data-busca placeholder="{{ ui.filtros.proj_dica }}" autocomplete="off">
+        <fieldset>
+          <legend>{{ ui.filtros.proj_status }}</legend>
+          {%- for s in situacoes %}
+          <label class="opcao"><input type="checkbox" data-grupo="situacao" value="{{ s | slugify }}"><span>{{ s }}</span></label>
+          {%- endfor %}
+        </fieldset>
+        <div data-modo="todos">
+          <fieldset>
+            <legend>{{ ui.filtros.proj_temas }}</legend>
+            {%- for t in temas %}
+            <label class="opcao"><input type="checkbox" data-grupo="temas" value="{{ t | slugify }}"><span>{{ t }}</span></label>
+            {%- endfor %}
+          </fieldset>
+        </div>
+        <button class="botao-peq" type="button" data-limpar>{{ ui.filtros.limpar }}</button>
+        </div>
+      </details>
+    </aside>
+    <div class="principal quadro">
+      <div class="quadro-topo">
+        <h2>{{ ui.filtros.proj_lista }}</h2>
+        <p class="contagem" role="status" aria-live="polite" data-contagem></p>
+      </div>
+      <ul class="cartoes">
+        {%- for p in projetos %}
+        {% include projeto-item.html projeto=p filtravel=true %}
+        {%- endfor %}
+      </ul>
+      <p class="vazio" data-vazio hidden>{{ ui.filtros.proj_vazio }}</p>
+    </div>
+  </div>
+</div>
+<div id="info-versao" class="pop-versao" popover role="dialog" aria-labelledby="info-versao-t">
+  <button class="btn-x" type="button" popovertarget="info-versao" popovertargetaction="hide" aria-label="{{ ui.geral.fechar }}" title="{{ ui.geral.fechar }}"></button>
+  <h2 id="info-versao-t">{{ ui.projetos.versoes }}</h2>
+  <p><strong class="sigla sigla-pp">PP</strong> {{ ui.projetos.e_versao }} <strong>{{ ui.projetos.pp }}</strong>.</p>
+  <p><strong class="sigla sigla-lla">LLA</strong> {{ ui.projetos.e_versao }} <strong>{{ ui.projetos.lla }}</strong>.</p>
+</div>

@@ -1,0 +1,82 @@
+# Etiquetas em português e a tradução em inglês. Editável pelo painel. Em branco = aparece em português.
+# Palavras novas são acrescentadas aqui automaticamente.
+situacoes:
+- pt: Em andamento
+  en: In progress
+- pt: Em breve
+  en: Coming soon
+temas:
+- pt: Teste
+  en: Test
+- pt: Libras
+  en: Libras (Brazilian Sign Language)
+- pt: audiodescrição
+  en: audio description
+- pt: pesquisa
+  en: research
+- pt: livro
+  en: book
+- pt: acervo
+  en: archive
+- pt: livro multiformato
+  en: multiformat book
+- pt: leitura fácil
+  en: easy read
+- pt: site
+  en: website
+- pt: acessibilidade
+  en: accessibility
+- pt: web
+  en: web
+tipos:
+- pt: Artigo
+  en: Article
+- pt: Capítulo
+  en: Chapter
+- pt: Dissertação
+  en: Master's thesis
+- pt: TCC
+  en: Undergraduate thesis
+- pt: Videolivro
+  en: Video book
+categorias:
+- pt: Evento
+  en: Event
+- pt: Publicação
+  en: Publication
+- pt: Aviso
+  en: Notice
+funcoes:
+- pt: Coordenadora do Grupo
+  en: Group Coordinator
+- pt: Membro
+  en: Member
+- pt: Ouvinte
+  en: ''
+- pt: Consultora em AD
+  en: AD Consultant
+- pt: Consultor
+  en: Consultant
+- pt: Consultor AD
+  en: AD Consultant
+- pt: Consultora
+  en: Consultant
+menu:
+- pt: Início
+  en: Home
+- pt: TrAce
+  en: TrAce
+- pt: Sobre nós
+  en: About us
+- pt: Membros
+  en: Members
+- pt: Acessibilidade
+  en: Accessibility
+- pt: Projetos
+  en: Projects
+- pt: Produções
+  en: Publications
+- pt: Notícias
+  en: News
+- pt: Contato
+  en: Contact

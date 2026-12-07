@@ -22,6 +22,10 @@ geral:
   ver_todos: Ver todos
   email: E-mail
   as_noticias: as notícias
+  idioma_rotulo: Idioma / Language
+  trocar_idioma: Ver esta página em inglês
+  pt_nome: Português
+  en_nome: English
 painel:
   titulo: Leitura e acessibilidade
   intro: Você pode ajustar o texto, o contraste e o movimento da interface conforme sua preferência.
@@ -53,16 +57,25 @@ carrossel:
   anterior: Anterior
   proximo: Próximo
   ir_slide: Ir para o slide
+  padrao: Destaques
 membros:
   ver_perfil: Ver projetos e produções
   areas: Áreas de atuação
   copiar_email: Copiar e-mail
   escrever_email: Escrever e-mail
+  projetos_lista: Projetos
+  producoes_lista: Produções
+  perfil_vazio: Ainda não há projetos ou produções ligados a esta pessoa.
+  email_de: E-mail de
+  lattes_de: Currículo Lattes de
+  linkedin_de: LinkedIn de
+  email: E-mail
 galeria:
   ampliar: Ampliar imagem
   ampliada: Imagem ampliada
   anterior: Anterior
   proxima: Próxima
+  rotulo_padrao: Galeria de imagens
 producoes:
   ler: Ler produção
   resumo: Resumo
@@ -75,6 +88,7 @@ producoes:
   formatos_ajuda: 'Para Zotero, Mendeley e EndNote:'
   bibtex: Baixar BibTeX
   ris: Baixar RIS
+  tcc_nome: Trabalho de Conclusão de Curso
 projetos:
   conhecer: Conhecer o projeto
   versao_texto: Versão do texto desta página
@@ -99,6 +113,10 @@ projetos:
   equipe: Equipe e manutenção
   versoes: Versões do projeto
   e_versao: é a versão em
+  galeria_rotulo: Galeria de imagens do projeto
+  video_de: Vídeo do projeto
+  versao_em: versão em
+  abrir_versoes: Abrir explicação das versões
 video:
   carregar: Carregar vídeo
   assistir: Assistir no YouTube
@@ -108,6 +126,7 @@ noticias:
 sobre:
   fale: Fale com a gente
   pagina_contato: Página de contato
+  galeria_rotulo: Galeria de fotos do grupo
 inicio:
   ultimas: Últimas notícias
 filtros:
@@ -135,6 +154,9 @@ filtros:
   not_mes: Mês
   not_lista: Lista de notícias
   not_vazio: Nenhuma notícia corresponde aos filtros atuais.
+  proj_unidade: projeto(s) exibido(s).
+  prod_unidade: produção(ões) exibida(s).
+  not_unidade: notícia(s) exibida(s).
 contato:
   nome: Nome
   assunto: Assunto
@@ -144,5 +166,62 @@ contato:
 busca:
   nome: Buscar em todo o acervo
   rotulo: Buscar projetos e produções
-
-# Conferido em 07/12 (9)
+  sem_js_a: A busca precisa de JavaScript. Você pode navegar pelas listas de
+  sem_js_b: e de
+  projetos: projetos
+  producoes: produções
+  tipo_projeto: Projeto
+  tipo_noticia: Notícia
+paginas:
+  inicio: Início
+  quem_somos: Quem somos
+  membros: Membros
+  projetos: Projetos
+  producoes: Produções
+  noticias: Notícias
+  contato: Contato
+  busca: Busca
+  acessibilidade: Declaração de acessibilidade
+datas:
+  formato: '%d/%m/%Y'
+  meses_curtos:
+  - jan
+  - fev
+  - mar
+  - abr
+  - mai
+  - jun
+  - jul
+  - ago
+  - set
+  - out
+  - nov
+  - dez
+  meses:
+  - janeiro
+  - fevereiro
+  - março
+  - abril
+  - maio
+  - junho
+  - julho
+  - agosto
+  - setembro
+  - outubro
+  - novembro
+  - dezembro
+js:
+  video_padrao: Vídeo
+  busca_falha: Não foi possível carregar o índice de busca.
+  busca_achados: '{n} resultado(s) encontrado(s).'
+  busca_nenhum: Nenhum resultado para essa busca.
+  email_copiado: E-mail copiado.
+  email_falha: Não foi possível copiar sozinho. Selecione o e-mail acima e copie.
+  form_demo: Formulário demonstrativo. Os dados não são enviados nesta versão do site.
+  form_enviando: Enviando...
+  form_enviado: Mensagem enviada. Obrigado pelo contato!
+  form_falha: Não foi possível enviar agora. Tente novamente em instantes.
+  citacao_rotulo_ok: Citação copiada
+  citacao_aviso_ok: Citação copiada.
+  citacao_falha: Não foi possível copiar sozinho. Selecione a citação e copie.
+  slide_x_de_y: Slide {n} de {total}

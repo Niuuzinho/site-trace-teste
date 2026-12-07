@@ -1,10 +1,11 @@
 ---
 layout: default
 ---
-{%- assign ui = site.data.textos.interface -%}
-{%- assign proj = site.projetos | where: "title", page.projeto | first -%}
-{%- capture chips -%}<li class="chip-forte">{% include icone-tipo.html tipo=page.tipo %}{{ page.tipo }}</li><li>{{ page.ano }}</li>{%- endcapture -%}
-{% include topo.html titulo=page.title pai="Produções" pai_url="/producoes/" chips=chips %}
+{%- include idioma.html -%}
+{%- assign proj = PROJ | where: "title", page.projeto | first -%}
+{%- assign tipo_icone = page.tipo_chave | default: page.tipo -%}
+{%- capture chips -%}<li class="chip-forte">{% include icone-tipo.html tipo=tipo_icone %}{{ page.tipo }}</li><li>{{ page.ano }}</li>{%- endcapture -%}
+{% include topo.html titulo=page.title pai=ui.paginas.producoes pai_url="/producoes/" chips=chips %}
 <div class="container pagina-corpo">
   <div class="com-ficha prod-pagina">
     <div class="bloco-a">
@@ -23,7 +24,7 @@ layout: default
     </div>
     <aside class="ficha-card ficha-prod" aria-labelledby="h-ficha">
       <div class="ficha-topo">
-        <span class="ficha-icone">{% include icone-tipo.html tipo=page.tipo %}</span>
+        <span class="ficha-icone">{% include icone-tipo.html tipo=tipo_icone %}</span>
         <div class="ficha-titulos"><h2 id="h-ficha">{{ ui.producoes.ficha }}</h2><p class="ficha-tipo">{{ page.tipo }}</p></div>
         <p class="ficha-ano"><span class="so-leitor">{{ ui.geral.ano }} </span>{{ page.ano }}</p>
       </div>

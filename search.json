@@ -2,17 +2,18 @@
 layout: null
 permalink: /search.json
 ---
+{%- include idioma.html -%}
 [
-{%- assign todos = site.projetos | concat: site.producoes | concat: site.noticias -%}
+{%- assign todos = PROJ | concat: PROD | concat: NOTI -%}
 {%- for d in todos %}
   {
     "titulo": {{ d.title | jsonify }},
     "url": {{ d.url | relative_url | jsonify }},
-    "tipo": {% if d.collection == 'projetos' %}"Projeto"{% elsif d.collection == 'noticias' %}"Notícia"{% else %}{{ d.tipo | jsonify }}{% endif %},
-    "ano": {% if d.collection == 'noticias' %}{{ d.date | date: '%Y' | jsonify }}{% else %}{{ d.ano | jsonify }}{% endif %},
-    "resumo": {% if d.collection == 'projetos' %}{{ d.cartao.resumo | jsonify }}{% else %}{{ d.resumo | jsonify }}{% endif %},
+    "tipo": {% if d.collection contains 'projetos' %}{{ ui.busca.tipo_projeto | jsonify }}{% elsif d.collection contains 'noticias' %}{{ ui.busca.tipo_noticia | jsonify }}{% else %}{{ d.tipo | jsonify }}{% endif %},
+    "ano": {% if d.collection contains 'noticias' %}{{ d.date | date: '%Y' | jsonify }}{% else %}{{ d.ano | jsonify }}{% endif %},
+    "resumo": {% if d.collection contains 'projetos' %}{{ d.cartao.resumo | jsonify }}{% else %}{{ d.resumo | jsonify }}{% endif %},
     "projeto": {{ d.projeto | jsonify }},
-    "temas": {% if d.collection == 'projetos' %}{{ d.temas | jsonify }}{% elsif d.collection == 'noticias' %}[]{% else %}{{ d.palavras_chave | jsonify }}{% endif %}
+    "temas": {% if d.collection contains 'projetos' %}{{ d.temas | jsonify }}{% elsif d.collection contains 'noticias' %}[]{% else %}{{ d.palavras_chave | jsonify }}{% endif %}
   }{% unless forloop.last %},{% endunless %}
 {%- endfor %}
 ]
