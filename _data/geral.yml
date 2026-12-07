@@ -23,5 +23,5 @@ rodape:
 
 # Conferido em 07/12 (10)
 
-# Seletor PT | EN no cabeçalho. Deixe false até as páginas em inglês existirem.
-seletor_idioma: false
+# Seletor PT | EN no cabeçalho. Ligado em teste: o EN ainda leva à página 404.
+seletor_idioma: true

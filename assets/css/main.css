@@ -3364,3 +3364,8 @@ html[data-contraste="alto"] .sec-equipe .equipe .eq-funcao { background: var(--t
   .idioma a[aria-current="true"] { background: var(--tinta); color: var(--papel); }
 }
 html[data-contraste="alto"] .idioma a[aria-current="true"] { outline: 2px solid var(--papel); outline-offset: -4px; }
+
+/* Busca do topo aberta: sem o contorno duplo, só a borda fina */
+.js .busca-topo.aberta input:focus,
+.js .busca-topo.aberta input:focus-visible { outline: none; box-shadow: 0 0.6rem 1.6rem rgba(0, 0, 0, 0.18); }
+.js .busca-topo.aberta input { border: 1px solid var(--borda); }
