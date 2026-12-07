@@ -42,7 +42,7 @@ content:
         list: true
         fields:
           - { name: imagem, label: "Imagem do slide", type: image, options: { media: imagens, path: imagens-novas/banners, extensions: [jpg, jpeg, png, webp] }, description: "Aparece grande no carrossel da faixa 'Avisos e novidades', na página inicial. Use a mesma proporção em todos os slides." }
-          - { name: alt, label: "Descrição da imagem (para quem não enxerga)", type: text, description: "Não aparece na tela: é lida por leitores de tela. Descreva o que aparece, incluindo os textos da imagem. Não deixe vazio." }
+          - { name: alt, label: "Descrição da imagem [para leitores de tela]", type: text, description: "Não aparece na tela: é lida por leitores de tela. Descreva o que aparece, incluindo os textos da imagem. Não deixe vazio." }
       - name: quem_faz
         label: "Faixa 'Quem faz o TrAce' (Início e Quem somos)"
         type: file
@@ -62,7 +62,7 @@ content:
         path: _data/textos/quem_somos.yml
         fields:
           - { name: imagem, label: "Quem somos: foto principal", type: image, options: { media: imagens, path: imagens-novas/banners, extensions: [jpg, jpeg, png, webp] }, description: "Aparece ao lado do texto de apresentação, no topo da página Quem somos." }
-          - { name: imagem_alt, label: "Descrição da foto (para quem não enxerga)", type: text, description: "Não aparece na tela: é lida por leitores de tela." }
+          - { name: imagem_alt, label: "Descrição da foto [para leitores de tela]", type: text, description: "Não aparece na tela: é lida por leitores de tela." }
           - { name: texto, label: "Quem somos: texto de apresentação do grupo", type: text, description: "Aparece ao lado da foto principal, na página Quem somos. Deixe uma linha em branco entre um parágrafo e outro." }
           - { name: galeria_titulo, label: "Quem somos: título da galeria de fotos", type: string, description: "Aparece na faixa colorida acima da grade de fotos, na página Quem somos." }
           - { name: encontre_titulo, label: "Quem somos: título do bloco final (Instagram e contato)", type: string, description: "Aparece no bloco escuro do fim da página Quem somos, junto dos botões de Instagram e Contato." }
@@ -73,7 +73,7 @@ content:
         list: true
         fields:
           - { name: imagem, label: "Foto da galeria", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] }, description: "Aparece como miniatura quadrada na galeria da página Quem somos e, ao clicar, ampliada." }
-          - { name: alt, label: "Descrição da foto (para quem não enxerga)", type: text, description: "Não aparece na tela: é lida por leitores de tela." }
+          - { name: alt, label: "Descrição da foto [para leitores de tela]", type: text, description: "Não aparece na tela: é lida por leitores de tela." }
           - { name: legenda, label: "Legenda", type: string, description: "Aparece ao passar o mouse sobre a miniatura e embaixo da foto ampliada." }
       - name: membros_textos
         label: "Membros: textos e títulos da página"
@@ -149,7 +149,7 @@ content:
             fields:
               - { name: subtitulo, label: "Frase de apoio (abaixo do nome)", type: string, description: "Aparece em amarelo, abaixo do nome, na faixa do topo da página do projeto." }
               - { name: capa, label: "Imagem do topo da página do projeto", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] }, description: "Aparece como banner largo (cortado em formato panorâmico) no alto da página do projeto, abaixo da faixa colorida." }
-              - { name: capa_alt, label: "Descrição da imagem do topo (para quem não enxerga)", type: text, description: "Não aparece na tela: é lida por leitores de tela." }
+              - { name: capa_alt, label: "Descrição da imagem do topo [para leitores de tela]", type: text, description: "Não aparece na tela: é lida por leitores de tela." }
           - { name: body, label: "Texto da seção 'Sobre o projeto'", type: rich-text, description: "Aparece na página do projeto, abaixo do banner, na caixa à esquerda da ficha." }
           - name: ficha
             label: "Ficha do projeto (o que ficar vazio some)"
@@ -172,7 +172,7 @@ content:
             list: true
             fields:
               - { name: imagem, label: "Foto", type: image, options: { media: imagens, path: imagens-novas/projetos, extensions: [jpg, jpeg, png, webp] } }
-              - { name: alt, label: "Descrição da foto (para quem não enxerga)", type: text }
+              - { name: alt, label: "Descrição da foto [para leitores de tela]", type: text }
               - { name: legenda, label: "Legenda", type: string }
           - name: midia
             label: "Vídeo e arquivo para baixar"
@@ -190,7 +190,7 @@ content:
               - { name: nome, label: "Nome da pessoa", type: string, description: "Aparece no cartão da equipe. Escreva igual ao nome em Membros, para o projeto aparecer no perfil dela." }
               - { name: texto, label: "O que a pessoa fez no projeto", type: text, description: "Aparece no cartão da pessoa, na seção Equipe." }
               - { name: foto, label: "Foto da pessoa", type: image, options: { media: imagens, path: imagens-novas/membros, extensions: [jpg, jpeg, png, webp] } }
-              - { name: alt, label: "Descrição da foto (para quem não enxerga)", type: text }
+              - { name: alt, label: "Descrição da foto [para leitores de tela]", type: text }
           - { name: par, label: "Avançado: versão LLA, de qual projeto? (só se esta página for a versão LLA)", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title }, description: "Escolha o projeto original. Nos outros projetos, deixe vazio." }
           - { name: guarda_chuva, label: "Avançado: faz parte de qual projeto guarda-chuva? (opcional)", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title }, description: "Ex.: um livro que faz parte do Projeto Era Uma Vez. A página do guarda-chuva mostra os livros dele. Nas versões LLA, deixe vazio." }
           - { name: permalink, label: "Avançado: endereço da página (só versões LLA)", type: string, hidden: true }
@@ -252,9 +252,9 @@ content:
           - { name: title, label: "Título da notícia", type: string, required: true, description: "Aparece na lista de notícias, na página inicial e no topo da página da notícia." }
           - { name: date, label: "Data da notícia", type: date, description: "Aparece em cada linha da lista e define a ordem (a mais recente primeiro) e os filtros de ano e mês." }
           - { name: categoria, label: "Categoria", type: select, options: { values: [Aviso, Evento, Publicação] }, description: "Aparece em cada linha da lista e vira filtro na página Notícias." }
-          - { name: resumo, label: "Resumo curto (aparece na lista)", type: text, description: "Aparece embaixo do título, na lista de notícias e na página inicial." }
           - { name: imagem, label: "Imagem da notícia (opcional)", type: image, options: { media: imagens, path: imagens-novas/noticias, extensions: [jpg, jpeg, png, webp] }, description: "Aparece só na página da notícia, não na lista." }
-          - { name: imagem_alt, label: "Descrição da imagem (para quem não enxerga)", type: text, description: "Não aparece na tela: é lida por leitores de tela." }
+          - { name: imagem_alt, label: "Descrição da imagem [para leitores de tela]", type: text, description: "Não aparece na tela: é lida por leitores de tela." }
+          - { name: resumo, label: "Resumo curto (aparece na lista)", type: text, description: "Aparece embaixo do título, na lista de notícias e na página inicial." }
           - { name: body, label: "Texto da notícia", type: rich-text, description: "Aparece na página da notícia." }
 
   # =================================================================== CONTATO
