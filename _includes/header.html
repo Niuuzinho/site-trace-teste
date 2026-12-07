@@ -81,7 +81,7 @@
     </div>
     <button class="acess-botao so-js" type="button" data-acess-botao aria-expanded="false" aria-controls="painel-acess">{{ ui.geral.acessibilidade }}</button>
     {%- if D.geral.seletor_idioma and page.url != '/404.html' and page.url != '/en/erro/' %}
-    {%- if idi == 'en' %}{% assign url_pt = page.url | remove_first: '/en' %}{% assign url_en = page.url %}{% else %}{% assign url_pt = page.url %}{% assign url_en = '/en' | append: page.url %}{% endif %}
+    {%- if idi == 'en' %}{% assign url_pt = page.url | remove_first: '/en' %}{% assign url_en = page.url %}{% else %}{% assign url_pt = page.url %}{% assign url_en = '/en' | append: page.url %}{% comment %}página de projeto/produção sem tradução: o EN leva para a lista em inglês{% endcomment %}{% if page.collection == 'projetos' or page.collection == 'producoes' %}{% if page.collection == 'projetos' %}{% assign dest_en = site.projetos_en | where: 'url', url_en | first %}{% assign lista_en = '/en/projetos/' %}{% else %}{% assign dest_en = site.producoes_en | where: 'url', url_en | first %}{% assign lista_en = '/en/producoes/' %}{% endif %}{% unless dest_en %}{% assign url_en = lista_en %}{% endunless %}{% endif %}{% endif %}
     <div class="idioma" role="group" aria-label="{{ ui.geral.idioma_rotulo }}">
       <a href="{{ url_pt | relative_url }}" lang="pt-BR" hreflang="pt-BR"{% if idi != 'en' %} aria-current="true"{% endif %} title="{{ D.textos.interface.geral.pt_nome }}">PT</a>
       <a href="{{ url_en | relative_url }}" lang="en" hreflang="en"{% if idi == 'en' %} aria-current="true"{% endif %} title="English">EN</a>

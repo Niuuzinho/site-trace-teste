@@ -140,8 +140,21 @@ def mapa_titulos(pasta):
     return m
 
 
+def traduzidos(pasta):
+    """títulos (em português) dos itens que já têm título em inglês"""
+    t = set()
+    for f in os.listdir(pasta):
+        if f.endswith(".md"):
+            fm, _ = ler_doc(f"{pasta}/{f}")
+            if str((fm.get("en") or {}).get("title") or "").strip():
+                t.add(fm.get("title"))
+    return t
+
+
 MAP_PROJ = mapa_titulos("_projetos")
 MAP_PROD = mapa_titulos("_producoes")
+TRAD_PROJ = traduzidos("_projetos")
+TRAD_PROD = traduzidos("_producoes")
 
 
 def mesclar_item(pt, en, campos):
@@ -163,6 +176,12 @@ def gerar_colecao(pasta, saida, tipo):
         fm, corpo = ler_doc(f"{pasta}/{f}")
         fm = copy.deepcopy(fm)
         en = fm.pop("en", None) or {}
+        # projeto e produção sem título em inglês = ainda não traduzido: não vai para o site em inglês
+        if tipo in ("projeto", "producao") and not str(en.get("title") or "").strip():
+            alvo = f"{saida}/{f}"
+            if os.path.exists(alvo):
+                os.remove(alvo); mudou.append(f"{alvo} (sem tradução, apagado)")
+            continue
         fm["title"] = pick(en.get("title"), fm.get("title"))
         fm["lang"] = "en"
         if fm.get("permalink"):
@@ -222,8 +241,8 @@ for f in sorted(os.listdir("_data/textos")):
     en = ler_yaml(f"_data/ingles/textos/{f}", {})
     m = mesclar(pt, en)
     if nome == "inicio":
-        m["projetos_inicio"] = [MAP_PROJ.get(t, t) for t in (m.get("projetos_inicio") or [])]
-        m["producoes_inicio"] = [MAP_PROD.get(t, t) for t in (m.get("producoes_inicio") or [])]
+        m["projetos_inicio"] = [MAP_PROJ.get(t, t) for t in (m.get("projetos_inicio") or []) if t in TRAD_PROJ]
+        m["producoes_inicio"] = [MAP_PROD.get(t, t) for t in (m.get("producoes_inicio") or []) if t in TRAD_PROD]
     gravar_dado(f"textos/{nome}", m)
 
 gravar_dado("geral", mesclar(ler_yaml("_data/geral.yml", {}), ler_yaml("_data/ingles/geral.yml", {})))

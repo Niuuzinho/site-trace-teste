@@ -237,7 +237,7 @@ content:
             type: object
             description: Preencha só o que quiser mudar. O que ficar vazio aparece em português na versão em inglês.
             fields:
-            - {name: title, label: Nome do projeto (em inglês), type: string, description: Vazio = aparece o texto em português.}
+            - {name: title, label: Nome do projeto (em inglês), type: string, description: "Preencher faz o projeto aparecer no site em inglês. Vazio = o projeto não aparece em inglês."}
             - name: cartao
               label: Cartão do projeto
               type: object
@@ -349,7 +349,7 @@ content:
             type: object
             description: Preencha só o que quiser mudar. O que ficar vazio aparece em português na versão em inglês.
             fields:
-            - {name: title, label: Título da produção (em inglês), type: string, description: Vazio = aparece o texto em português.}
+            - {name: title, label: Título da produção (em inglês), type: string, description: "Preencher faz a produção aparecer no site em inglês. Vazio = a produção não aparece em inglês."}
             - {name: resumo, label: Resumo curto (em inglês), type: text, description: Vazio = aparece o texto em português.}
             - {name: citacao, label: Como citar (em inglês), type: text, description: Vazio = aparece o texto em português.}
             - {name: palavras_chave, label: Palavras-chave (em inglês), type: string, list: true, description: Vazio = aparece o texto em português.}
