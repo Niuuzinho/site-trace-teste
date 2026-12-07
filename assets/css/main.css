@@ -3312,3 +3312,10 @@ body[data-tema="noticias"] .noticia-item { grid-template-columns: 4.75rem minmax
 html[data-escuro] body[data-tema="noticias"] .noticia-item .noticia-seta { filter: none; border-left-color: #3a4f52; background-color: transparent; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cpath d='M3 12h25M19 3l9 9-9 9' fill='none' stroke='%23f1b4c9' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 html[data-contraste] body[data-tema="noticias"] .noticia-item .noticia-seta { border-left: 2px solid var(--tinta); background-color: transparent; }
 @media (prefers-reduced-motion: reduce) { body[data-tema="noticias"] .noticia-item .noticia-seta { transition: none; } }
+
+/* Notícias (lista): bloco da data encostado em todos os cantos da linha (esquerda, em cima e embaixo) */
+body[data-tema="noticias"] .noticia-item .noticia-data { margin: 0; border-radius: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+@media (max-width: 39.99em) {
+  body[data-tema="noticias"] .noticia-item { padding: 0; }
+  body[data-tema="noticias"] .noticia-item .noticia-info { padding: var(--e3) var(--e3) var(--e3) 0; }
+}
