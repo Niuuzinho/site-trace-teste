@@ -485,6 +485,7 @@ content:
         path: _data/geral.yml
         fields:
           - { name: descricao, label: "Descrição do site (para buscadores)", type: text, description: "Não aparece na tela: é o texto que o Google mostra embaixo do nome do site nos resultados de busca." }
+          - { name: seletor_idioma, label: "Mostrar o seletor PT | EN no topo do site", type: boolean, description: "Ligado: aparece o botão PT | EN ao lado de Acessibilidade. Deixe desligado até as páginas em inglês existirem (o EN leva a uma página de erro)." }
           - { name: formulario_url, label: "Endereço do formulário (Formspree)", type: string, description: "Não mude, a não ser que troque o serviço de formulário." }
           - name: redes
             label: "Redes sociais (só aparecem as preenchidas)"
