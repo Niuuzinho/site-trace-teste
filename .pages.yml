@@ -528,3 +528,5 @@ content:
         fields:
           - { name: texto, label: "Mensagem da página 'não encontrada'", type: text, description: "Aparece no meio da página que abre quando o endereço não existe." }
           - { name: botao, label: "Texto do botão da página 'não encontrada'", type: string, description: "É o botão que leva de volta ao início." }
+
+# Conferido em 07/12 (1)
