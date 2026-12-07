@@ -3147,3 +3147,36 @@ html .com-filtros > .filtros { position: static; max-height: none; overflow: vis
 /* Cantos arredondados: faixa "Quem faz o TrAce", bloco "Onde nos encontrar" (Contato) e cartões das listas (os cartões da página inicial ficam retos) */
 html body .mod-fim, html body .contato-grade .contato-info, html body .contato-grade .contato-form, html body .com-filtros .cartao-proj, html body .sec-filhos .cartao-proj, html body .pessoa, html body .com-filtros .cartao-ref, html body .proj-pagina .cartao-ref { border-radius: var(--raio-canto, 1rem) !important; overflow: hidden; }
 html body .ficha-card { max-height: none; overflow: hidden; }
+
+/* TESTE (07/12): botão "Cores: moderno | clássico" no canto da página. Paleta clássica = cores do site antigo, só no tema claro.
+   Para remover o teste: apagar este bloco, o script "trace-paleta" em _includes/head.html e iniciarPaleta() em main.js. */
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]){
+ --f-inicio:#088884; --i-inicio:#04504d; --s-inicio:#e4f3f2; --b-inicio:#8dcac8;
+ --f-sobre:#ffc95f; --i-sobre:#9b461f; --s-sobre:#fff3d9; --b-sobre:#ffdf9c;
+ --f-producoes:#9b461f; --i-producoes:#6e2d0f; --s-producoes:#f8ebe2; --b-producoes:#e2b99f;
+ --f-contato:#f18654; --i-contato:#8a3a0c; --s-contato:#fdede2; --b-contato:#f7c4a5;
+}
+/* Início: faixa do topo no verde-azulado antigo */
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .mod-faixa-hero, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="inicio"] .faixa-titulo { background: #088884 !important; }
+/* Sobre nós: faixa marrom, barras amarelas com texto escuro */
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo { background: #9b461f !important; }
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo a, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo [aria-current] { color:#ffe3a6 !important; }
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .galeria-sec > h2, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .encontre > h2 { background:#ffc95f !important; color:#3b1a08 !important; }
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] main .botao, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] main .mod-btn { background:#ffc95f !important; color:#3b1a08 !important; }
+/* Produções: faixa marrom, detalhes amarelos */
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo { background: #9b461f !important; }
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo a, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .faixa-titulo [aria-current] { color:#ffe3a6 !important; }
+/* Contato: laranja claro com texto escuro */
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .faixa-titulo { background: #f18654 !important; }
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .faixa-titulo, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .faixa-titulo h1, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .faixa-titulo a, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .faixa-titulo [aria-current], html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .faixa-titulo p { color:#2b1004 !important; }
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .contato-info .form-titulo, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .contato-form .form-titulo, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] .contato-grade h2 { background:#f18654 !important; color:#2b1004 !important; }
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] main button[type=submit], html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="contato"] main .botao { background:#f18654 !important; color:#2b1004 !important; }
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .resumo > h2, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .prod-chaves > h2, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina h2 { background:#9b461f !important; color:#fff !important; }
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .resumo-texto { background:#f8ebe2 !important; }
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .prod-chaves { background:#f8ebe2 !important; }
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .prod-chaves .temas li, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .temas li { color:#6e2d0f !important; }
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao .botao, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao .botao-peq, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao a, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .citacao button { background:#9b461f !important; color:#fff !important; }
+html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .ficha-card, html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .prod-pagina .ficha { --t-forte:#9b461f; }
+.paleta-botao { position: fixed; left: 1rem; bottom: 1rem; z-index: 60; min-height: 2.75rem; padding: 0 1rem; border: 2px solid #1b2a2a; border-radius: 999px; background: #fff; color: #1b2a2a; font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; box-shadow: 0 0.4rem 1.2rem -0.4rem rgba(0,0,0,.45); }
+.paleta-botao:hover { background: #1b2a2a; color: #fff; }
+@media print { .paleta-botao { display: none; } }

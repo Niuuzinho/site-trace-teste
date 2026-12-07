@@ -589,7 +589,28 @@
   }
 
   /* Início ------------------------------------------------------------------ */
+  /* TESTE: botão que alterna entre as cores modernas (atuais) e as clássicas (do site antigo). */
+  function iniciarPaleta() {
+    var raiz = doc.documentElement;
+    var b = doc.createElement('button');
+    b.type = 'button';
+    b.className = 'paleta-botao';
+    function atualizar() {
+      var c = raiz.getAttribute('data-paleta') === 'classico';
+      b.textContent = c ? 'Cores: clássico (trocar para moderno)' : 'Cores: moderno (trocar para clássico)';
+    }
+    b.addEventListener('click', function () {
+      var c = raiz.getAttribute('data-paleta') === 'classico';
+      if (c) raiz.removeAttribute('data-paleta'); else raiz.setAttribute('data-paleta', 'classico');
+      try { localStorage.setItem('trace-paleta', c ? 'moderno' : 'classico'); } catch (x) {}
+      atualizar();
+    });
+    atualizar();
+    doc.body.appendChild(b);
+  }
+
   function iniciar() {
+    iniciarPaleta();
     iniciarPainelAcessibilidade();
     iniciarMenu();
     iniciarSubmenus();

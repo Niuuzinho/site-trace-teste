@@ -21,5 +21,6 @@
     if (s.espaco) e.setAttribute('data-espaco', 'amplo');
     if (s.movimento) e.setAttribute('data-movimento', 'reduzido');
   } catch (x) {}
+  try { if (localStorage.getItem('trace-paleta') === 'classico') e.setAttribute('data-paleta', 'classico'); } catch (x) {}
 })(document);
 </script>
