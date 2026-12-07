@@ -37,11 +37,29 @@
             {%- endfor %}
           </ul>
           {%- elsif item.auto == 'projetos' %}
-          {%- assign sub_projetos = site.projetos | where_exp: "p", "p.par == nil" | sort_natural: "title" %}
+          {%- assign sub_projetos = site.projetos | where_exp: "p", "p.par == nil" | where_exp: "p", "p.guarda_chuva == nil" | sort_natural: "title" -%}
+          {%- assign menu_n = forloop.index -%}
           <ul class="submenu" id="sub-{{ forloop.index }}">
             <li class="tema-projetos"><a href="{{ '/projetos/' | relative_url }}"{% if page.url == '/projetos/' %} aria-current="page"{% endif %}>{{ ui.geral.todos_projetos }}</a></li>
             {%- for p in sub_projetos %}
+            {%- assign filhos_menu = site.projetos | where_exp: "f", "f.par == nil" | where: "guarda_chuva", p.title | sort_natural: "title" -%}
+            {%- if filhos_menu.size > 0 %}
+            {%- assign aqui_gc = '' -%}
+            {%- if page.url == p.url or page.guarda_chuva == p.title -%}{%- assign aqui_gc = 'true' -%}{%- endif %}
+            <li class="tema-projetos tem-subsub">
+              <div class="subsub-grupo">
+                <a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.title }}</a>
+                <button class="subsub-botao" type="button" data-subsub-botao aria-expanded="false" aria-controls="subsub-{{ forloop.index }}"><span class="so-leitor">{{ ui.geral.projetos_relacionados }}: {{ p.title }}</span><span class="seta" aria-hidden="true"></span></button>
+              </div>
+              <ul class="subsubmenu" id="subsub-{{ forloop.index }}">
+                {%- for f in filhos_menu %}
+                <li class="tema-projetos"><a href="{{ f.url | relative_url }}"{% if page.url == f.url %} aria-current="page"{% endif %}>{{ f.title }}</a></li>
+                {%- endfor %}
+              </ul>
+            </li>
+            {%- else %}
             <li class="tema-projetos"><a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.title }}</a></li>
+            {%- endif %}
             {%- endfor %}
           </ul>
           {%- endif %}

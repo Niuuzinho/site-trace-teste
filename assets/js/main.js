@@ -136,6 +136,23 @@
         if (e.relatedTarget && !item.contains(e.relatedTarget)) fechar(item);
       });
     });
+    /* 2c. Segundo nível: projeto guarda-chuva com os projetos dele ao lado */
+    todos('.tem-subsub').forEach(function (sub) {
+      var b = sub.querySelector('[data-subsub-botao]');
+      if (!b) return;
+      function fecharSub() { sub.classList.remove('aberto'); b.setAttribute('aria-expanded', 'false'); }
+      function abrirSub() {
+        todos('.tem-subsub.aberto').forEach(function (o) { if (o !== sub) { o.classList.remove('aberto'); o.querySelector('[data-subsub-botao]').setAttribute('aria-expanded', 'false'); } });
+        sub.classList.add('aberto'); b.setAttribute('aria-expanded', 'true');
+      }
+      b.addEventListener('click', function () { if (sub.classList.contains('aberto')) fecharSub(); else abrirSub(); });
+      sub.addEventListener('focusout', function (e) {
+        if (e.relatedTarget && !sub.contains(e.relatedTarget)) fecharSub();
+      });
+      sub.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && sub.classList.contains('aberto')) { e.stopPropagation(); fecharSub(); b.focus(); }
+      });
+    });
     doc.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       itens.forEach(function (item) {

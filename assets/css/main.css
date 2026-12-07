@@ -3224,3 +3224,37 @@ html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-
 html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="producoes"] .filtros .filtros-corpo legend { color: #6e2d0f; }
 /* Sobre nós e Membros: migalha "TrAce" como etiqueta amarela com texto marrom */
 html[data-paleta="classico"]:not([data-escuro]):not([data-contraste]) body[data-tema="sobre"] .faixa-titulo .migalhas li:last-child [aria-current] { background: #ffc95f; color: #9b461f !important; padding: 0.15rem 0.7rem; border-radius: 0.2rem 0.7rem 0.2rem 0.7rem; }
+
+/* Menu Projetos: segundo nível (projeto guarda-chuva com os projetos dele ao lado) */
+.subsub-grupo { display: flex; align-items: stretch; }
+.subsub-grupo > a { flex: 1; }
+.subsub-botao {
+  display: none; flex: none; width: 2.75rem; align-items: center; justify-content: center;
+  color: var(--tinta); background: transparent; border: 0; border-left: 1px solid var(--linha); cursor: pointer;
+}
+.js .subsub-botao { display: flex; }
+.subsub-botao:hover { background: var(--papel-2); }
+.subsub-botao .seta {
+  width: 0.55rem; height: 0.55rem; border-right: 3px solid currentColor; border-bottom: 3px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); transition: transform 0.2s;
+}
+.tem-subsub.aberto > .subsub-grupo .seta { transform: translateY(2px) rotate(225deg); }
+.subsubmenu { list-style: none; margin: var(--e1) 0 var(--e1) var(--e3); padding: 0; display: grid; gap: 2px; }
+.js .subsubmenu { display: none; }
+.js .tem-subsub.aberto > .subsubmenu { display: grid; }
+@media (min-width: 64em) {
+  .tem-subsub { position: relative; }
+  .subsub-botao .seta { transform: translateX(-2px) rotate(-45deg); }
+  .tem-subsub.aberto > .subsub-grupo .seta { transform: translateX(-2px) rotate(-45deg); }
+  .subsubmenu {
+    position: absolute; left: calc(100% - 0.25rem); top: calc(-1 * var(--e2) - 2px);
+    min-width: 15rem; margin: 0; padding: var(--e2); display: none; gap: 2px;
+    background: var(--papel); border: 2px solid var(--tinta); border-top: 5px solid var(--bar, var(--tinta));
+    border-radius: 0 0 var(--raio-g) var(--raio-g); box-shadow: 0 0.75rem 1.5rem rgb(0 0 0 / 0.16); z-index: 71;
+  }
+  .tem-subsub:hover > .subsubmenu, .tem-subsub:focus-within > .subsubmenu { display: grid; }
+  .js .tem-subsub > .subsubmenu, .js .tem-subsub:focus-within > .subsubmenu { display: none; }
+  .js .tem-subsub.aberto > .subsubmenu { display: grid; animation: aparecer 0.18s ease-out; }
+  @media (hover: hover) { .js .tem-subsub:hover > .subsubmenu { display: grid; animation: aparecer 0.18s ease-out; } }
+}
+@media (max-width: 63.99em) { .subsubmenu { display: grid; } .js .subsubmenu { display: none; } .js .tem-subsub.aberto > .subsubmenu { display: grid; } }

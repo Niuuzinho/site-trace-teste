@@ -297,6 +297,7 @@ content:
               - { name: menu, label: "Botão que abre o menu no celular", type: string }
               - { name: nav_principal, label: "Nome do menu para leitores de tela", type: string }
               - { name: todos_projetos, label: "Primeiro item do submenu Projetos", type: string }
+              - { name: projetos_relacionados, label: "Leitor de tela: botão que abre os projetos de um projeto guarda-chuva", type: string }
               - { name: busca_rapida, label: "Nome da busca do topo para leitores de tela", type: string }
               - { name: buscar_acervo, label: "Rótulo da busca do topo (lido por leitores de tela)", type: string }
               - { name: buscar, label: "Palavra \"Buscar\" (busca do topo, filtros e botão da página Busca)", type: string }
