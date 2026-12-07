@@ -222,10 +222,10 @@ content:
           - { name: projeto, label: "Projeto ao qual pertence (opcional)", type: reference, options: { collection: projetos, value: "{title}", label: "{title}", search: title }, description: "Aparece na ficha da produção, com link para o projeto. Escolha na lista; pode ficar vazio." }
           - { name: autoria, label: "Quem escreveu (autoria)", type: string, description: "Aparece no cartão (até 2 linhas) e na ficha. Separe os nomes com ponto e vírgula. Ex.: Maria Silva; João Souza." }
           - { name: resumo, label: "Resumo curto (só nos cartões)", type: text, description: "Aparece só nos cartões da produção (lista de Produções, página inicial e busca). O texto completo vai em 'Resumo completo'." }
+          - { name: body, label: "Resumo completo (texto da página)", type: rich-text, description: "Aparece na seção Resumo da página da produção." }
           - { name: citacao, label: "Como citar (texto pronto para copiar)", type: text, description: "Aparece no bloco 'Como citar' da ficha, com o botão Copiar citação." }
           - { name: palavras_chave, label: "Palavras-chave (uma por linha)", type: string, list: true, description: "Aparecem como etiquetas: as 3 primeiras no cartão e todas na página da produção." }
           - { name: pdf, label: "Arquivo PDF para baixar", type: file, options: { media: documentos }, description: "Vira o botão Baixar PDF no fim da ficha da produção. Vazio = o botão não aparece." }
-          - { name: body, label: "Resumo completo (texto da página)", type: rich-text, description: "Aparece na seção Resumo da página da produção." }
 
   # =================================================================== NOTÍCIAS
   - name: g-noticias
