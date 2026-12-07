@@ -3144,6 +3144,6 @@ html body [data-sorteio-cartoes="3"] > li:nth-child(n+4) { display: none !import
 /* Filtros fixos na posição da página (não acompanham a rolagem, sem barra interna) */
 html .com-filtros > .filtros { position: static; max-height: none; overflow: visible; }
 
-/* Cantos arredondados: faixa "Quem faz o TrAce", bloco "Onde nos encontrar" (Contato) e cartões */
-html body .mod-fim, html body .contato-grade .contato-info, html body .contato-grade .contato-form, html body .cartao-proj, html body .pessoa, html body .cartoes .cartao-ref, html body .com-filtros .cartao-ref { border-radius: 1rem !important; overflow: hidden; }
+/* Cantos arredondados: faixa "Quem faz o TrAce", bloco "Onde nos encontrar" (Contato) e cartões das listas (os cartões da página inicial ficam retos) */
+html body .mod-fim, html body .contato-grade .contato-info, html body .contato-grade .contato-form, html body .com-filtros .cartao-proj, html body .sec-filhos .cartao-proj, html body .pessoa, html body .com-filtros .cartao-ref, html body .proj-pagina .cartao-ref { border-radius: var(--raio-canto, 1rem) !important; overflow: hidden; }
 html body .ficha-card { max-height: none; overflow: hidden; }
