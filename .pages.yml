@@ -18,11 +18,11 @@ media:
 content:
   # =================================================================== PÁGINA INICIAL
   - name: g-inicio
-    label: "Página inicial"
+    label: "1. Página inicial"
     type: group
     items:
       - name: inicio
-        label: "Textos do topo e das seções"
+        label: "Início: textos, projetos e produções em destaque"
         type: file
         path: _data/textos/inicio.yml
         fields:
@@ -36,7 +36,7 @@ content:
           - { name: recentes_titulo, label: "Início: título da faixa de produções", type: string, description: "Aparece na faixa roxa acima da lista de produções, na página inicial." }
           - { name: producoes_inicio, label: "Início: produções fixas (até 5)", type: reference, options: { collection: producoes, value: "{title}", label: "{title}", search: title, multiple: true }, description: "Aparecem na lista roxa da página inicial. As escolhidas vêm primeiro; o resto dos 5 lugares é completado com as mais recentes (pelo ano)." }
       - name: carrossel
-        label: "Slides (carrossel de avisos e novidades)"
+        label: "Início: slides do carrossel (avisos e novidades)"
         type: file
         path: _data/carrossel.yml
         list: true
@@ -44,7 +44,7 @@ content:
           - { name: imagem, label: "Imagem do slide", type: image, options: { media: imagens, path: imagens-novas/banners, extensions: [jpg, jpeg, png, webp] }, description: "Aparece grande no carrossel da faixa 'Avisos e novidades', na página inicial. Use a mesma proporção em todos os slides." }
           - { name: alt, label: "Descrição da imagem (para quem não enxerga)", type: text, description: "Não aparece na tela: é lida por leitores de tela. Descreva o que aparece, incluindo os textos da imagem. Não deixe vazio." }
       - name: quem_faz
-        label: "Faixa 'Quem faz o TrAce' (também aparece em Quem somos)"
+        label: "Faixa 'Quem faz o TrAce' (Início e Quem somos)"
         type: file
         path: _data/textos/quem_faz.yml
         fields:
@@ -53,7 +53,7 @@ content:
 
   # =================================================================== SOBRE O GRUPO
   - name: g-sobre
-    label: "Sobre o grupo (Quem somos e Membros)"
+    label: "2. Sobre o grupo (Quem somos e Membros)"
     type: group
     items:
       - name: quem_somos
@@ -88,7 +88,7 @@ content:
           - { name: consultores_titulo, label: "Membros: título da seção dos consultores", type: string, description: "Aparece na faixa colorida acima dos cartões dos consultores." }
           - { name: egressos_titulo, label: "Membros: título da seção dos egressos", type: string, description: "Aparece na faixa colorida acima dos nomes dos egressos." }
       - name: membros
-        label: "Membros: pessoas do grupo"
+        label: "Membros: adicionar, editar e tirar pessoas"
         type: file
         path: _data/membros.yml
         list: true
@@ -110,11 +110,11 @@ content:
 
   # =================================================================== PROJETOS
   - name: g-projetos
-    label: "Projetos"
+    label: "3. Projetos"
     type: group
     items:
       - name: projetos_textos
-        label: "Textos da página de lista"
+        label: "Projetos: textos da página de lista"
         type: file
         path: _data/textos/projetos.yml
         fields:
@@ -122,7 +122,7 @@ content:
           - { name: apresentacao, label: "Projetos: texto de apresentação", type: text, description: "Aparece abaixo do título, na faixa do topo da página Projetos." }
           - { name: filhos_titulo, label: "Título da seção dos projetos de um guarda-chuva", type: string, description: "Aparece na faixa roxa da página de um projeto guarda-chuva, acima dos cartões dos projetos que fazem parte dele." }
       - name: projetos
-        label: "Lista de projetos"
+        label: "Projetos: adicionar, editar e apagar"
         type: collection
         path: _projetos
         exclude: [README.md]
@@ -182,18 +182,18 @@ content:
 
   # =================================================================== PRODUÇÕES
   - name: g-producoes
-    label: "Produções"
+    label: "4. Produções"
     type: group
     items:
       - name: producoes_textos
-        label: "Textos da página de lista"
+        label: "Produções: textos da página de lista"
         type: file
         path: _data/textos/producoes.yml
         fields:
           - { name: titulo, label: "Produções: título da página", type: string, description: "Aparece na faixa colorida do topo da página Produções." }
           - { name: apresentacao, label: "Produções: texto de apresentação", type: text, description: "Aparece abaixo do título, na faixa do topo da página Produções." }
       - name: producoes
-        label: "Lista de produções (artigos, TCCs, livros...)"
+        label: "Produções: adicionar, editar e apagar (artigos, TCCs, livros...)"
         type: collection
         path: _producoes
         exclude: [README.md]
@@ -214,18 +214,18 @@ content:
 
   # =================================================================== NOTÍCIAS
   - name: g-noticias
-    label: "Notícias"
+    label: "5. Notícias"
     type: group
     items:
       - name: noticias_textos
-        label: "Textos da página de lista"
+        label: "Notícias: textos da página de lista"
         type: file
         path: _data/textos/noticias.yml
         fields:
           - { name: titulo, label: "Notícias: título da página", type: string, description: "Aparece na faixa colorida do topo da página Notícias." }
           - { name: apresentacao, label: "Notícias: texto de apresentação", type: text, description: "Aparece abaixo do título, na faixa do topo da página Notícias." }
       - name: noticias
-        label: "Lista de notícias"
+        label: "Notícias: adicionar, editar e apagar"
         type: collection
         path: _noticias
         exclude: [README.md]
@@ -244,7 +244,7 @@ content:
 
   # =================================================================== CONTATO
   - name: contato
-    label: "Contato (textos da página)"
+    label: "6. Contato (textos da página)"
     type: file
     path: _data/textos/contato.yml
     fields:
@@ -255,7 +255,7 @@ content:
       - { name: form_ajuda, label: "Contato: texto de ajuda embaixo do campo Mensagem", type: text, description: "Aparece em letra pequena, logo abaixo da caixa de mensagem do formulário." }
 
   - name: acessibilidade_pagina
-    label: "Página 'Declaração de acessibilidade'"
+    label: "7. Declaração de acessibilidade (texto da página)"
     type: file
     path: acessibilidade.md
     fields:
@@ -264,7 +264,7 @@ content:
 
   # =================================================================== EM TODAS AS PÁGINAS
   - name: g-geral
-    label: "Em todas as páginas"
+    label: "8. Em todas as páginas (menu, rodapé, contatos)"
     type: group
     items:
       - name: interface
